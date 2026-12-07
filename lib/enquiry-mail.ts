@@ -1,0 +1,197 @@
+import { createTransport } from "nodemailer";
+import { employerEnquiry, type ChecksField, type FormField } from "./content";
+
+export const ENQUIRY_RECIPIENT = "info@stalwynworkforce.com";
+
+const enquiryForm = employerEnquiry.form;
+
+const failure = {
+  ok: false as const,
+  status: 400,
+  message: "Please check the form and try again.",
+};
+
+export type EnquiryMessage = {
+  subject: string;
+  text: string;
+  replyTo: string;
+};
+
+export type ParsedEnquiry =
+  | { ok: true; honeypot: true }
+  | { ok: true; honeypot: false; message: EnquiryMessage }
+  | { ok: false; status: number; message: string };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+const phonePattern = /^[0-9+().\-\s]+$/;
+
+function isRealDate(value: string) {
+  const [year, month, day] = value.split("-").map(Number);
+  if (!year || !month || !day) return false;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
+
+function oversized(value: unknown, depth = 0): boolean {
+  if (depth > 5) return true;
+  if (typeof value === "string") return value.length > 4000;
+  if (typeof value === "number" || typeof value === "boolean" || value == null) return false;
+  if (Array.isArray(value)) {
+    return value.length > 20 || value.some((item) => oversized(item, depth + 1));
+  }
+  if (isRecord(value)) {
+    const keys = Object.keys(value);
+    return keys.length > 40 || keys.some((key) => key.length > 120 || oversized(value[key], depth + 1));
+  }
+  return true;
+}
+
+function parseChecks(field: ChecksField, raw: unknown): { ok: true; value: string } | typeof failure {
+  if (raw == null || raw === "") return { ok: true, value: "" };
+  const list = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : null;
+  if (!list) return failure;
+  const picked: string[] = [];
+  for (const item of list) {
+    if (typeof item !== "string") return failure;
+    const value = item.trim();
+    if (!value) continue;
+    if (!field.options.includes(value)) return failure;
+    if (!picked.includes(value)) picked.push(value);
+  }
+  return { ok: true, value: picked.join("; ") };
+}
+
+function parseField(field: FormField, raw: unknown): { ok: true; value: string } | typeof failure {
+  if (field.kind === "checks") return parseChecks(field, raw);
+  if (Array.isArray(raw)) return failure;
+
+  const value = raw == null ? "" : typeof raw === "string" ? raw.trim() : null;
+  if (value == null) return failure;
+  if (!value) return field.required ? failure : { ok: true, value: "" };
+
+  const limit = field.kind === "select" ? undefined : field.maxLength;
+  if (limit != null && value.length > limit) return failure;
+
+  if (field.kind === "textarea") {
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value)) return failure;
+    return { ok: true, value };
+  }
+
+  if (/[\u0000-\u001F]/.test(value)) return failure;
+
+  if (field.kind === "select") {
+    return field.options.includes(value) ? { ok: true, value } : failure;
+  }
+
+  if (field.kind === "email") {
+    return emailPattern.test(value) ? { ok: true, value } : failure;
+  }
+
+  if (field.kind === "tel") {
+    return phonePattern.test(value) ? { ok: true, value } : failure;
+  }
+
+  if (field.kind === "number") {
+    if (!/^\d+$/.test(value)) return failure;
+    const number = Number(value);
+    if (!Number.isSafeInteger(number)) return failure;
+    if (field.min != null && number < field.min) return failure;
+    if (field.max != null && number > field.max) return failure;
+    return { ok: true, value };
+  }
+
+  if (field.kind === "date") {
+    return datePattern.test(value) && isRealDate(value) ? { ok: true, value } : failure;
+  }
+
+  return { ok: true, value };
+}
+
+export function parseEnquirySubmission(body: unknown): ParsedEnquiry {
+  if (!isRecord(body) || oversized(body)) return failure;
+
+  const honeypot = typeof body.hp_field === "string" ? body.hp_field.trim() : "";
+  if (honeypot) return { ok: true, honeypot: true };
+  if (body.hp_field != null && typeof body.hp_field !== "string") return failure;
+  if (!isRecord(body.fields)) return failure;
+
+  const lines: string[] = [];
+  let replyTo = "";
+  let company = "";
+
+  for (const field of enquiryForm.fields) {
+    const parsed = parseField(field, body.fields[field.name]);
+    if (!parsed.ok) return parsed;
+    if (!parsed.value) continue;
+    lines.push(`${field.name}: ${parsed.value}`);
+    if (field.name === "Work email") replyTo = parsed.value;
+    if (field.name === "Company name") company = parsed.value;
+  }
+
+  if (!replyTo || !company) return failure;
+
+  return {
+    ok: true,
+    honeypot: false,
+    message: {
+      subject: `Staffing enquiry from ${company.replace(/\s+/g, " ")}`,
+      text: `Stalwyn Workforce staffing enquiry\n\n${lines.join("\n\n")}\n`,
+      replyTo,
+    },
+  };
+}
+
+type SmtpConfig = {
+  host: string;
+  port: number;
+  user: string;
+  pass: string;
+  from: string;
+};
+
+export function readSmtpConfig(): SmtpConfig | null {
+  const host = process.env.SMTP_HOST?.trim() ?? "";
+  const user = process.env.SMTP_USER?.trim() ?? "";
+  const pass = process.env.SMTP_PASSWORD?.trim() ?? "";
+  const port = Number(process.env.SMTP_PORT ?? "587");
+  const from = process.env.SMTP_FROM?.trim() || `Stalwyn Workforce <${ENQUIRY_RECIPIENT}>`;
+
+  if (!host || !user || !pass) return null;
+  if (!Number.isInteger(port) || port < 1 || port > 65535) return null;
+  if (/[\r\n]/.test(host) || /[\r\n]/.test(user) || /[\r\n]/.test(from)) return null;
+
+  return { host, port, user, pass, from };
+}
+
+export async function sendEnquiryEmail(message: EnquiryMessage) {
+  const config = readSmtpConfig();
+  if (!config) {
+    throw new Error("SMTP is not configured");
+  }
+
+  const transport = createTransport({
+    host: config.host,
+    port: config.port,
+    secure: config.port === 465,
+    auth: { user: config.user, pass: config.pass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+    ignoreTLS: process.env.SMTP_IGNORE_TLS === "true",
+  });
+
+  await transport.sendMail({
+    from: config.from,
+    to: ENQUIRY_RECIPIENT,
+    replyTo: message.replyTo,
+    subject: message.subject,
+    text: message.text,
+  });
+}

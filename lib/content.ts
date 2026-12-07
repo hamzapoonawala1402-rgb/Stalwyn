@@ -47,6 +47,8 @@ export type DraftFormContent = {
   note: string;
   submitLabel: string;
   fields: FormField[];
+  /** Posts the form to the server, which emails the submission. */
+  delivery?: "email";
 };
 
 export const site = {
@@ -192,8 +194,9 @@ export const employerEnquiry = {
   form: {
     id: "employer-form",
     filename: "stalwyn-staffing-enquiry",
-    note: draftNote,
-    submitLabel: "Download enquiry draft",
+    delivery: "email",
+    note: "Submitting emails this enquiry to info@stalwynworkforce.com.",
+    submitLabel: "Send enquiry",
     fields: [
       {
         kind: "text",
