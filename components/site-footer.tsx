@@ -1,3 +1,5 @@
+import { contact } from "@/lib/content";
+
 export function SiteFooter() {
   return (
     <footer className="wrap foot">
@@ -9,7 +11,15 @@ export function SiteFooter() {
           <small>WORKFORCE</small>
         </span>
       </a>
-      <span>Staffing and recruitment across the United Kingdom</span>
+      <div className="foot-note">
+        <span>Staffing and recruitment across the United Kingdom</span>
+        <address>
+          <span>
+            {contact.streetAddress}, {contact.addressLocality}, {contact.postalCode}
+          </span>
+          <a href={`tel:${contact.telephone}`}>{contact.telephoneDisplay}</a>
+        </address>
+      </div>
     </footer>
   );
 }

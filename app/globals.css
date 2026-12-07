@@ -369,10 +369,31 @@ nav a:hover,
 }
 
 .enquiry small,
-.foot > span {
+.foot-note {
   color: var(--body);
   font-size: 0.875rem;
   font-weight: 400;
+}
+
+.foot-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.foot-note address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0;
+  font-style: normal;
+}
+
+.foot-note a {
+  text-underline-offset: 3px;
 }
 
 .foot {
@@ -466,8 +487,16 @@ nav a:hover,
     padding: 15px;
   }
 
-  .foot > span {
-    text-align: right;
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .foot-note,
+  .foot-note address {
+    align-items: flex-start;
+    text-align: left;
   }
 }
 

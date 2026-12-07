@@ -62,6 +62,15 @@ export const site = {
     "Temporary, seasonal, permanent and ad hoc UK staffing for employers, and applications for people looking for work.",
 };
 
+export const contact = {
+  streetAddress: "Limewood Approach",
+  addressLocality: "Leeds",
+  postalCode: "LS14 1G",
+  addressCountry: "GB",
+  telephone: "+447879450212",
+  telephoneDisplay: "+44 7879 450212",
+};
+
 export const nav = [
   { href: "#services", label: "Services" },
   { href: "#industries", label: "Industries" },
@@ -428,8 +437,6 @@ function plainText(parts: RichPart[]): string {
 
 /**
  * Homepage structured data.
- * [PLACEHOLDER] address — add a postal address only after you supply one.
- * [PLACEHOLDER] telephone — add a phone number only after you supply one.
  * [PLACEHOLDER] company number — add a UK company number only after you supply one.
  */
 export function buildJsonLd(origin: string) {
@@ -445,6 +452,14 @@ export function buildJsonLd(origin: string) {
         url: `${origin}/`,
         description: site.description,
         email: "info@stalwynworkforce.com",
+        telephone: contact.telephone,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: contact.streetAddress,
+          addressLocality: contact.addressLocality,
+          postalCode: contact.postalCode,
+          addressCountry: contact.addressCountry,
+        },
         logo: `${origin}/brand/mark.svg`,
         image: `${origin}/images/warehouse.webp`,
         areaServed: { "@type": "Country", name: "United Kingdom" },
