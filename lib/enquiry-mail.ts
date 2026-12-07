@@ -1,9 +1,33 @@
 import { createTransport } from "nodemailer";
-import { employerEnquiry, type ChecksField, type FormField } from "./content";
+import {
+  candidateApplication,
+  employerEnquiry,
+  type ChecksField,
+  type DraftFormContent,
+  type FormField,
+} from "./content";
 
 export const ENQUIRY_RECIPIENT = "info@stalwynworkforce.com";
 
-const enquiryForm = employerEnquiry.form;
+const mailForms: Record<
+  string,
+  { form: DraftFormContent; replyField: string; nameField: string; subjectPrefix: string; heading: string }
+> = {
+  "employer-form": {
+    form: employerEnquiry.form,
+    replyField: "Work email",
+    nameField: "Company name",
+    subjectPrefix: "Staffing enquiry from",
+    heading: "Stalwyn Workforce staffing enquiry",
+  },
+  "candidate-form": {
+    form: candidateApplication.form,
+    replyField: "Email",
+    nameField: "Full name",
+    subjectPrefix: "Candidate application from",
+    heading: "Stalwyn Workforce candidate application",
+  },
+};
 
 const failure = {
   ok: false as const,
@@ -122,27 +146,31 @@ export function parseEnquirySubmission(body: unknown): ParsedEnquiry {
   if (body.hp_field != null && typeof body.hp_field !== "string") return failure;
   if (!isRecord(body.fields)) return failure;
 
+  const formId = typeof body.formId === "string" ? body.formId : "employer-form";
+  const spec = mailForms[formId];
+  if (!spec) return failure;
+
   const lines: string[] = [];
   let replyTo = "";
-  let company = "";
+  let who = "";
 
-  for (const field of enquiryForm.fields) {
+  for (const field of spec.form.fields) {
     const parsed = parseField(field, body.fields[field.name]);
     if (!parsed.ok) return parsed;
     if (!parsed.value) continue;
     lines.push(`${field.name}: ${parsed.value}`);
-    if (field.name === "Work email") replyTo = parsed.value;
-    if (field.name === "Company name") company = parsed.value;
+    if (field.name === spec.replyField) replyTo = parsed.value;
+    if (field.name === spec.nameField) who = parsed.value;
   }
 
-  if (!replyTo || !company) return failure;
+  if (!replyTo || !who) return failure;
 
   return {
     ok: true,
     honeypot: false,
     message: {
-      subject: `Staffing enquiry from ${company.replace(/\s+/g, " ")}`,
-      text: `Stalwyn Workforce staffing enquiry\n\n${lines.join("\n\n")}\n`,
+      subject: `${spec.subjectPrefix} ${who.replace(/\s+/g, " ")}`,
+      text: `${spec.heading}\n\n${lines.join("\n\n")}\n`,
       replyTo,
     },
   };
