@@ -75,6 +75,7 @@ export const nav = [
   { href: "/#services", label: "Services" },
   { href: "/#industries", label: "Industries" },
   { href: "/sectors", label: "Sectors" },
+  { href: "/locations", label: "Locations" },
   { href: "/insights", label: "Guides" },
   { href: "/#employers", label: "Employers" },
   { href: "/#jobseekers", label: "Jobseekers" },
@@ -387,13 +388,11 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
   {
     question: "What types of staffing does Stalwyn offer?",
     answer: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
-      " for planned cover, ",
-      { href: "/services/seasonal-staffing", label: "seasonal staffing" },
-      " for a dated peak, ",
+      { href: "/services/temporary-seasonal-staffing", label: "Temporary and seasonal staffing" },
+      " for planned cover and dated peaks, ",
       { href: "/services/permanent-recruitment", label: "permanent recruitment" },
-      " for long-term hires, and ",
-      { href: "/services/ad-hoc-cover", label: "ad hoc cover" },
+      " for hires you want to keep, and ",
+      { href: "/services/ad-hoc-emergency-cover", label: "ad hoc cover" },
       " for a named shift or a short-notice gap.",
     ],
   },
@@ -438,7 +437,9 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
     answer: [
       "Stalwyn Workforce is based in Leeds and considers sites across the United Kingdom. Include the town or postcode so we can confirm who can reach that location. The ",
       { href: "/locations/leeds-staffing-agency", label: "Leeds page" },
-      " explains how that works.",
+      " explains the office. ",
+      { href: "/locations", label: "Regional hubs" },
+      " describe the kinds of sites in each part of the UK. They are not branches.",
     ],
   },
   {
@@ -499,19 +500,6 @@ export function buildJsonLd(origin: string) {
               areaServed: { "@type": "Country", name: "United Kingdom" },
             },
           })),
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              "@id": `${origin}/services/seasonal-staffing`,
-              name: "Seasonal staffing",
-              url: `${origin}/services/seasonal-staffing`,
-              description:
-                "Cover for a peak the employer can date in advance, with duties, shifts and headcount agreed before the peak starts.",
-              provider: { "@id": organizationId },
-              areaServed: { "@type": "Country", name: "United Kingdom" },
-            },
-          },
         ],
       },
       {
@@ -527,9 +515,9 @@ export function buildJsonLd(origin: string) {
 }
 
 const servicePaths: Record<(typeof services)[number]["id"], string> = {
-  "service-temporary": "/services/temporary-staffing",
+  "service-temporary": "/services/temporary-seasonal-staffing",
   "service-permanent": "/services/permanent-recruitment",
-  "service-ad-hoc": "/services/ad-hoc-cover",
+  "service-ad-hoc": "/services/ad-hoc-emergency-cover",
 };
 
 /** FAQ structured data. Render this only on the homepage, where the questions are visible. */

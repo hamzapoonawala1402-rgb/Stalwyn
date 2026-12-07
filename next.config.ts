@@ -40,6 +40,21 @@ const nextConfig: NextConfig = {
         destination: "/sectors",
         permanent: true,
       },
+      {
+        source: "/services/temporary-staffing",
+        destination: "/services/temporary-seasonal-staffing",
+        permanent: true,
+      },
+      {
+        source: "/services/seasonal-staffing",
+        destination: "/services/temporary-seasonal-staffing",
+        permanent: true,
+      },
+      {
+        source: "/services/ad-hoc-cover",
+        destination: "/services/ad-hoc-emergency-cover",
+        permanent: true,
+      },
     ];
   },
 };

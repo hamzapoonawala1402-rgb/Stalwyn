@@ -36,163 +36,6 @@ const apply: PageLink = { href: "/#jobseekers", label: "Apply for work" };
 
 export const pages: InfoPage[] = [
   {
-    slug: "temporary-staffing",
-    path: "/services/temporary-staffing",
-    kind: "service",
-    title: "Temporary Staffing in the UK | Stalwyn Workforce",
-    description:
-      "Temporary cover for UK employers when a role, project or absence has a start date. Duties and shifts are agreed before people begin.",
-    h1: "Temporary staffing for a planned assignment",
-    summary:
-      "Temporary staffing is for work that has a start, and often an end, but is not tied to one calendar peak and is not a single shift that has to be filled today.",
-    sections: [
-      {
-        heading: "When temporary cover fits",
-        paragraphs: [
-          "Use it for a project, a known absence, or a role you need filled for a stretch of shifts. The brief names the duties, the site, the headcount and the shift pattern before anyone is proposed.",
-          "If the work rises and falls around a date you already know, such as a fixture list or a fulfilment window, that is seasonal staffing. If you need one named shift because someone cannot attend, that is ad hoc cover.",
-        ],
-      },
-      {
-        heading: "What the brief has to say",
-        paragraphs: [
-          "Tell us the day-to-day tasks, any equipment or licence the role needs, the site town or postcode, how many people, and the preferred start date. A vague request for “warehouse staff” is not enough to match against.",
-          "Some duties need a closer look before we propose people. Those include HGV driving, food or drink production, cleaning food-production lines, event security, and personal care.",
-        ],
-      },
-      {
-        heading: "For people looking for temporary work",
-        paragraphs: [
-          "Apply with the area you can travel to, the kind of work you want, and when you can start. We use that to see which live briefs fit. We do not advertise a fixed list of vacancies on this site.",
-        ],
-      },
-    ],
-    related: [
-      { href: "/services/seasonal-staffing", label: "Seasonal staffing" },
-      { href: "/services/ad-hoc-cover", label: "Ad hoc cover" },
-      { href: "/insights/how-temporary-staffing-works-in-the-uk", label: "How temporary staffing works" },
-      findStaff,
-      apply,
-    ],
-  },
-  {
-    slug: "seasonal-staffing",
-    path: "/services/seasonal-staffing",
-    kind: "service",
-    title: "Seasonal Staffing for UK Peaks | Stalwyn Workforce",
-    description:
-      "Seasonal teams for a UK peak you can date in advance, such as a production run, fulfilment window or venue fixture list.",
-    h1: "Seasonal staffing for a peak you can date",
-    summary:
-      "Seasonal staffing is for a busy period with a start and an end you already know. Headcount can rise and fall inside that window. It is not a standing temporary assignment, and it is not one unexpected shift.",
-    sections: [
-      {
-        heading: "Peaks we can plan",
-        paragraphs: [
-          "The date has to come from your operation. That might be a production run, a fulfilment period, or a run of events at a sports ground or concert venue. We do not assume a national calendar or invent a volume for you.",
-          "Agree the duties, shift times and headcount before the peak starts. If the site, the volume or the start date moves, the same team changes the plan with you.",
-        ],
-      },
-      {
-        heading: "How this differs from other cover",
-        paragraphs: [
-          "Temporary staffing covers a project or a known absence that is not defined by one peak. Ad hoc cover is a named shift, or a gap that cannot wait. Permanent recruitment is for a hire you want to keep.",
-          "A seasonal brief still needs the site town or postcode. We can only propose people who can reach that location.",
-        ],
-      },
-      {
-        heading: "For people who want seasonal work",
-        paragraphs: [
-          "Say so on the application, and give the locations you can travel to and the dates you can work. Seasonal briefs are matched against that availability, not against a general “open to anything” note.",
-        ],
-      },
-    ],
-    related: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
-      { href: "/insights/planning-cover-for-a-seasonal-peak", label: "Planning a seasonal peak" },
-      { href: "/sectors/event-venues", label: "Event venues" },
-      findStaff,
-    ],
-  },
-  {
-    slug: "permanent-recruitment",
-    path: "/services/permanent-recruitment",
-    kind: "service",
-    title: "Permanent Recruitment in the UK | Stalwyn Workforce",
-    description:
-      "Permanent recruitment for UK employers. Search, shortlisting and interview coordination against the duties and experience the role needs.",
-    h1: "Permanent recruitment for hires you want to keep",
-    summary:
-      "Permanent recruitment is the search for someone who will stay on your books. We shortlist against the duties and experience you set out, and we coordinate interviews. We do not treat it as a longer temporary booking.",
-    sections: [
-      {
-        heading: "What we coordinate",
-        paragraphs: [
-          "The brief describes the role as it will be done: tasks, site, equipment or licences, and the experience that matters. Search and shortlisting follow that description, not a job title on its own.",
-          "Interview times are arranged with you. The start date is the one on your brief. We do not publish a promise about how many days a search will take.",
-        ],
-      },
-      {
-        heading: "What does not belong in this service",
-        paragraphs: [
-          "A shift tomorrow is ad hoc cover. A dated busy period is seasonal staffing. An assignment with an end date is temporary staffing, even if it runs for many weeks.",
-          "We do not supply clinical care or personal care. Reception, scheduling and operational support in a healthcare setting is a separate, non-clinical brief.",
-        ],
-      },
-      {
-        heading: "For people looking for a permanent role",
-        paragraphs: [
-          "Choose permanent on the application, and name the area of work and where you can travel. We compare that with live briefs. There is no public job board on this site.",
-        ],
-      },
-    ],
-    related: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
-      { href: "/insights/what-to-include-in-a-staffing-brief", label: "What to include in a brief" },
-      findStaff,
-      apply,
-    ],
-  },
-  {
-    slug: "ad-hoc-cover",
-    path: "/services/ad-hoc-cover",
-    kind: "service",
-    title: "Ad Hoc Staff Cover in the UK | Stalwyn Workforce",
-    description:
-      "Ad hoc cover for a named UK shift, an unexpected absence, or a gap that cannot wait for a full recruitment process.",
-    h1: "Ad hoc cover for a named shift",
-    summary:
-      "Ad hoc staffing is for one shift, an unexpected absence, or a gap that cannot wait. It starts from the duties, the site and the headcount. It is not a plan for a whole peak, and it is not a permanent search.",
-    sections: [
-      {
-        heading: "What we need before anyone is proposed",
-        paragraphs: [
-          "We need the actual tasks, the site town or postcode, and how many people. Without those three, there is nothing reliable to match. A start time and any licence or equipment belong in the same note.",
-          "Cover can be lined up once that brief is in. We do not offer a clock time that ignores the duties or the distance to the site.",
-        ],
-      },
-      {
-        heading: "Duties that need a closer look",
-        paragraphs: [
-          "Say if the shift includes HGV driving, food or drink production, cleaning food-production equipment, event security or searches, or personal care. Those are not filled from a general labour request.",
-          "If the gap is really a dated peak across many shifts, use seasonal staffing and set the headcount for the whole window. Repeating ad hoc requests for a peak you can already see is a weaker plan.",
-        ],
-      },
-      {
-        heading: "For people who can work at short notice",
-        paragraphs: [
-          "Mark ad hoc shifts on the application and keep the location and availability specific. A live brief only fits if you can reach that site when the shift runs.",
-        ],
-      },
-    ],
-    related: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
-      { href: "/services/seasonal-staffing", label: "Seasonal staffing" },
-      { href: "/insights/how-temporary-staffing-works-in-the-uk", label: "How the four services differ" },
-      findStaff,
-    ],
-  },
-  {
     slug: "leeds-staffing-agency",
     path: "/locations/leeds-staffing-agency",
     kind: "location",
@@ -201,7 +44,7 @@ export const pages: InfoPage[] = [
       "Stalwyn Workforce is based at Limewood Approach, Leeds, LS14 1G. Send the site postcode for Leeds or any other UK location.",
     h1: "Staffing from our Leeds base",
     summary:
-      "Stalwyn Workforce is based at Limewood Approach, Leeds, LS14 1G. We do not publish pages for cities where we have no base. A Leeds site is briefed the same way as any other UK site: duties, postcode, headcount and shifts.",
+      "Stalwyn Workforce is based at Limewood Approach, Leeds, LS14 1G. Regional pages describe the kinds of sites elsewhere. They are not offices. A Leeds site is briefed the same way as any other UK site: duties, postcode, headcount and shifts.",
     sections: [
       {
         heading: "What “Leeds” changes, and what it does not",
@@ -214,7 +57,7 @@ export const pages: InfoPage[] = [
         heading: "Sites outside Leeds",
         paragraphs: [
           "We consider sites across the United Kingdom. The limit is whether someone suitable can reach that location for the shifts you named. We do not claim an office, a branch, or a standing team in London, Manchester, or any other city.",
-          "If you only know the city, still send the postcode when you have it. City-wide copy would not tell us which gate, yard or reception the shift uses.",
+          "Regional pages describe London and the South East, the Midlands, the North West, Yorkshire and the North East, Scotland, and Wales and the South West. None of those pages is an office. If you only know the city, still send the postcode when you have it. City-wide copy would not tell us which gate, yard or reception the shift uses.",
         ],
       },
       {
@@ -226,7 +69,8 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
+      { href: "/locations", label: "Regional hubs" },
+      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
       { href: "/sectors/3pl-warehousing", label: "3PL and warehousing" },
       { href: "/insights/what-to-include-in-a-staffing-brief", label: "What to include in a brief" },
       findStaff,
@@ -266,8 +110,8 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
-      { href: "/services/ad-hoc-cover", label: "Ad hoc cover" },
+      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
+      { href: "/services/ad-hoc-emergency-cover", label: "Ad hoc cover" },
       { href: "/insights/agency-worker-regulations", label: "Agency worker regulations" },
       findStaff,
       apply,
@@ -306,7 +150,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
+      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
       { href: "/sectors", label: "Industries we staff" },
       { href: "/insights/planning-cover-for-a-seasonal-peak", label: "Planning a seasonal peak" },
       findStaff,
@@ -345,7 +189,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-staffing", label: "Temporary staffing" },
+      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
       { href: "/locations/leeds-staffing-agency", label: "Leeds base" },
       { href: "/insights/agency-worker-regulations", label: "Agency worker regulations" },
       apply,
@@ -384,7 +228,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/seasonal-staffing", label: "Seasonal staffing" },
+      { href: "/services/temporary-seasonal-staffing", label: "Seasonal staffing" },
       { href: "/sectors/event-venues", label: "Event venues" },
       { href: "/sectors/3pl-warehousing", label: "3PL and warehousing" },
       findStaff,
@@ -460,14 +304,9 @@ export function pageMetadata(page: InfoPage): Metadata {
 }
 
 export function serviceCard(id: string): { href: string; extra?: PageLink } | undefined {
-  if (id === "service-temporary") {
-    return {
-      href: "/services/temporary-staffing",
-      extra: { href: "/services/seasonal-staffing", label: "Seasonal staffing" },
-    };
-  }
+  if (id === "service-temporary") return { href: "/services/temporary-seasonal-staffing" };
   if (id === "service-permanent") return { href: "/services/permanent-recruitment" };
-  if (id === "service-ad-hoc") return { href: "/services/ad-hoc-cover" };
+  if (id === "service-ad-hoc") return { href: "/services/ad-hoc-emergency-cover" };
   return undefined;
 }
 

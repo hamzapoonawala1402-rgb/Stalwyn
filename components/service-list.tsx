@@ -1,4 +1,5 @@
-import { services } from "@/lib/content";
+import Link from "next/link";
+import { services } from "@/lib/services";
 
 export function ServiceList() {
   return (
@@ -6,9 +7,11 @@ export function ServiceList() {
       <h2 id="services-title">Staffing services</h2>
       <ul className="term-list">
         {services.map((service) => (
-          <li key={service.id} id={service.id}>
-            <h3>{service.title}</h3>
-            <p>{service.summary}</p>
+          <li key={service.slug}>
+            <h3>
+              <Link href={service.path}>{service.navLabel}</Link>
+            </h3>
+            <p>{service.cardSummary}</p>
           </li>
         ))}
       </ul>
