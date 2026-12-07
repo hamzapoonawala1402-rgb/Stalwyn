@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import type { DraftFormContent, FormField } from "@/lib/content";
 import { downloadFormDraft } from "@/lib/download-draft";
 
@@ -77,9 +77,12 @@ export function DraftForm({ form }: DraftFormProps) {
   const reactId = useId();
   const noteId = `${form.id}-note`;
   const [status, setStatus] = useState("");
+  const [pending, setPending] = useState(false);
+  const sending = useRef(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending.current) return;
     const element = event.currentTarget;
 
     if (!element.checkValidity()) {
@@ -90,8 +93,59 @@ export function DraftForm({ form }: DraftFormProps) {
       return;
     }
 
-    downloadFormDraft(element, form.filename);
-    setStatus("Draft downloaded. It is saved on this device and has not been sent anywhere.");
+    if (form.delivery !== "email") {
+      downloadFormDraft(element, form.filename);
+      setStatus("Draft downloaded. It is saved on this device and has not been sent anywhere.");
+      return;
+    }
+
+    sending.current = true;
+    setPending(true);
+    setStatus("");
+
+    try {
+      const fields: Record<string, string | string[]> = {};
+      const grouped = new Map<string, string[]>();
+      let honeypot = "";
+
+      for (const [name, raw] of new FormData(element).entries()) {
+        if (typeof raw !== "string") continue;
+        if (name === "hp_field") {
+          honeypot = raw;
+          continue;
+        }
+        const existing = grouped.get(name);
+        if (existing) existing.push(raw);
+        else grouped.set(name, [raw]);
+      }
+
+      for (const [name, values] of grouped) {
+        fields[name] = values.length > 1 ? values : (values[0] ?? "");
+      }
+
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ fields, hp_field: honeypot }),
+      });
+
+      if (!response.ok) {
+        setStatus(
+          response.status === 400
+            ? "Please check the form and try again."
+            : "We couldn't send that enquiry. Please try again in a moment.",
+        );
+        return;
+      }
+
+      element.reset();
+      setStatus("Enquiry sent. It is on its way to info@stalwynworkforce.com.");
+    } catch {
+      setStatus("We couldn't send that enquiry. Please try again in a moment.");
+    } finally {
+      sending.current = false;
+      setPending(false);
+    }
   }
 
   return (
@@ -99,6 +153,7 @@ export function DraftForm({ form }: DraftFormProps) {
       id={form.id}
       className="enquiry"
       aria-describedby={noteId}
+      aria-busy={pending}
       onSubmit={onSubmit}
       noValidate={false}
     >
@@ -126,8 +181,14 @@ export function DraftForm({ form }: DraftFormProps) {
 
         return <Control key={field.name} field={field} formId={form.id} />;
       })}
-      <button className="button" type="submit">
-        {form.submitLabel}
+      {form.delivery === "email" ? (
+        <label className="hp" aria-hidden="true">
+          Leave this blank
+          <input type="text" name="hp_field" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      ) : null}
+      <button className="button" type="submit" disabled={pending}>
+        {pending ? "Sending…" : form.submitLabel}
       </button>
       <p className="form-status" role="status">
         {status}
