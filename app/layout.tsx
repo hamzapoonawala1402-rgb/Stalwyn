@@ -1,28 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { jsonLd, site } from "@/lib/content";
+import { buildJsonLd, site } from "@/lib/content";
+import { getSiteUrl, isIndexableSite } from "@/lib/site-url";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = getSiteUrl();
+const indexable = isIndexableSite(siteUrl);
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl,
   title: site.title,
   description: site.description,
   applicationName: site.name,
+  alternates: { canonical: "/" },
   icons: { icon: "/brand/mark.svg" },
-  robots: { index: true, follow: true },
+  robots: indexable
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   openGraph: {
-    title: "Stalwyn Workforce | UK Staffing & Recruitment",
+    title: site.title,
     description: site.shortDescription,
     type: "website",
     locale: "en_GB",
+    url: "/",
     siteName: site.name,
     images: [
       {
         url: "/images/warehouse.webp",
         alt: "Warehouse operative on a distribution floor",
+        width: 1280,
+        height: 720,
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.shortDescription,
+    images: ["/images/warehouse.webp"],
   },
 };
 
@@ -33,10 +47,11 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const jsonLd = JSON.stringify(buildJsonLd(siteUrl.origin)).replace(/</g, "\\u003c");
   return (
     <html lang="en-GB">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         {children}
       </body>
     </html>

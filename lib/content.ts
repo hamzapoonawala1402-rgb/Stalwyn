@@ -57,9 +57,18 @@ export const site = {
   name: "Stalwyn Workforce",
   title: "UK Staffing and Recruitment Agency | Stalwyn Workforce",
   description:
-    "Stalwyn Workforce supplies temporary and seasonal teams, permanent hires and ad hoc shift cover for UK businesses across logistics, industrial, admin, cleaning and venue work.",
+    "Stalwyn Workforce supplies temporary, seasonal, permanent and ad hoc staff for UK employers, and takes applications from people looking for work.",
   shortDescription:
-    "UK staffing and recruitment. Temporary, seasonal, permanent and ad hoc cover, matched to the duties on site.",
+    "Temporary, seasonal, permanent and ad hoc UK staffing for employers, and applications for people looking for work.",
+};
+
+export const contact = {
+  streetAddress: "Limewood Approach",
+  addressLocality: "Leeds",
+  postalCode: "LS14 1G",
+  addressCountry: "GB",
+  telephone: "+447879450212",
+  telephoneDisplay: "+44 7879 450212",
 };
 
 export const nav = [
@@ -72,7 +81,7 @@ export const nav = [
 export const hero = {
   title: "Staffing and recruitment for UK businesses",
   summary:
-    "Temporary and seasonal teams, permanent hires and short-notice shift cover. Every brief is built around the roles, sites and shift patterns you need filled.",
+    "Temporary and seasonal teams, permanent hires and short-notice shift cover. Tell us the roles, sites and shift patterns you need filled, or apply if you are looking for that work.",
   primary: { href: "#employers", label: "Find staff" },
   secondary: { href: "#jobseekers", label: "Apply for work" },
   image: {
@@ -149,7 +158,7 @@ export const industryOptions = [...industries.map((item) => item.title), "Other"
 export const roles = [
   {
     src: "/images/photo-events.webp",
-    alt: "Event staff preparing a concert venue concourse",
+    alt: "Venue staff setting up a queue in a stadium concourse",
     caption: "Event set-up, welcome and venue support",
     width: 1200,
     height: 800,
@@ -187,7 +196,7 @@ const dutyOptions = [
 
 export const employerEnquiry = {
   id: "employers",
-  title: "Business enquiry",
+  title: "Employer enquiry",
   intro:
     "Tell us the duties, the site and when you need people. A precise brief is what we match against.",
   form: {
@@ -295,7 +304,7 @@ export const workTypes = [
 
 export const candidateApplication = {
   id: "jobseekers",
-  title: "Candidate application",
+  title: "Apply for work",
   intro:
     "Tell us the work you want, where you can travel and when you can start. We use this to see which live briefs fit.",
   form: {
@@ -396,7 +405,7 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
     question: "What should I include in a staffing enquiry?",
     answer: [
       "Use the ",
-      { href: "#employers", label: "business enquiry form" },
+      { href: "#employers", label: "employer enquiry form" },
       " to set out the actual duties, site postcode, headcount, shift pattern and start date. Add any equipment, licences or experience the role needs.",
     ],
   },
@@ -412,26 +421,84 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
       "We cover sites across the United Kingdom. Include the town or postcode so we can confirm who can reach that location.",
     ],
   },
+  {
+    question: "How do I apply for work?",
+    answer: [
+      "Use the ",
+      { href: "#jobseekers", label: "candidate application" },
+      " to give your location, the type of work you want, and when you can start.",
+    ],
+  },
 ];
 
-export const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "EmploymentAgency",
-      name: "Stalwyn Workforce",
-      description: site.description,
-      areaServed: { "@type": "Country", name: "United Kingdom" },
-      knowsLanguage: "en-GB",
-      makesOffer: services.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.title,
-          description: service.summary,
-          areaServed: "United Kingdom",
+function plainText(parts: RichPart[]): string {
+  return parts.map((part) => (typeof part === "string" ? part : part.label)).join("");
+}
+
+/**
+ * Homepage structured data.
+ * [PLACEHOLDER] company number — add a UK company number only after you supply one.
+ */
+export function buildJsonLd(origin: string) {
+  const organizationId = `${origin}/#organization`;
+  const websiteId = `${origin}/#website`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EmploymentAgency",
+        "@id": organizationId,
+        name: site.name,
+        url: `${origin}/`,
+        description: site.description,
+        email: "info@stalwynworkforce.com",
+        telephone: contact.telephone,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: contact.streetAddress,
+          addressLocality: contact.addressLocality,
+          postalCode: contact.postalCode,
+          addressCountry: contact.addressCountry,
         },
-      })),
-    },
-  ],
-};
+        logo: `${origin}/brand/mark.svg`,
+        image: `${origin}/images/warehouse.webp`,
+        areaServed: { "@type": "Country", name: "United Kingdom" },
+        knowsLanguage: "en-GB",
+        makesOffer: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${origin}/#${service.id}`,
+            name: service.title,
+            description: service.summary,
+            provider: { "@id": organizationId },
+            areaServed: { "@type": "Country", name: "United Kingdom" },
+          },
+        })),
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: `${origin}/`,
+        name: site.name,
+        inLanguage: "en-GB",
+        publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${origin}/#faq`,
+        url: `${origin}/#faq-title`,
+        isPartOf: { "@id": websiteId },
+        inLanguage: "en-GB",
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: plainText(item.answer),
+          },
+        })),
+      },
+    ],
+  };
+}

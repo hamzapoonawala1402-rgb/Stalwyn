@@ -4,14 +4,14 @@ export function IndustryList() {
   return (
     <section className="wrap sectors industries" id="industries" aria-labelledby="industries-title">
       <h2 id="industries-title">Industries we serve</h2>
-      <dl>
+      <ul className="term-list">
         {industries.map((industry) => (
-          <div key={industry.title}>
-            <dt>{industry.title}</dt>
-            <dd>{industry.summary}</dd>
-          </div>
+          <li key={industry.title}>
+            <h3>{industry.title}</h3>
+            <p>{industry.summary}</p>
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   );
 }
