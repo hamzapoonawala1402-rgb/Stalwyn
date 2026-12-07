@@ -49,6 +49,8 @@ export type DraftFormContent = {
   fields: FormField[];
   /** Posts the form to the server, which emails the submission. */
   delivery?: "email";
+  sentStatus?: string;
+  sendError?: string;
 };
 
 export const site = {
@@ -183,9 +185,6 @@ const dutyOptions = [
   "Personal care",
 ];
 
-const draftNote =
-  "This stays on your device. Submitting downloads a text draft — nothing is sent to a server.";
-
 export const employerEnquiry = {
   id: "employers",
   title: "Business enquiry",
@@ -197,6 +196,8 @@ export const employerEnquiry = {
     delivery: "email",
     note: "Submitting emails this enquiry to info@stalwynworkforce.com.",
     submitLabel: "Send enquiry",
+    sentStatus: "Enquiry sent. It is on its way to info@stalwynworkforce.com.",
+    sendError: "We couldn't send that enquiry. Please try again in a moment.",
     fields: [
       {
         kind: "text",
@@ -300,8 +301,11 @@ export const candidateApplication = {
   form: {
     id: "candidate-form",
     filename: "stalwyn-candidate-application",
-    note: draftNote,
-    submitLabel: "Download application draft",
+    delivery: "email",
+    note: "Submitting emails this application to info@stalwynworkforce.com.",
+    submitLabel: "Send application",
+    sentStatus: "Application sent. It is on its way to info@stalwynworkforce.com.",
+    sendError: "We couldn't send that application. Please try again in a moment.",
     fields: [
       {
         kind: "text",

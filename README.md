@@ -25,13 +25,11 @@ npm run lint
 - `app/` — App Router entry, layout, metadata, global styles and the enquiry API
 - `components/` — header, page sections and the shared form
 - `lib/content.ts` — copy, navigation, form fields and structured data
-- `lib/download-draft.ts` — builds the text file the candidate application downloads
-- `lib/enquiry-mail.ts` — checks a business enquiry and emails it
+- `lib/download-draft.ts` — builds a text draft when a form is not emailed
+- `lib/enquiry-mail.ts` — checks a form submission and emails it
 - `public/brand/` — logo
 - `public/images/` — photography
 
 ## Forms
 
-The business enquiry posts to the site and emails the submission to info@stalwynworkforce.com. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASSWORD` so the server can send that mail. See `.env.example`. `SMTP_FROM` is optional and must be an address that account is allowed to send as.
-
-The candidate application does not post data to a server. Submitting checks the fields, then downloads a `.txt` draft onto the device.
+The business enquiry and the candidate application both post to the site and email the submission to info@stalwynworkforce.com. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASSWORD` so the server can send that mail. See `.env.example`. `SMTP_FROM` is optional and must be an address that account is allowed to send as.

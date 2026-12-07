@@ -126,22 +126,22 @@ export function DraftForm({ form }: DraftFormProps) {
       const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ fields, hp_field: honeypot }),
+        body: JSON.stringify({ formId: form.id, fields, hp_field: honeypot }),
       });
 
       if (!response.ok) {
         setStatus(
           response.status === 400
             ? "Please check the form and try again."
-            : "We couldn't send that enquiry. Please try again in a moment.",
+            : (form.sendError ?? "We couldn't send that. Please try again in a moment."),
         );
         return;
       }
 
       element.reset();
-      setStatus("Enquiry sent. It is on its way to info@stalwynworkforce.com.");
+      setStatus(form.sentStatus ?? "Sent. It is on its way to info@stalwynworkforce.com.");
     } catch {
-      setStatus("We couldn't send that enquiry. Please try again in a moment.");
+      setStatus(form.sendError ?? "We couldn't send that. Please try again in a moment.");
     } finally {
       sending.current = false;
       setPending(false);
