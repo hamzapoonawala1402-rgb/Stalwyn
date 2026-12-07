@@ -21,6 +21,7 @@ body {
 
 h1,
 h2,
+h3,
 p,
 dl,
 dd,
@@ -159,26 +160,33 @@ nav a:hover,
   margin-bottom: 20px;
 }
 
-.sectors dl {
+.sectors .term-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.sectors dl > div {
+.sectors .term-list > li {
   border-top: 1px solid var(--border);
   padding-block: 13px;
 }
 
-.services dl > div {
+.services .term-list > li {
   border-top: 2px solid var(--green);
 }
 
-dt {
+.sectors h3,
+.staffing-faq h3 {
+  font-size: 1rem;
   font-weight: 680;
+  line-height: 1.6;
+  letter-spacing: normal;
 }
 
-dd,
+.term-list p,
 .split > div p {
   color: var(--body);
 }
@@ -392,16 +400,19 @@ dd,
   margin-bottom: 16px;
 }
 
-.staffing-faq dl {
+.staffing-faq .term-list {
   max-width: 76ch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.staffing-faq dl > div {
+.staffing-faq .term-list > li {
   border-top: 1px solid var(--border);
   padding-block: 12px;
 }
 
-.staffing-faq dt {
+.staffing-faq h3 {
   margin-bottom: 4px;
 }
 
@@ -440,7 +451,7 @@ dd,
     gap: 12px;
   }
 
-  .sectors dl,
+  .sectors .term-list,
   .difference-inner,
   .gallery-grid,
   .enquiry {

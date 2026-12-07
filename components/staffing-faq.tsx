@@ -16,16 +16,16 @@ export function StaffingFaq() {
   return (
     <section className="wrap staffing-faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Staffing enquiries</h2>
-      <dl>
+      <ul className="term-list">
         {faqs.map((item) => (
-          <div key={item.question}>
-            <dt>{item.question}</dt>
-            <dd>
+          <li key={item.question}>
+            <h3>{item.question}</h3>
+            <p>
               <RichText parts={item.answer} />
-            </dd>
-          </div>
+            </p>
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   );
 }

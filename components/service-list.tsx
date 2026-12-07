@@ -4,14 +4,14 @@ export function ServiceList() {
   return (
     <section className="wrap sectors services" id="services" aria-labelledby="services-title">
       <h2 id="services-title">Staffing services</h2>
-      <dl>
+      <ul className="term-list">
         {services.map((service) => (
-          <div key={service.id}>
-            <dt id={service.id}>{service.title}</dt>
-            <dd>{service.summary}</dd>
-          </div>
+          <li key={service.id} id={service.id}>
+            <h3>{service.title}</h3>
+            <p>{service.summary}</p>
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   );
 }
