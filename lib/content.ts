@@ -72,10 +72,13 @@ export const contact = {
 };
 
 export const nav = [
-  { href: "#services", label: "Services" },
-  { href: "#industries", label: "Industries" },
-  { href: "#employers", label: "Employers" },
-  { href: "#jobseekers", label: "Jobseekers" },
+  { href: "/#services", label: "Services" },
+  { href: "/#industries", label: "Industries" },
+  { href: "/sectors", label: "Sectors" },
+  { href: "/locations", label: "Locations" },
+  { href: "/insights", label: "Guides" },
+  { href: "/#employers", label: "Employers" },
+  { href: "/#jobseekers", label: "Jobseekers" },
 ] as const;
 
 export const hero = {
@@ -385,28 +388,42 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
   {
     question: "What types of staffing does Stalwyn offer?",
     answer: [
-      { href: "#service-temporary", label: "Temporary and seasonal staffing" },
-      " for planned cover, ",
-      { href: "#service-permanent", label: "permanent recruitment" },
-      " for long-term hires, and ",
-      { href: "#service-ad-hoc", label: "ad hoc staffing" },
+      { href: "/services/temporary-seasonal-staffing", label: "Temporary and seasonal staffing" },
+      " for planned cover and dated peaks, ",
+      { href: "/services/permanent-recruitment", label: "permanent recruitment" },
+      " for hires you want to keep, and ",
+      { href: "/services/ad-hoc-emergency-cover", label: "ad hoc cover" },
       " for a named shift or a short-notice gap.",
     ],
   },
   {
     question: "Which roles can Stalwyn help fill?",
     answer: [
-      "Light industrial, HGV and transport, third-party logistics, administration, non-clinical support, cleaning, and events and venues. The ",
-      { href: "#industries", label: "industry list" },
-      " shows what each covers. We do not supply clinical care or personal care.",
+      "Sector pages cover ",
+      { href: "/sectors/3pl-warehousing", label: "3PL and warehousing" },
+      ", ",
+      { href: "/sectors/hgv-driving-logistics", label: "HGV and commercial driving" },
+      ", ",
+      { href: "/sectors/construction-labour", label: "construction labour" },
+      ", ",
+      { href: "/sectors/event-venues", label: "event venues" },
+      ", ",
+      { href: "/sectors/stadium-staffing", label: "stadium and matchday staffing" },
+      ", and ",
+      { href: "/sectors/non-clinical-healthcare", label: "non-clinical healthcare" },
+      ". The ",
+      { href: "/sectors", label: "sector list" },
+      " links them. The enquiry form also lists light industrial, administration and cleaning. We do not supply clinical care or personal care.",
     ],
   },
   {
     question: "What should I include in a staffing enquiry?",
     answer: [
       "Use the ",
-      { href: "#employers", label: "employer enquiry form" },
-      " to set out the actual duties, site postcode, headcount, shift pattern and start date. Add any equipment, licences or experience the role needs.",
+      { href: "/#employers", label: "employer enquiry form" },
+      " to set out the actual duties, site postcode, headcount, shift pattern and start date. The ",
+      { href: "/insights/what-to-include-in-a-staffing-brief", label: "staffing brief guide" },
+      " lists what to include.",
     ],
   },
   {
@@ -418,15 +435,21 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
   {
     question: "Where do you place staff?",
     answer: [
-      "We cover sites across the United Kingdom. Include the town or postcode so we can confirm who can reach that location.",
+      "Stalwyn Workforce is based in Leeds and considers sites across the United Kingdom. Include the town or postcode so we can confirm who can reach that location. The ",
+      { href: "/locations/leeds-staffing-agency", label: "Leeds page" },
+      " explains the office. ",
+      { href: "/locations", label: "Regional hubs" },
+      " describe the kinds of sites in each part of the UK. They are not branches.",
     ],
   },
   {
     question: "How do I apply for work?",
     answer: [
       "Use the ",
-      { href: "#jobseekers", label: "candidate application" },
-      " to give your location, the type of work you want, and when you can start.",
+      { href: "/#jobseekers", label: "candidate application" },
+      ". The ",
+      { href: "/insights/applying-for-agency-work", label: "application guide" },
+      " explains what we ask for.",
     ],
   },
 ];
@@ -464,17 +487,20 @@ export function buildJsonLd(origin: string) {
         image: `${origin}/images/warehouse.webp`,
         areaServed: { "@type": "Country", name: "United Kingdom" },
         knowsLanguage: "en-GB",
-        makesOffer: services.map((service) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            "@id": `${origin}/#${service.id}`,
-            name: service.title,
-            description: service.summary,
-            provider: { "@id": organizationId },
-            areaServed: { "@type": "Country", name: "United Kingdom" },
-          },
-        })),
+        makesOffer: [
+          ...services.map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              "@id": `${origin}${servicePaths[service.id]}`,
+              name: service.title,
+              url: `${origin}${servicePaths[service.id]}`,
+              description: service.summary,
+              provider: { "@id": organizationId },
+              areaServed: { "@type": "Country", name: "United Kingdom" },
+            },
+          })),
+        ],
       },
       {
         "@type": "WebSite",
@@ -484,21 +510,32 @@ export function buildJsonLd(origin: string) {
         inLanguage: "en-GB",
         publisher: { "@id": organizationId },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${origin}/#faq`,
-        url: `${origin}/#faq-title`,
-        isPartOf: { "@id": websiteId },
-        inLanguage: "en-GB",
-        mainEntity: faqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: plainText(item.answer),
-          },
-        })),
-      },
     ],
+  };
+}
+
+const servicePaths: Record<(typeof services)[number]["id"], string> = {
+  "service-temporary": "/services/temporary-seasonal-staffing",
+  "service-permanent": "/services/permanent-recruitment",
+  "service-ad-hoc": "/services/ad-hoc-emergency-cover",
+};
+
+/** FAQ structured data. Render this only on the homepage, where the questions are visible. */
+export function faqJsonLd(origin: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${origin}/#faq`,
+    url: `${origin}/#faq-title`,
+    isPartOf: { "@id": `${origin}/#website` },
+    inLanguage: "en-GB",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: plainText(item.answer),
+      },
+    })),
   };
 }
