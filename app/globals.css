@@ -441,6 +441,88 @@ nav a:hover,
   text-underline-offset: 3px;
 }
 
+.sectors h3 a {
+  text-decoration: none;
+}
+
+.sectors h3 a:hover {
+  text-decoration: underline;
+}
+
+.article {
+  padding-top: 32px;
+  padding-bottom: 20px;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: 4px;
+  margin-bottom: 16px;
+  color: var(--body);
+  font-size: 0.875rem;
+}
+
+.crumbs > * + *::before {
+  content: "/";
+  margin-inline: 8px;
+}
+
+.crumbs a {
+  text-underline-offset: 3px;
+}
+
+.kicker {
+  margin-bottom: 8px;
+  color: var(--green);
+  font: 600 0.72rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.article h1 {
+  font-size: clamp(2.1rem, 3.6vw, 3.15rem);
+  font-weight: 680;
+  max-width: 22ch;
+}
+
+.lede {
+  margin-top: 14px;
+  max-width: 66ch;
+  color: var(--body);
+}
+
+.actions {
+  margin-top: 18px;
+}
+
+.index-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  max-width: 76ch;
+}
+
+.index-list > li {
+  border-top: 1px solid var(--border);
+  padding-block: 14px;
+}
+
+.index-list h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.index-list p {
+  margin-top: 6px;
+  color: var(--body);
+}
+
+.staffing-faq > .lede {
+  margin-bottom: 4px;
+}
+
 @media (max-width: 820px) {
   .wrap {
     width: calc(100% - 40px);

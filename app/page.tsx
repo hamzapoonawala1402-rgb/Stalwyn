@@ -3,6 +3,7 @@ import { DifferenceBand } from "@/components/difference-band";
 import { EmployerEnquiry } from "@/components/employer-enquiry";
 import { Hero } from "@/components/hero";
 import { IndustryList } from "@/components/industry-list";
+import { SectorList } from "@/components/sector-list";
 import { RoleGallery } from "@/components/role-gallery";
 import { ServiceList } from "@/components/service-list";
 import { SiteFooter } from "@/components/site-footer";
@@ -22,6 +23,7 @@ export default function HomePage() {
           <ServiceList />
           <DifferenceBand />
           <IndustryList />
+          <SectorList />
           <RoleGallery />
           <EmployerEnquiry />
           <CandidateApplication />

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { contact } from "@/lib/content";
 
 export function SiteFooter() {
@@ -12,6 +13,7 @@ export function SiteFooter() {
         </span>
       </a>
       <div className="foot-note">
+        <Link href="/sectors">Sectors</Link>
         <span>Staffing and recruitment across the United Kingdom</span>
         <address>
           <span>
