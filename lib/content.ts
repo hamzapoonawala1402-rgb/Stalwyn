@@ -144,7 +144,11 @@ export const industries = [
   {
     title: "Non-Clinical Assignments",
     summary:
-      "Reception, scheduling and operational support in healthcare settings. Not clinical care.",
+      "Hospital porters, domestic teams, ward hosts, medical reception and other non-clinical healthcare support.",
+  },
+  {
+    title: "Clinical Care",
+    summary: "Clinical care staffing for hospitals and care settings.",
   },
   {
     title: "Cleaning Staff",
@@ -411,12 +415,12 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
       ", ",
       { href: "/sectors/stadium-staffing", label: "stadium and matchday staffing" },
       ", and ",
-      { href: "/sectors/non-clinical-healthcare", label: "non-clinical healthcare" },
+      { href: "/sectors/non-clinical-healthcare", label: "non-clinical and clinical healthcare" },
       ". ",
       { href: "/healthcare-recruitment", label: "Healthcare recruitment in England" },
       " is limited to hospitals in England. The ",
       { href: "/sectors", label: "sector list" },
-      " links them. The enquiry form also lists light industrial, administration and cleaning. We do not supply clinical care or personal care.",
+      " links them. The enquiry form also lists light industrial, administration, cleaning, non-clinical assignments and clinical care.",
     ],
   },
   {

@@ -31,9 +31,9 @@ export const locations: Region[] = [
     h1: "Staffing in London and the South East",
     metaTitle: "London & South East Staff | Stalwyn Workforce",
     metaDescription:
-      "Stadiums, event venues, non-clinical NHS cover, Heathrow and M25 logistics, and construction across London and the South East.",
+      "Stadiums, event venues, NHS and clinical care cover, Heathrow and M25 logistics, and construction across London and the South East.",
     cardSummary:
-      "Stadiums, major venues, non-clinical NHS cover, Heathrow and M25 logistics, and construction.",
+      "Stadiums, major venues, NHS and clinical care cover, Heathrow and M25 logistics, and construction.",
     summary:
       "London and the South East is one enquiry area, not one journey. A stadium in London, a cargo site near Heathrow, a warehouse on the M25 and a construction phase in Kent or Essex are different posts. Stalwyn is based in Leeds. This page is not a London office, and it is not a promise that someone can reach every postcode inside the M25.",
     context: [
@@ -43,9 +43,9 @@ export const locations: Region[] = [
           "Matchdays, concerts and exhibitions in London and the South East are briefed as the dates you already have: the venue postcode, the call times, the posts and the headcount. Front of house, spectator services, catering support on a concourse, stewarding and setup or turnaround are different duties. A licence is asked for only when the duty is licensable under the Private Security Industry Act 2001. This is not hotel or restaurant staffing, and a fixture at one venue is not cover for a site the other side of the orbital.",
       },
       {
-        title: "Non-clinical cover for NHS trusts",
+        title: "Hospital and clinical care cover for NHS trusts",
         detail:
-          "Hospital porters, domestic and hygiene staff, ward hosts and medical receptionists can be briefed for NHS trusts in London and the South East. The brief names the hospital postcode and the shift. Clinical care and personal care are not supplied. Stalwyn does not claim a place on an NHS framework or a contract with any trust.",
+          "Hospital porters, domestic and hygiene staff, ward hosts, medical receptionists and clinical care roles can be briefed for NHS trusts in London and the South East. The brief names the hospital postcode and the shift. Stalwyn does not claim a place on an NHS framework or a contract with any trust.",
       },
       {
         title: "Heathrow and M25 logistics",
@@ -135,11 +135,11 @@ export const locations: Region[] = [
     h1: "Staffing in North West England",
     metaTitle: "North West England Staff | Stalwyn Workforce",
     metaDescription:
-      "Manchester and Liverpool stadiums, port and 3PL distribution, non-clinical healthcare and construction in the North West.",
+      "Manchester and Liverpool stadiums, port and 3PL distribution, healthcare, clinical care and construction in the North West.",
     cardSummary:
       "Manchester and Liverpool stadiums, port and inland 3PL, healthcare and construction.",
     summary:
-      "North West England covers two large cities and the logistics that sits between them. Manchester and Liverpool are not one travel area. Stadium operations, port-linked distribution, inland warehouses, non-clinical hospital cover and construction each need their own postcode. There is no Stalwyn office in Manchester or Liverpool. The base is in Leeds.",
+      "North West England covers two large cities and the logistics that sits between them. Manchester and Liverpool are not one travel area. Stadium operations, port-linked distribution, inland warehouses, hospital and clinical care cover and construction each need their own postcode. There is no Stalwyn office in Manchester or Liverpool. The base is in Leeds.",
     context: [
       {
         title: "Manchester and Liverpool matchdays",
@@ -152,9 +152,9 @@ export const locations: Region[] = [
           "Distribution connected with the Port of Liverpool, and inland warehouse parks around Greater Manchester and the wider North West, are logistics sites. Port-side handling and an inland pick face are different duties, even for the same product. Name goods-in, pick, pack, inventory, dispatch or driving. Stalwyn does not claim to staff the port authority or any named park.",
       },
       {
-        title: "Non-clinical hospital cover",
+        title: "Hospital and clinical care cover",
         detail:
-          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for hospitals in Greater Manchester, Liverpool and the wider North West. Clinical care and personal care are not supplied. No NHS framework place and no trust contract is claimed.",
+          "Porters, domestic and hygiene staff, ward hosts, medical receptionists and clinical care roles can be requested for hospitals in Greater Manchester, Liverpool and the wider North West. No NHS framework place and no trust contract is claimed.",
       },
       {
         title: "City and infrastructure sites",
@@ -187,11 +187,11 @@ export const locations: Region[] = [
     h1: "Staffing in Yorkshire and the North East",
     metaTitle: "Yorkshire & North East Staff | Stalwyn Workforce",
     metaDescription:
-      "M1 and M62 warehousing and HGV routes, arenas, non-clinical healthcare and civil projects in Yorkshire and the North East.",
+      "M1 and M62 warehousing and HGV routes, arenas, healthcare, clinical care and civil projects in Yorkshire and the North East.",
     cardSummary:
       "M1 and M62 warehousing and HGV routes, arenas, healthcare and civil projects.",
     summary:
-      "The Leeds office is in this region. That does not make Sheffield, Hull or Newcastle a local shift. Yorkshire and the North East runs from warehousing on the M1 and the M62, across HGV routes including the A1(M), to arena dates and non-clinical hospital cover and civil projects. Each site is still a postcode.",
+      "The Leeds office is in this region. That does not make Sheffield, Hull or Newcastle a local shift. Yorkshire and the North East runs from warehousing on the M1 and the M62, across HGV routes including the A1(M), to arena dates and hospital and clinical care cover and civil projects. Each site is still a postcode.",
     context: [
       {
         title: "The Leeds office is not the whole region",
@@ -211,7 +211,7 @@ export const locations: Region[] = [
       {
         title: "Hospitals and civil engineering",
         detail:
-          "Non-clinical hospital roles are porters, domestic and hygiene staff, ward hosts and medical receptionists. Clinical care is not supplied, and no NHS framework is claimed. Civil projects, including highways and utilities, are briefed as the phase and the card that site asks for. A hospital and a civil site are not one booking.",
+          "Hospital roles include porters, domestic and hygiene staff, ward hosts, medical receptionists and clinical care. No NHS framework is claimed. Civil projects, including highways and utilities, are briefed as the phase and the card that site asks for. A hospital and a civil site are not one booking.",
       },
     ],
     briefing: [
@@ -239,7 +239,7 @@ export const locations: Region[] = [
     h1: "Staffing in Scotland",
     metaTitle: "Scotland Staffing Cover | Stalwyn Workforce",
     metaDescription:
-      "Central Belt logistics, Edinburgh and Glasgow venues and stadiums, non-clinical healthcare and construction in Scotland.",
+      "Central Belt logistics, Edinburgh and Glasgow venues and stadiums, healthcare, clinical care and construction in Scotland.",
     cardSummary:
       "Central Belt logistics, Edinburgh and Glasgow venues and stadiums, healthcare and construction.",
     summary:
@@ -256,9 +256,9 @@ export const locations: Region[] = [
           "Conferences, exhibitions, matches and concerts are dated per venue. Edinburgh and Glasgow are not one call, including during a festival period. Front of house, stewarding, spectator services and setup or turnaround are written as those tasks. Hotel and restaurant staffing is not supplied. A licence is relevant only where the duty is licensable.",
       },
       {
-        title: "Non-clinical roles in Scottish hospitals",
+        title: "Hospital and clinical care roles in Scotland",
         detail:
-          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for NHS hospitals in Scotland. The hospital postcode and the shift are required. Clinical care and personal care are not supplied. Stalwyn does not claim a contract with a health board.",
+          "Porters, domestic and hygiene staff, ward hosts, medical receptionists and clinical care roles can be requested for NHS hospitals in Scotland. The hospital postcode and the shift are required. Stalwyn does not claim a contract with a health board.",
       },
       {
         title: "Construction beyond a Central Belt assumption",
@@ -291,11 +291,11 @@ export const locations: Region[] = [
     h1: "Staffing in Wales and the South West",
     metaTitle: "Wales & South West Staff | Stalwyn Workforce",
     metaDescription:
-      "M4 corridor distribution, stadiums and venues, non-clinical healthcare and infrastructure labour in Wales and the South West.",
+      "M4 corridor distribution, stadiums and venues, healthcare, clinical care and infrastructure labour in Wales and the South West.",
     cardSummary:
       "M4 corridor distribution, stadiums and venues, healthcare and infrastructure labour.",
     summary:
-      "Wales and the South West share the M4 corridor and little else as a single trip. South Wales and the area around Bristol are different journeys because of the Severn crossing, and Devon or Cornwall is further again. Distribution, stadiums and venues, non-clinical healthcare and infrastructure labour are briefed per postcode. There is no Stalwyn office in Cardiff or Bristol. The office is in Leeds.",
+      "Wales and the South West share the M4 corridor and little else as a single trip. South Wales and the area around Bristol are different journeys because of the Severn crossing, and Devon or Cornwall is further again. Distribution, stadiums and venues, healthcare, clinical care and infrastructure labour are briefed per postcode. There is no Stalwyn office in Cardiff or Bristol. The office is in Leeds.",
     context: [
       {
         title: "Distribution along the M4",
@@ -308,9 +308,9 @@ export const locations: Region[] = [
           "Matchdays and other venue dates in South Wales and the South West are briefed per stadium or hall. Cardiff and Bristol are separate posts. Concourse support, spectator services, stewarding and turnaround are named as those tasks. This is not hotel or restaurant staffing, and one region's fixture list does not staff the other.",
       },
       {
-        title: "Non-clinical hospital roles",
+        title: "Hospital and clinical care roles",
         detail:
-          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for hospitals in Wales and the South West. Clinical care is not supplied. No health board, NHS trust or framework contract is claimed. The hospital postcode still has to be on the brief.",
+          "Porters, domestic and hygiene staff, ward hosts, medical receptionists and clinical care roles can be requested for hospitals in Wales and the South West. No health board, NHS trust or framework contract is claimed. The hospital postcode still has to be on the brief.",
       },
       {
         title: "Infrastructure labour",
