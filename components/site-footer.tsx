@@ -16,6 +16,7 @@ export function SiteFooter() {
         <Link href="/sectors">Sectors</Link>
         <Link href="/locations">Locations</Link>
         <Link href="/healthcare-recruitment">Healthcare</Link>
+        <Link href="/clinical-care">Clinical care</Link>
         <span>Staffing and recruitment across the United Kingdom</span>
         <address>
           <span>

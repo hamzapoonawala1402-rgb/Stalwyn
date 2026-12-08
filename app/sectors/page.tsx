@@ -18,7 +18,7 @@ export default function SectorsIndex() {
     <PageIndex
       kicker="Sectors"
       title="Sectors we staff"
-      lede="Each sector page sets out the work Stalwyn supplies, the roles a brief can name, and the checks made before anyone is proposed. Hotel and restaurant staffing is not supplied. Clinical care and personal care are not supplied."
+      lede="Each sector page sets out the work Stalwyn supplies, the roles a brief can name, and the checks made before anyone is proposed. Hotel and restaurant staffing is not supplied. Clinical care for hospitals in England is a separate page."
       pages={sectors.map((sector) => ({
         path: sector.path,
         h1: sector.h1,

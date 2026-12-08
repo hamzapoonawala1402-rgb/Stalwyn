@@ -7,7 +7,7 @@ export function HealthcareEngland() {
       <h2 id="healthcare-title">Healthcare recruitment in England</h2>
       <p className="lede">
         Non-clinical recruitment for hospitals in England: porters, domestic teams, ward hosts and medical
-        receptionists. Nursing, clinical care and personal care are not supplied.
+        receptionists. Registered nurses and healthcare assistants are in the clinical care section.
       </p>
       <ul className="term-list">
         {healthcareEngland.roles.map((role) => (

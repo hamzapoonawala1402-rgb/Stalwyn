@@ -45,7 +45,7 @@ export const locations: Region[] = [
       {
         title: "Non-clinical cover for NHS trusts",
         detail:
-          "Hospital porters, domestic and hygiene staff, ward hosts and medical receptionists can be briefed for NHS trusts in London and the South East. The brief names the hospital postcode and the shift. Clinical care and personal care are not supplied. Stalwyn does not claim a place on an NHS framework or a contract with any trust.",
+          "Hospital porters, domestic and hygiene staff, ward hosts and medical receptionists can be briefed for NHS trusts in London and the South East. The brief names the hospital postcode and the shift. Registered nurses and healthcare assistants are a separate clinical brief for that English hospital. Stalwyn does not claim a place on an NHS framework or a contract with any trust.",
       },
       {
         title: "Heathrow and M25 logistics",
@@ -154,7 +154,7 @@ export const locations: Region[] = [
       {
         title: "Non-clinical hospital cover",
         detail:
-          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for hospitals in Greater Manchester, Liverpool and the wider North West. Clinical care and personal care are not supplied. No NHS framework place and no trust contract is claimed.",
+          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for hospitals in Greater Manchester, Liverpool and the wider North West. Registered nurses and healthcare assistants are a separate clinical brief. No NHS framework place and no trust contract is claimed.",
       },
       {
         title: "City and infrastructure sites",
@@ -211,7 +211,7 @@ export const locations: Region[] = [
       {
         title: "Hospitals and civil engineering",
         detail:
-          "Non-clinical hospital roles are porters, domestic and hygiene staff, ward hosts and medical receptionists. Clinical care is not supplied, and no NHS framework is claimed. Civil projects, including highways and utilities, are briefed as the phase and the card that site asks for. A hospital and a civil site are not one booking.",
+          "Non-clinical hospital roles are porters, domestic and hygiene staff, ward hosts and medical receptionists. Registered nurses and healthcare assistants in England are a separate clinical brief, and no NHS framework is claimed. Civil projects, including highways and utilities, are briefed as the phase and the card that site asks for. A hospital and a civil site are not one booking.",
       },
     ],
     briefing: [
@@ -258,7 +258,7 @@ export const locations: Region[] = [
       {
         title: "Non-clinical roles in Scottish hospitals",
         detail:
-          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for NHS hospitals in Scotland. The hospital postcode and the shift are required. Clinical care and personal care are not supplied. Stalwyn does not claim a contract with a health board.",
+          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for NHS hospitals in Scotland. The hospital postcode and the shift are required. Clinical care is recruited for hospitals in England, not on a Scottish brief. Stalwyn does not claim a contract with a health board.",
       },
       {
         title: "Construction beyond a Central Belt assumption",
@@ -310,7 +310,7 @@ export const locations: Region[] = [
       {
         title: "Non-clinical hospital roles",
         detail:
-          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for hospitals in Wales and the South West. Clinical care is not supplied. No health board, NHS trust or framework contract is claimed. The hospital postcode still has to be on the brief.",
+          "Porters, domestic and hygiene staff, ward hosts and medical receptionists can be requested for hospitals in Wales and the South West. Clinical care for a hospital in England, including the South West, is a separate brief. A hospital in Wales is not that brief. No health board, NHS trust or framework contract is claimed. The hospital postcode still has to be on the brief.",
       },
       {
         title: "Infrastructure labour",

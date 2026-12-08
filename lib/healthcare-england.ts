@@ -1,6 +1,6 @@
 /**
  * Healthcare recruitment for England (en-GB).
- * Non-clinical hospital roles only. Not nursing, clinical care, or personal care.
+ * Non-clinical hospital roles in England. Clinical care is a separate England brief.
  * Do not add framework places, CQC registration, or performance figures here.
  */
 
@@ -22,9 +22,9 @@ export const healthcareEngland = {
   h1: "Healthcare recruitment in England",
   metaTitle: "Healthcare Recruitment England | Stalwyn Workforce",
   metaDescription:
-    "Non-clinical recruitment for hospitals in England: porters, domestic teams, ward hosts and receptionists. Not nursing or personal care.",
+    "Non-clinical recruitment for hospitals in England: porters, domestic teams, ward hosts and receptionists. Nurses are a separate brief.",
   summary:
-    "Healthcare recruitment on this page is for hospitals and other healthcare buildings in England. The roles are hospital porters, domestic and hygiene teams, ward hosts and medical receptionists. Stalwyn does not supply nursing. Stalwyn does not supply clinical care. Stalwyn does not supply personal care. The only office is in Leeds.",
+    "Healthcare recruitment on this page is for hospitals and other healthcare buildings in England. The roles are hospital porters, domestic and hygiene teams, ward hosts and medical receptionists. Registered nurses and healthcare assistants are a separate clinical brief. The only office is in Leeds.",
   roles: [
     {
       title: "Hospital porters",
@@ -74,7 +74,7 @@ export const healthcareEngland = {
     {
       title: "Duties this page does not take",
       detail:
-        "Nursing, healthcare assistant work, clinical care, personal care and medication are not supplied. Flag personal care on the enquiry so it is not treated as ordinary cover. People looking for a care role should not apply against this brief.",
+        "Nursing, healthcare assistant work and personal care are not supplied from this page. For a hospital in England, send those duties on the clinical care brief. Flag personal care on the enquiry so a portering or reception request is not treated as that work.",
     },
     {
       title: "Checks the brief has to ask for",
@@ -86,7 +86,7 @@ export const healthcareEngland = {
     {
       question: "Do you recruit nurses or healthcare assistants in England?",
       answer:
-        "No. This page is non-clinical recruitment for hospitals in England. Nursing, healthcare assistant work, clinical care and personal care are not supplied.",
+        "Not on this page. Registered nurses and healthcare assistants for hospitals in England are recruited on the clinical care page. This page is porters, domestic teams, ward hosts and medical receptionists.",
     },
     {
       question: "Does this page cover Scotland or Wales?",

@@ -76,6 +76,7 @@ export const nav = [
   { href: "/#industries", label: "Industries" },
   { href: "/sectors", label: "Sectors" },
   { href: "/healthcare-recruitment", label: "Healthcare" },
+  { href: "/clinical-care", label: "Clinical care" },
   { href: "/locations", label: "Locations" },
   { href: "/insights", label: "Guides" },
   { href: "/#employers", label: "Employers" },
@@ -144,7 +145,11 @@ export const industries = [
   {
     title: "Non-Clinical Assignments",
     summary:
-      "Reception, scheduling and operational support in healthcare settings. Not clinical care.",
+      "Reception, scheduling and operational support in healthcare settings. Not the clinical brief.",
+  },
+  {
+    title: "Clinical Care",
+    summary: "Registered nurses and healthcare assistants for hospitals in England.",
   },
   {
     title: "Cleaning Staff",
@@ -414,9 +419,11 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
       { href: "/sectors/non-clinical-healthcare", label: "non-clinical healthcare" },
       ". ",
       { href: "/healthcare-recruitment", label: "Healthcare recruitment in England" },
-      " is limited to hospitals in England. The ",
+      " covers porters, domestic teams, ward hosts and receptionists. ",
+      { href: "/clinical-care", label: "Clinical care in England" },
+      " covers registered nurses and healthcare assistants. The ",
       { href: "/sectors", label: "sector list" },
-      " links them. The enquiry form also lists light industrial, administration and cleaning. We do not supply clinical care or personal care.",
+      " links the sectors. The enquiry form also lists light industrial, administration and cleaning.",
     ],
   },
   {

@@ -105,7 +105,7 @@ export const pages: InfoPage[] = [
       {
         heading: "What this site does not do",
         paragraphs: [
-          "There is no job board and no invented list of live vacancies. Candidates apply with their location, the area of work, the type of work and their availability. We do not supply clinical care or personal care.",
+          "There is no job board and no invented list of live vacancies. Candidates apply with their location, the area of work, the type of work and their availability. Clinical care is recruited for hospitals in England. It is not part of a warehouse, venue or driving brief.",
         ],
       },
     ],
@@ -139,7 +139,7 @@ export const pages: InfoPage[] = [
         heading: "Tick the duties that need a closer look",
         paragraphs: [
           "The form asks whether the role includes HGV driving, food or drink production, packing or labelling, cleaning food-production lines or equipment, event security, searches or refusing entry, or personal care. Select any that apply.",
-          "Personal care and clinical care are not roles we supply. Flagging them tells us not to treat the enquiry as ordinary cover.",
+          "Personal care and clinical care in England are a separate brief. Flagging personal care tells us not to treat the enquiry as warehouse, venue or non-clinical cover.",
         ],
       },
       {
@@ -177,7 +177,7 @@ export const pages: InfoPage[] = [
       {
         heading: "Match the work we take",
         paragraphs: [
-          "The areas are light industrial, HGV and transport, third-party logistics, administration, non-clinical support, cleaning, and events and venues. Clinical care and personal care are not supplied.",
+          "The areas are light industrial, HGV and transport, third-party logistics, administration, non-clinical support, clinical care, cleaning, and events and venues. Clinical care is for hospitals in England. Say so in the area of work rather than describing it as general labour.",
           "Event security, food-production work and HGV driving are duties employers must flag. If that is your work, say so plainly in the experience field. Do not describe it as general labour.",
         ],
       },
@@ -314,6 +314,7 @@ const industryHrefs: Record<string, string> = {
   "Trucking & Transport": "/sectors/hgv-driving-logistics",
   "Third-Party Logistics (3PL)": "/sectors/3pl-warehousing",
   "Non-Clinical Assignments": "/sectors/non-clinical-healthcare",
+  "Clinical Care": "/clinical-care",
   "Events & Venues": "/sectors/event-venues",
 };
 

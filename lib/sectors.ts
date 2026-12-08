@@ -36,6 +36,7 @@ export type Sector = {
   relatedNote: string;
   related: string[];
   further?: { href: string; title: string; detail: string };
+  clinical?: { href: string; title: string; detail: string };
   faqs: readonly [SectorFaq, SectorFaq, SectorFaq, SectorFaq];
   image?: SectorImage;
 };
@@ -613,12 +614,12 @@ export const sectors: Sector[] = [
     cardSummary:
       "Hospital porters, domestic teams, ward hosts and medical receptionists. Not clinical care.",
     summary:
-      "Non-clinical staff for hospitals and other healthcare buildings in the United Kingdom: hospital porters, domestic and hygiene teams, ward hosts and medical receptionists. Stalwyn does not supply nursing. Stalwyn does not supply clinical care. Stalwyn does not supply personal care.",
+      "Non-clinical staff for hospitals and other healthcare buildings in the United Kingdom: hospital porters, domestic and hygiene teams, ward hosts and medical receptionists. Nursing and healthcare assistant work are not on this page. In England those roles are a separate clinical brief.",
     solutions: [
       {
         title: "Hospital portering",
         detail:
-          "Moving post, linen, specimens and equipment, and accompanying a patient between departments only in the way the brief describes. Going with a wheelchair or a bed is portering when it is not treatment and not personal care. If a task is personal care, do not send it as a standard booking. The enquiry asks you to flag personal care so it is reviewed and not progressed as ordinary cover.",
+          "Moving post, linen, specimens and equipment, and accompanying a patient between departments only in the way the brief describes. Going with a wheelchair or a bed is portering when it is not treatment and not personal care. If a task is personal care, send it as a clinical brief for an English hospital, not as portering.",
       },
       {
         title: "Domestic and hygiene teams",
@@ -676,7 +677,7 @@ export const sectors: Sector[] = [
       {
         title: "What this is not",
         detail:
-          "Stalwyn does not claim registration with the Care Quality Commission. Regulated clinical activities are not supplied. " +
+          "Stalwyn does not claim registration with the Care Quality Commission. Regulated clinical activities are not supplied from this page. In England they are a separate brief. " +
           recMembership,
       },
     ],
@@ -687,18 +688,24 @@ export const sectors: Sector[] = [
       href: "/healthcare-recruitment",
       title: "Healthcare recruitment in England",
       detail:
-        "Hospitals in England are also briefed on a separate page. Scotland and Wales stay on this UK page. Nursing and personal care are not supplied on either page.",
+        "Hospitals in England are also briefed on a separate non-clinical page. Scotland and Wales stay on this UK page.",
+    },
+    clinical: {
+      href: "/clinical-care",
+      title: "Clinical care recruitment in England",
+      detail:
+        "Registered nurses and healthcare assistants, including personal care where the brief describes it, are recruited for hospitals in England. They are not requested from this page.",
     },
     faqs: [
       {
         question: "Do you supply nurses, healthcare assistants or carers?",
         answer:
-          "No. Clinical care and personal care are not supplied. Do not use this page to request them. People looking for a care role should not apply through this brief.",
+          "Not from this page. Registered nurses and healthcare assistants for hospitals in England are on the clinical care page. This page remains porters, domestic teams, ward hosts and medical receptionists.",
       },
       {
         question: "What does a ward host do on your briefs?",
         answer:
-          "Only the non-clinical tasks the site lists, such as meeting visitors or serving meals and drinks. The host does not give medication and does not carry out personal care. If those duties appear, the booking is not progressed as ordinary cover.",
+          "Only the non-clinical tasks the site lists, such as meeting visitors or serving meals and drinks. The host does not give medication and does not carry out personal care. If those duties appear, use the clinical care brief for an English hospital.",
       },
       {
         question: "Will each person have an enhanced DBS certificate?",
