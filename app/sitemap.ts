@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { healthcareEngland } from "@/lib/healthcare-england";
 import { locations } from "@/lib/locations";
 import { sectors } from "@/lib/sectors";
 import { services } from "@/lib/services";
@@ -33,6 +34,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    {
+      url: new URL(healthcareEngland.path, site).href,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: new URL("/locations", site).href,
       changeFrequency: "monthly",

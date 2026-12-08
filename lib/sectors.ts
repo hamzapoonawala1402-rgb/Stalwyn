@@ -35,6 +35,7 @@ export type Sector = {
   checks: SectorPoint[];
   relatedNote: string;
   related: string[];
+  further?: { href: string; title: string; detail: string };
   faqs: readonly [SectorFaq, SectorFaq, SectorFaq, SectorFaq];
   image?: SectorImage;
 };
@@ -682,6 +683,12 @@ export const sectors: Sector[] = [
     relatedNote:
       "Front of house at a venue is not a hospital role. It is listed here so the two briefs are not mixed up.",
     related: ["event-venues", "stadium-staffing"],
+    further: {
+      href: "/healthcare-recruitment",
+      title: "Healthcare recruitment in England",
+      detail:
+        "Hospitals in England are also briefed on a separate page. Scotland and Wales stay on this UK page. Nursing and personal care are not supplied on either page.",
+    },
     faqs: [
       {
         question: "Do you supply nurses, healthcare assistants or carers?",
