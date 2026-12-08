@@ -1,6 +1,5 @@
 /**
  * Healthcare recruitment for England (en-GB).
- * Non-clinical hospital roles only. Not nursing, clinical care, or personal care.
  * Do not add framework places, CQC registration, or performance figures here.
  */
 
@@ -22,25 +21,29 @@ export const healthcareEngland = {
   h1: "Healthcare recruitment in England",
   metaTitle: "Healthcare Recruitment England | Stalwyn Workforce",
   metaDescription:
-    "Non-clinical recruitment for hospitals in England: porters, domestic teams, ward hosts and receptionists. Not nursing or personal care.",
+    "Non-clinical and clinical recruitment for hospitals in England: porters, domestic teams, ward hosts, receptionists and clinical briefs.",
   summary:
-    "Healthcare recruitment on this page is for hospitals and other healthcare buildings in England. The roles are hospital porters, domestic and hygiene teams, ward hosts and medical receptionists. Stalwyn does not supply nursing. Stalwyn does not supply clinical care. Stalwyn does not supply personal care. The only office is in Leeds.",
+    "Healthcare recruitment on this page is for hospitals and other healthcare buildings in England. We supply both non-clinical and clinical staff: hospital porters, domestic and hygiene teams, ward hosts, medical receptionists and clinical care briefs. The only office is in Leeds.",
   roles: [
     {
       title: "Hospital porters",
-      detail: "Moves the brief names inside an English hospital. Not treatment and not personal care.",
+      detail: "Non-clinical moves the brief names inside an English hospital.",
     },
     {
       title: "Domestic and hygiene teams",
-      detail: "Ward and department cleaning to the specification that hospital gives.",
+      detail: "Non-clinical ward and department cleaning to the specification that hospital gives.",
     },
     {
       title: "Ward hosts",
-      detail: "Non-clinical ward support, such as meeting visitors or serving meals and drinks. Not medication.",
+      detail: "Non-clinical ward support, such as meeting visitors or serving meals and drinks.",
     },
     {
       title: "Medical receptionists",
-      detail: "Booking-in and the desk duties you list. Not triage and not clinical advice.",
+      detail: "Non-clinical booking-in and the desk duties you list.",
+    },
+    {
+      title: "Clinical care",
+      detail: "Clinical care staffing for the duties, site and shifts named in the brief.",
     },
   ] as HealthcarePoint[],
   context: [
@@ -52,12 +55,12 @@ export const healthcareEngland = {
     {
       title: "The posts we recruit",
       detail:
-        "Portering, domestic and hygiene work, ward hosting and medical reception, as the site defines those tasks. Portering can include moving post, linen, specimens, equipment, or accompanying a patient when that is not treatment and not personal care. A ward host does not give medication. Medical reception is booking-in and the calls the brief lists, not triage and not clinical advice.",
+        "We recruit both non-clinical and clinical posts. Non-clinical work covers portering, domestic and hygiene, ward hosting and medical reception, as the site defines those tasks. Clinical care is briefed separately against the duties, qualifications and shifts you name.",
     },
     {
       title: "Temporary, permanent and a named shift",
       detail:
-        "A dated run of domestic or portering shifts is temporary or seasonal staffing. A non-clinical post the site wants to keep, such as a reception desk or a portering supervisor, is permanent recruitment. One absence or one shift is ad hoc cover. We do not publish a turnaround in hours. The hospital postcode, the duties and who can reach them decide whether a match is possible.",
+        "A dated run of non-clinical or clinical shifts is temporary or seasonal staffing. A post the site wants to keep, such as a reception desk, a portering supervisor or a clinical hire, is permanent recruitment. One absence or one shift is ad hoc cover. We do not publish a turnaround in hours. The hospital postcode, the duties and who can reach them decide whether a match is possible.",
     },
     {
       title: "Every part of England still needs a postcode",
@@ -72,26 +75,26 @@ export const healthcareEngland = {
         "Write the duties, the headcount, the shifts and the English postcode of the site. A trust that runs several hospitals is several briefs when the buildings are not the same place.",
     },
     {
-      title: "Duties this page does not take",
+      title: "Write the duties clearly",
       detail:
-        "Nursing, healthcare assistant work, clinical care, personal care and medication are not supplied. Flag personal care on the enquiry so it is not treated as ordinary cover. People looking for a care role should not apply against this brief.",
+        "Name the tasks, the qualifications or registrations the site needs, and any personal care duties. Flag personal care on the enquiry so the brief is reviewed before it is treated as ordinary cover.",
     },
     {
       title: "Checks the brief has to ask for",
       detail:
-        "Right to work in the UK is checked before a start. A basic DBS check is requested where you ask for one. A standard or enhanced check is requested only where the role is eligible and the brief asks. An enhanced certificate is not automatic for portering, domestic work or reception. Vaccination or occupational-health documents are asked for only when the brief names a document the person already holds. Stalwyn does not claim Care Quality Commission registration.",
+        "Right to work in the UK is checked before a start. A basic DBS check is requested where you ask for one. A standard or enhanced check is requested only where the role is eligible and the brief asks. An enhanced certificate is not automatic for every hospital role. Vaccination or occupational-health documents are asked for only when the brief names a document the person already holds. Stalwyn does not claim Care Quality Commission registration.",
     },
   ] as HealthcarePoint[],
   faqs: [
     {
       question: "Do you recruit nurses or healthcare assistants in England?",
       answer:
-        "No. This page is non-clinical recruitment for hospitals in England. Nursing, healthcare assistant work, clinical care and personal care are not supplied.",
+        "Yes. We supply both non-clinical and clinical staff. Clinical care, nursing and healthcare assistant briefs can be sent for hospitals in England alongside portering, domestic, ward host and reception roles. Include the duties, the site postcode, the shifts and any registration or check the site requires.",
     },
     {
       question: "Does this page cover Scotland or Wales?",
       answer:
-        "No. Scotland and Wales are not briefed here. Use the non-clinical healthcare sector page for a UK hospital role, and the Scotland or Wales and South West regional page for the journey. This page needs an English postcode.",
+        "No. Scotland and Wales are not briefed here. Use the healthcare sector page for a UK hospital role, and the Scotland or Wales and South West regional page for the journey. This page needs an English postcode.",
     },
     {
       question: "Are you on an NHS framework?",

@@ -114,7 +114,7 @@ export default function HealthcareRecruitmentPage() {
         <section className="wrap staffing-faq" aria-labelledby="roles-title">
           <h2 id="roles-title">Roles and where they are briefed</h2>
           <p className="lede">
-            The duties and the checks for these posts are on the UK non-clinical healthcare page. This page limits them to England.
+            The duties and the checks for these posts are on the UK healthcare page. This page limits them to England.
           </p>
           <ul className="term-list">
             {sector ? (

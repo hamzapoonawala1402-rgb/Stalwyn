@@ -543,7 +543,7 @@ export const sectors: Sector[] = [
       {
         title: "Spectator services staff",
         detail:
-          "Directions, assistance points and guest information under your event plan. Not clinical care.",
+          "Directions, assistance points and guest information under your event plan.",
       },
       {
         title: "Stewards",
@@ -605,57 +605,67 @@ export const sectors: Sector[] = [
   {
     slug: "non-clinical-healthcare",
     path: "/sectors/non-clinical-healthcare",
-    navLabel: "Non-clinical healthcare",
-    h1: "Non-clinical healthcare staffing",
-    metaTitle: "Non-Clinical Hospital Staff | Stalwyn Workforce",
+    navLabel: "Healthcare",
+    h1: "Non-clinical and clinical healthcare staffing",
+    metaTitle: "Healthcare Hospital Staff | Stalwyn Workforce",
     metaDescription:
-      "Hospital porters, domestic and hygiene teams, ward hosts and medical receptionists across the UK. Not clinical care.",
+      "Non-clinical and clinical hospital staffing across the UK: porters, domestic teams, ward hosts, receptionists and clinical care.",
     cardSummary:
-      "Hospital porters, domestic teams, ward hosts and medical receptionists. Not clinical care.",
+      "Both non-clinical and clinical staff: porters, domestic teams, ward hosts, medical receptionists and clinical care.",
     summary:
-      "Non-clinical staff for hospitals and other healthcare buildings in the United Kingdom: hospital porters, domestic and hygiene teams, ward hosts and medical receptionists. Stalwyn does not supply nursing. Stalwyn does not supply clinical care. Stalwyn does not supply personal care.",
+      "Staff for hospitals and other healthcare buildings in the United Kingdom. We supply both non-clinical and clinical staff: hospital porters, domestic and hygiene teams, ward hosts, medical receptionists and clinical care briefs.",
     solutions: [
       {
         title: "Hospital portering",
         detail:
-          "Moving post, linen, specimens and equipment, and accompanying a patient between departments only in the way the brief describes. Going with a wheelchair or a bed is portering when it is not treatment and not personal care. If a task is personal care, do not send it as a standard booking. The enquiry asks you to flag personal care so it is reviewed and not progressed as ordinary cover.",
+          "Non-clinical moves of post, linen, specimens and equipment, and accompanying a patient between departments only in the way the brief describes. If a task is personal care, flag it on the enquiry so it is reviewed before it is treated as ordinary cover.",
       },
       {
         title: "Domestic and hygiene teams",
         detail:
-          "Cleaning wards and departments to the specification the site gives: the areas, the frequency and the products the site provides. This is not a commercial office clean, and it is not instrument decontamination unless the brief says that and the site will train for it. We do not claim an infection-control accreditation.",
+          "Non-clinical cleaning of wards and departments to the specification the site gives: the areas, the frequency and the products the site provides. This is not a commercial office clean, and it is not instrument decontamination unless the brief says that and the site will train for it. We do not claim an infection-control accreditation.",
       },
       {
         title: "Ward hosts",
         detail:
-          "Meeting people on a ward, a drinks round or a meal service, where the site uses hosts for that, and answering non-clinical questions. Medication is not included. Personal care is not included. The brief should say who the host reports to for the operational work, without asking us to supply a clinician.",
+          "Non-clinical support on a ward, a drinks round or a meal service, where the site uses hosts for that. The brief should say who the host reports to and which tasks sit in the hour.",
       },
       {
         title: "Medical reception",
         detail:
-          "A desk in outpatients or a department: booking in, directions, and the records or calls the brief lists. It is not triage and it is not clinical advice. A title such as ward admin is not a duty list. Write the hour as it is actually spent.",
+          "Non-clinical desk work in outpatients or a department: booking in, directions, and the records or calls the brief lists. A title such as ward admin is not a duty list. Write the hour as it is actually spent.",
+      },
+      {
+        title: "Clinical care",
+        detail:
+          "Clinical care staffing for the duties, qualifications and shifts the site names. Include any registration, check or supervision requirement in the brief.",
       },
     ],
     roles: [
       {
         title: "Hospital porters",
         detail:
-          "The moves you list: post, linen, specimens, equipment, and patient moves that are not care. The departments and the shift pattern belong in the brief.",
+          "Non-clinical moves you list: post, linen, specimens, equipment, and patient moves between departments. The departments and the shift pattern belong in the brief.",
       },
       {
         title: "Domestic and hygiene operatives",
         detail:
-          "Ward and department cleaning to the site specification, including the products the site provides.",
+          "Non-clinical ward and department cleaning to the site specification, including the products the site provides.",
       },
       {
         title: "Ward hosts",
         detail:
-          "Non-clinical ward support as the site defines it, such as meeting visitors or serving meals and drinks. Not medication and not personal care.",
+          "Non-clinical ward support as the site defines it, such as meeting visitors or serving meals and drinks.",
       },
       {
         title: "Medical receptionists",
         detail:
-          "Reception and booking-in at the desk you name. Not clinical advice, and not a general office role in a building that is not a healthcare setting.",
+          "Non-clinical reception and booking-in at the desk you name, not a general office role in a building that is not a healthcare setting.",
+      },
+      {
+        title: "Clinical care staff",
+        detail:
+          "Clinical care roles for the duties and qualifications named in the brief.",
       },
     ],
     checks: [
@@ -666,7 +676,7 @@ export const sectors: Sector[] = [
       {
         title: "Disclosure checks",
         detail:
-          "A basic DBS check is requested where you ask for one. A standard or enhanced check is requested only where the role is eligible under the Disclosure and Barring Service rules, and only when the brief asks. An enhanced certificate is not automatic for portering, cleaning or reception. We do not claim a place on an NHS framework.",
+          "A basic DBS check is requested where you ask for one. A standard or enhanced check is requested only where the role is eligible under the Disclosure and Barring Service rules, and only when the brief asks. An enhanced certificate is not automatic for every hospital role. We do not claim a place on an NHS framework.",
       },
       {
         title: "Occupational health evidence",
@@ -676,7 +686,7 @@ export const sectors: Sector[] = [
       {
         title: "What this is not",
         detail:
-          "Stalwyn does not claim registration with the Care Quality Commission. Regulated clinical activities are not supplied. " +
+          "Stalwyn does not claim registration with the Care Quality Commission. " +
           recMembership,
       },
     ],
@@ -687,23 +697,23 @@ export const sectors: Sector[] = [
       href: "/healthcare-recruitment",
       title: "Healthcare recruitment in England",
       detail:
-        "Hospitals in England are also briefed on a separate page. Scotland and Wales stay on this UK page. Nursing and personal care are not supplied on either page.",
+        "Hospitals in England are also briefed on a separate page. Scotland and Wales stay on this UK page.",
     },
     faqs: [
       {
         question: "Do you supply nurses, healthcare assistants or carers?",
         answer:
-          "No. Clinical care and personal care are not supplied. Do not use this page to request them. People looking for a care role should not apply through this brief.",
+          "Yes. We supply both non-clinical and clinical staff. Clinical care, nursing and healthcare assistant briefs can be sent alongside portering, domestic, ward host and reception roles. Include the duties, the site postcode, the shifts and any registration or check the site requires.",
       },
       {
         question: "What does a ward host do on your briefs?",
         answer:
-          "Only the non-clinical tasks the site lists, such as meeting visitors or serving meals and drinks. The host does not give medication and does not carry out personal care. If those duties appear, the booking is not progressed as ordinary cover.",
+          "Non-clinical tasks the site lists, such as meeting visitors or serving meals and drinks. Write personal care or medication duties plainly if they sit in the hour so the brief is reviewed correctly.",
       },
       {
         question: "Will each person have an enhanced DBS certificate?",
         answer:
-          "No. We request the check you ask for, and only a standard or enhanced check where the role is eligible. An enhanced certificate is not automatic for portering, domestic work or medical reception.",
+          "No. We request the check you ask for, and only a standard or enhanced check where the role is eligible. An enhanced certificate is not automatic for every hospital role.",
       },
       {
         question: "Is domestic work the same as commercial cleaning?",

@@ -73,7 +73,7 @@ export const services: StaffingService[] = [
       {
         title: "Cards, licences and flagged duties",
         detail:
-          "If the phase needs a CSCS card, a forklift type or an HGV category, write that down. Food or drink packing, event security and personal care are reviewed before anyone is proposed. Clinical care is not supplied.",
+          "If the phase needs a CSCS card, a forklift type or an HGV category, write that down. Food or drink packing, event security and personal care are reviewed before anyone is proposed.",
       },
       {
         title: "Memberships not confirmed",
@@ -166,7 +166,7 @@ export const services: StaffingService[] = [
       {
         question: "Which urgent shifts need a closer look?",
         answer:
-          "HGV driving, food or drink packing or labelling, event security, searches or refusing entry, and personal care. Say so on the enquiry. Personal care and clinical care are not supplied.",
+          "HGV driving, food or drink packing or labelling, event security, searches or refusing entry, and personal care. Say so on the enquiry so those duties are reviewed before anyone is proposed.",
       },
       {
         question: "Do the same checks apply at short notice?",
@@ -205,7 +205,7 @@ export const services: StaffingService[] = [
       {
         title: "Other permanent operations hires",
         detail:
-          "The same search applies to a role you want to keep that is not one of those three titles. Write the tasks as they will be done. Clinical care and personal care are not recruited.",
+          "The same search applies to a role you want to keep that is not one of those three titles, including both non-clinical healthcare and clinical care posts. Write the tasks as they will be done.",
       },
     ],
     brief: [

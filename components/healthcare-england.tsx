@@ -6,8 +6,8 @@ export function HealthcareEngland() {
     <section className="wrap sectors" id="healthcare" aria-labelledby="healthcare-title">
       <h2 id="healthcare-title">Healthcare recruitment in England</h2>
       <p className="lede">
-        Non-clinical recruitment for hospitals in England: porters, domestic teams, ward hosts and medical
-        receptionists. Nursing, clinical care and personal care are not supplied.
+        Both non-clinical and clinical recruitment for hospitals in England: porters, domestic teams, ward
+        hosts, medical receptionists and clinical care briefs.
       </p>
       <ul className="term-list">
         {healthcareEngland.roles.map((role) => (
