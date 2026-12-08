@@ -132,6 +132,19 @@ export default async function SectorPage({ params }: Props) {
             ))}
           </ul>
         </section>
+        {sector.further ? (
+          <section className="wrap staffing-faq" aria-labelledby="further-title">
+            <h2 id="further-title">Healthcare recruitment in England</h2>
+            <ul className="term-list">
+              <li>
+                <h3>
+                  <Link href={sector.further.href}>{sector.further.title}</Link>
+                </h3>
+                <p>{sector.further.detail}</p>
+              </li>
+            </ul>
+          </section>
+        ) : null}
         <section className="wrap staffing-faq" aria-labelledby="related-title">
           <h2 id="related-title">Related sectors</h2>
           <p className="lede">{sector.relatedNote}</p>
