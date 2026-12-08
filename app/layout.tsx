@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { buildJsonLd, site } from "@/lib/content";
 import { getSiteUrl, isIndexableSite } from "@/lib/site-url";
 import "./globals.css";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
