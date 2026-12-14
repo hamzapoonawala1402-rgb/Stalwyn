@@ -159,7 +159,7 @@ export default async function SectorPage({ params }: Props) {
             ))}
             <li>
               <h3>
-                <Link href="/contact#employers">Employer enquiry</Link>
+                <Link href="/employers">Employer enquiry</Link>
               </h3>
               <p>Send the duties, the site postcode, the headcount and the shift pattern.</p>
             </li>

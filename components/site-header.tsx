@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CallButton } from "@/components/call-button";
 import { nav } from "@/lib/content";
 
 export function SiteHeader() {
@@ -14,11 +15,12 @@ export function SiteHeader() {
       </Link>
       <nav aria-label="Main">
         {nav.map((item) => (
-          <a key={item.href} href={item.href}>
+          <Link key={item.href} href={item.href}>
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
+      <CallButton />
     </header>
   );
 }

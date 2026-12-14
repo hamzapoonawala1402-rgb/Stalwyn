@@ -76,6 +76,8 @@ export const contact = {
 export const nav = [
   { href: "/services", label: "Services" },
   { href: "/sectors", label: "Industries" },
+  { href: "/employers", label: "Employers" },
+  { href: "/work-for-us", label: "Work for us" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -85,12 +87,12 @@ export const hero = {
   summary:
     "Ad hoc cover, temp to perm and permanent hires. Tell us the role and the site, or apply if you are looking for work.",
   primary: { href: "#employers", label: "Find staff" },
-  secondary: { href: "#jobseekers", label: "Apply for work" },
+  secondary: { href: "#jobseekers", label: "Work for us" },
 };
 
 export const enquireCta = {
-  primary: { href: "/contact#employers", label: "Send an enquiry" },
-  secondary: { href: "/contact#jobseekers", label: "Apply for work" },
+  primary: { href: "/employers", label: "Send an enquiry" },
+  secondary: { href: "/work-for-us", label: "Work for us" },
 } as const;
 
 export const services = [
@@ -434,7 +436,7 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
     question: "What should I include in a staffing enquiry?",
     answer: [
       "Use the ",
-      { href: "/contact#employers", label: "employer enquiry form" },
+      { href: "/employers", label: "employer enquiry form" },
       " to set out the actual duties, site postcode, headcount, shift pattern and start date. The ",
       { href: "/insights/what-to-include-in-a-staffing-brief", label: "staffing brief guide" },
       " lists what to include.",
@@ -460,7 +462,7 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
     question: "How do I apply for work?",
     answer: [
       "Use the ",
-      { href: "/contact#jobseekers", label: "candidate application" },
+      { href: "/work-for-us", label: "candidate application" },
       ". The ",
       { href: "/insights/applying-for-agency-work", label: "application guide" },
       " explains what we ask for.",

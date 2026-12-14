@@ -26,7 +26,7 @@ export default function ContactPage() {
         summary="Email, call, or use a form. Employer enquiries and job applications both come to the same team."
         image={heroes.contact}
         primary={{ href: "#employers", label: "Send an enquiry" }}
-        secondary={{ href: "#jobseekers", label: "Apply for work" }}
+        secondary={{ href: "#jobseekers", label: "Work for us" }}
       />
       <section className="wrap sectors" aria-labelledby="reach-title">
         <h2 id="reach-title">How to reach us</h2>

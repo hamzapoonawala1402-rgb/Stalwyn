@@ -15,6 +15,8 @@ export function SiteFooter() {
       <div className="foot-note">
         <Link href="/services">Services</Link>
         <Link href="/sectors">Industries</Link>
+        <Link href="/employers">Employers</Link>
+        <Link href="/work-for-us">Work for us</Link>
         <Link href="/about">About</Link>
         <Link href="/contact">Contact</Link>
         <span>Staffing across the United Kingdom</span>

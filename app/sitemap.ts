@@ -25,6 +25,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: new URL("/employers", site).href,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: new URL("/work-for-us", site).href,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: new URL("/about", site).href,
       changeFrequency: "monthly",
       priority: 0.6,

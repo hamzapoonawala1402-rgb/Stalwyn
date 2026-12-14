@@ -64,7 +64,23 @@ a {
 }
 
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
   border-bottom: 1px solid var(--border);
+}
+
+[id] {
+  scroll-margin-top: 96px;
+}
+
+.top nav {
+  margin-left: auto;
+}
+
+.top .call-button {
+  margin-left: 18px;
 }
 
 .brand {
@@ -454,6 +470,24 @@ nav a:hover,
   top: 0;
 }
 
+.call-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid var(--green);
+}
+
+.call-button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
 .staffing-faq {
   border-top: 1px solid var(--border);
   padding-block: 34px 42px;
@@ -656,9 +690,27 @@ nav a:hover,
 
 @media (max-width: 560px) {
   .top {
-    align-items: flex-start;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand call"
+      "nav nav";
+    align-items: center;
     gap: 14px;
+  }
+
+  .top .brand {
+    grid-area: brand;
+  }
+
+  .top nav {
+    grid-area: nav;
+    margin-left: 0;
+  }
+
+  .top .call-button {
+    grid-area: call;
+    margin-left: 0;
   }
 
   nav {
