@@ -24,7 +24,7 @@ export function SiteFooter() {
         <span>Staffing across the United Kingdom</span>
         <address>
           <span>
-            {contact.streetAddress}, {contact.addressLocality}, {contact.postalCode}
+            {contact.addressLine}
           </span>
           <a href={`mailto:${contact.email}`}>{contact.emailDisplay}</a>
           <a href={`tel:${contact.telephone}`}>{contact.telephoneDisplay}</a>

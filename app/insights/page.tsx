@@ -19,7 +19,7 @@ export default function InsightsIndex() {
     <PageIndex
       kicker="Insights"
       title="Insights for employers and candidates"
-      lede="These notes answer questions the forms already raise: which service to choose, what a brief must contain, how to apply, how to plan a peak, and what the agency worker rules say in outline."
+      lede="Notes on briefs, applications, peaks and agency rules."
       pages={pagesByKind("insight")}
       image={heroes.office}
     />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
-import { enquireCta, site } from "@/lib/content";
+import { contact, enquireCta, site } from "@/lib/content";
 import { heroes } from "@/lib/heroes";
 import {
   healthcareEngland,
@@ -156,7 +156,7 @@ export default function HealthcareRecruitmentPage() {
               <h3>
                 <Link href="/locations/leeds-staffing-agency">Leeds office</Link>
               </h3>
-              <p>The only office is at Limewood Approach, Leeds. This page is not an English branch network.</p>
+              <p>The only office is at {contact.addressLine}. This page is not an English branch network.</p>
             </li>
             <li>
               <h3>

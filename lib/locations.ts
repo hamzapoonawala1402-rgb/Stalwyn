@@ -67,7 +67,7 @@ export const locations: Region[] = [
       {
         title: "There is no London office",
         detail:
-          "The only office is at Limewood Approach, Leeds. People are proposed when someone suitable can reach the postcode for the shifts you named. A London address on a letterhead is not a local branch.",
+          "The only office is at Limewood Approach, Seacroft, Leeds LS14 1NG. People are proposed when someone suitable can reach the postcode for the shifts you named. A London address on a letterhead is not a local branch.",
       },
       {
         title: "A central London call is not an M25 call",
@@ -196,7 +196,7 @@ export const locations: Region[] = [
       {
         title: "The Leeds office is not the whole region",
         detail:
-          "Limewood Approach, Leeds, LS14 1G is the business address. Employers in Leeds use the same enquiry as employers in the North East. An LS postcode is useful when the site is in Leeds. It is not a substitute for a site in Newcastle, Teesside, Sheffield or Humberside. There is no second office.",
+          "Limewood Approach, Seacroft, Leeds LS14 1NG is the business address. Employers in Leeds use the same enquiry as employers in the North East. An LS postcode is useful when the site is in Leeds. It is not a substitute for a site in Newcastle, Teesside, Sheffield or Humberside. There is no second office.",
       },
       {
         title: "M1 and M62 warehouses and driving",
