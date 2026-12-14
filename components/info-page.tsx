@@ -1,5 +1,9 @@
 import Link from "next/link";
+import { CtaBand } from "@/components/cta-band";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
+import { enquireCta } from "@/lib/content";
+import { heroes } from "@/lib/heroes";
 import { kindLabel, type InfoPage } from "@/lib/pages";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -26,15 +30,22 @@ export function InfoPageView({ page }: { page: InfoPage }) {
   return (
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <article className="wrap article">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <a href={section.href}>{section.label}</a>
-          <span aria-current="page">{page.h1}</span>
-        </nav>
-        <p className="kicker">{section.label}</p>
-        <h1>{page.h1}</h1>
-        <p className="lede">{page.summary}</p>
+      <PageHero
+        crumbs={
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <Link href={section.href}>{section.label}</Link>
+            <span aria-current="page">{page.h1}</span>
+          </nav>
+        }
+        kicker={section.label}
+        title={page.h1}
+        summary={page.summary}
+        image={page.kind === "location" ? heroes.home : heroes.office}
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
+      <article className="wrap article prose">
         {page.sections.map((sectionBlock) => (
           <section key={sectionBlock.heading}>
             <h2>{sectionBlock.heading}</h2>
@@ -43,14 +54,6 @@ export function InfoPageView({ page }: { page: InfoPage }) {
             ))}
           </section>
         ))}
-        <p className="actions">
-          <Link className="button" href="/#employers">
-            Find staff
-          </Link>
-          <Link className="plain" href="/#jobseekers">
-            Apply for work
-          </Link>
-        </p>
         <aside className="related" aria-labelledby="related-title">
           <h2 id="related-title">Related</h2>
           <ul>
@@ -69,6 +72,12 @@ export function InfoPageView({ page }: { page: InfoPage }) {
           </ul>
         </aside>
       </article>
+      <CtaBand
+        title="Talk to the team"
+        summary="Send an employer enquiry, or apply if you are looking for work."
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
     </SiteShell>
   );
 }

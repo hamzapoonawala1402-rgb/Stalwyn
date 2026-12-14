@@ -55,11 +55,11 @@ export type DraftFormContent = {
 
 export const site = {
   name: "Stalwyn Workforce",
-  title: "UK Staffing and Recruitment Agency | Stalwyn Workforce",
+  title: "UK Staffing Agency | Stalwyn Workforce",
   description:
-    "Stalwyn Workforce supplies temporary, seasonal, permanent and ad hoc staff for UK employers, and takes applications from people looking for work.",
+    "Ad hoc cover, temp to perm and permanent hires for UK employers, plus applications from people looking for work.",
   shortDescription:
-    "Temporary, seasonal, permanent and ad hoc UK staffing for employers, and applications for people looking for work.",
+    "Ad hoc cover, temp to perm and permanent hires for UK employers.",
 };
 
 export const contact = {
@@ -69,95 +69,104 @@ export const contact = {
   addressCountry: "GB",
   telephone: "+447879450212",
   telephoneDisplay: "+44 7879 450212",
+  email: "info@stalwynworkforce.com",
+  emailDisplay: "Info@stalwynworkforce.com",
 };
 
 export const nav = [
-  { href: "/#services", label: "Services" },
-  { href: "/#industries", label: "Industries" },
-  { href: "/sectors", label: "Sectors" },
-  { href: "/healthcare-recruitment", label: "Healthcare" },
-  { href: "/locations", label: "Locations" },
-  { href: "/insights", label: "Guides" },
-  { href: "/#employers", label: "Employers" },
-  { href: "/#jobseekers", label: "Jobseekers" },
+  { href: "/services", label: "Services" },
+  { href: "/sectors", label: "Industries" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const hero = {
-  title: "Staffing and recruitment for UK businesses",
+  title: "Staffing for UK businesses",
   summary:
-    "Temporary and seasonal teams, permanent hires and short-notice shift cover. Tell us the roles, sites and shift patterns you need filled, or apply if you are looking for that work.",
+    "Ad hoc cover, temp to perm and permanent hires. Tell us the role and the site, or apply if you are looking for work.",
   primary: { href: "#employers", label: "Find staff" },
   secondary: { href: "#jobseekers", label: "Apply for work" },
-  image: {
-    src: "/images/warehouse.webp",
-    sizes: "(max-width: 820px) calc(100vw - 40px), (max-width: 1260px) 45vw, 560px",
-    alt: "Warehouse operative walking across a distribution floor",
-    width: 1280,
-    height: 720,
-  },
 };
+
+export const enquireCta = {
+  primary: { href: "/contact#employers", label: "Send an enquiry" },
+  secondary: { href: "/contact#jobseekers", label: "Apply for work" },
+} as const;
 
 export const services = [
   {
-    id: "service-temporary",
-    title: "Temporary & Seasonal Staffing",
-    summary:
-      "Planned cover for peak periods, short projects and known absences, with duties and shift times agreed before people start.",
+    id: "service-ad-hoc",
+    title: "Ad hoc",
+    summary: "Cover for a named shift or an absence that cannot wait.",
+  },
+  {
+    id: "service-temp-to-perm",
+    title: "Temp to perm",
+    summary: "A temporary start, with the option to hire permanently.",
   },
   {
     id: "service-permanent",
-    title: "Permanent Recruitment",
-    summary:
-      "Search, shortlisting and interview coordination for hires you want to keep, judged against the duties and experience the role needs.",
-  },
-  {
-    id: "service-ad-hoc",
-    title: "Ad Hoc Staffing",
-    summary:
-      "Cover for a named shift, an unexpected absence or a gap that cannot wait for a full recruitment process.",
+    title: "Permanent hires",
+    summary: "Search and shortlisting for roles you want to keep.",
   },
 ] as const;
 
 export const difference = {
   title: "A dedicated staffing team",
   summary:
-    "You work with the same small team on your account. We agree the skills, shift patterns and headcount with you, then change the plan when sites, volumes or start dates move.",
+    "You work with the same small team. We agree the duties, shifts and headcount, then change the plan if the brief moves.",
 };
 
 export const industries = [
   {
     title: "Light Industrial",
     summary: "Production, assembly, picking and packing.",
+    detail:
+      "Production lines, assembly benches, picking and packing. Name the task, the equipment and the shifts. A factory brief is not a warehouse brief, even when the company is the same.",
   },
   {
     title: "Trucking & Transport",
     summary: "HGV driving and transport-yard operations.",
+    detail:
+      "HGV driving and the work around the yard. The licence category and the site postcode belong on the brief. A planner and a driver are different requests.",
   },
   {
     title: "Third-Party Logistics (3PL)",
     summary: "Goods-in, inventory, fulfilment and dispatch.",
+    detail:
+      "Goods-in, storage, picking, packing, inventory and dispatch. Say which of those the shift includes. Two buildings do not share one brief.",
   },
   {
     title: "Administrative Roles",
     summary: "Reception, office support and data entry.",
+    detail:
+      "Reception, office support and data entry. Tell us the systems, the hours and whether the person covers a front desk or a back office.",
   },
   {
     title: "Non-Clinical Assignments",
     summary:
       "Hospital porters, domestic teams, ward hosts, medical reception and other non-clinical healthcare support.",
+    detail:
+      "Hospital porters, domestic teams, ward hosts, medical reception and other support that is not hands-on clinical care. Healthcare recruitment in England is briefed on its own page.",
   },
   {
     title: "Clinical Care",
     summary: "Clinical care staffing for hospitals and care settings.",
+    detail:
+      "Clinical care staffing for hospitals and care settings. The brief names the setting, the duties and any registration the post requires. We do not infer a qualification from a job title.",
   },
   {
     title: "Cleaning Staff",
     summary: "Commercial, facilities and site cleaning.",
+    detail:
+      "Commercial, facilities and site cleaning. Say whether the work is an office, a warehouse, a venue or a construction site, and whether it includes food-production areas.",
   },
   {
     title: "Events & Venues",
     summary:
       "Set-up, guest welcome and floor support for event companies, sports grounds and concert venues.",
+    detail:
+      "Set-up, guest welcome and floor support for event companies, sports grounds and concert venues. A fixture list you can already date is one brief, not a series of emergencies.",
   },
 ] as const;
 
@@ -205,15 +214,14 @@ const dutyOptions = [
 export const employerEnquiry = {
   id: "employers",
   title: "Employer enquiry",
-  intro:
-    "Tell us the duties, the site and when you need people. A precise brief is what we match against.",
+  intro: "Tell us the duties, the site and when you need people.",
   form: {
     id: "employer-form",
     filename: "stalwyn-staffing-enquiry",
     delivery: "email",
-    note: "Submitting emails this enquiry to info@stalwynworkforce.com.",
+    note: "Submitting emails this enquiry to Info@stalwynworkforce.com.",
     submitLabel: "Send enquiry",
-    sentStatus: "Enquiry sent. It is on its way to info@stalwynworkforce.com.",
+    sentStatus: "Enquiry sent. It is on its way to Info@stalwynworkforce.com.",
     sendError: "We couldn't send that enquiry. Please try again in a moment.",
     fields: [
       {
@@ -313,15 +321,14 @@ export const workTypes = [
 export const candidateApplication = {
   id: "jobseekers",
   title: "Apply for work",
-  intro:
-    "Tell us the work you want, where you can travel and when you can start. We use this to see which live briefs fit.",
+  intro: "Tell us the work you want, where you can travel and when you can start.",
   form: {
     id: "candidate-form",
     filename: "stalwyn-candidate-application",
     delivery: "email",
-    note: "Submitting emails this application to info@stalwynworkforce.com.",
+    note: "Submitting emails this application to Info@stalwynworkforce.com.",
     submitLabel: "Send application",
-    sentStatus: "Application sent. It is on its way to info@stalwynworkforce.com.",
+    sentStatus: "Application sent. It is on its way to Info@stalwynworkforce.com.",
     sendError: "We couldn't send that application. Please try again in a moment.",
     fields: [
       {
@@ -393,12 +400,12 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
   {
     question: "What types of staffing does Stalwyn offer?",
     answer: [
-      { href: "/services/temporary-seasonal-staffing", label: "Temporary and seasonal staffing" },
-      " for planned cover and dated peaks, ",
-      { href: "/services/permanent-recruitment", label: "permanent recruitment" },
-      " for hires you want to keep, and ",
-      { href: "/services/ad-hoc-emergency-cover", label: "ad hoc cover" },
-      " for a named shift or a short-notice gap.",
+      { href: "/services/ad-hoc", label: "Ad hoc" },
+      " for a named shift, ",
+      { href: "/services/temp-to-perm", label: "temp to perm" },
+      " for a temporary start that can become permanent, and ",
+      { href: "/services/permanent-hires", label: "permanent hires" },
+      " for roles you want to keep.",
     ],
   },
   {
@@ -427,7 +434,7 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
     question: "What should I include in a staffing enquiry?",
     answer: [
       "Use the ",
-      { href: "/#employers", label: "employer enquiry form" },
+      { href: "/contact#employers", label: "employer enquiry form" },
       " to set out the actual duties, site postcode, headcount, shift pattern and start date. The ",
       { href: "/insights/what-to-include-in-a-staffing-brief", label: "staffing brief guide" },
       " lists what to include.",
@@ -453,7 +460,7 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
     question: "How do I apply for work?",
     answer: [
       "Use the ",
-      { href: "/#jobseekers", label: "candidate application" },
+      { href: "/contact#jobseekers", label: "candidate application" },
       ". The ",
       { href: "/insights/applying-for-agency-work", label: "application guide" },
       " explains what we ask for.",
@@ -481,7 +488,7 @@ export function buildJsonLd(origin: string) {
         name: site.name,
         url: `${origin}/`,
         description: site.description,
-        email: "info@stalwynworkforce.com",
+        email: contact.email,
         telephone: contact.telephone,
         address: {
           "@type": "PostalAddress",
@@ -522,9 +529,9 @@ export function buildJsonLd(origin: string) {
 }
 
 const servicePaths: Record<(typeof services)[number]["id"], string> = {
-  "service-temporary": "/services/temporary-seasonal-staffing",
-  "service-permanent": "/services/permanent-recruitment",
-  "service-ad-hoc": "/services/ad-hoc-emergency-cover",
+  "service-ad-hoc": "/services/ad-hoc",
+  "service-temp-to-perm": "/services/temp-to-perm",
+  "service-permanent": "/services/permanent-hires",
 };
 
 /** FAQ structured data. Render this only on the homepage, where the questions are visible. */

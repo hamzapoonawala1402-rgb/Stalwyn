@@ -24,6 +24,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: new URL("/about", site).href,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: new URL("/contact", site).href,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...sectors.map((sector) => ({
       url: new URL(sector.path, site).href,
       changeFrequency: "monthly" as const,

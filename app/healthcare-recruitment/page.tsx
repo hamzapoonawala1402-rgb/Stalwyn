@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CtaBand } from "@/components/cta-band";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
-import { site } from "@/lib/content";
+import { enquireCta, site } from "@/lib/content";
+import { heroes } from "@/lib/heroes";
 import {
   healthcareEngland,
   healthcareFaqJsonLd,
@@ -75,24 +78,22 @@ export default function HealthcareRecruitmentPage() {
   return (
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <article className="article">
-        <header className="wrap article-intro">
+      <PageHero
+        crumbs={
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
+            <Link href="/sectors">Industries</Link>
             <span aria-current="page">{page.h1}</span>
           </nav>
-          <p className="kicker">Healthcare</p>
-          <h1>{page.h1}</h1>
-          <p className="lede">{page.summary}</p>
-          <p className="actions">
-            <Link className="button" href="/#employers">
-              Send a staffing enquiry
-            </Link>
-            <Link className="plain" href="/#jobseekers">
-              Apply for work
-            </Link>
-          </p>
-        </header>
+        }
+        kicker="Healthcare"
+        title={page.h1}
+        summary={page.summary}
+        image={heroes.healthcare}
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
+      <article className="article">
         <PointSection id="context" title="What this covers in England" points={page.context} />
         <PointSection
           id="brief"
@@ -159,13 +160,19 @@ export default function HealthcareRecruitmentPage() {
             </li>
             <li>
               <h3>
-                <Link href="/#employers">Employer enquiry</Link>
+                <Link href="/contact#employers">Employer enquiry</Link>
               </h3>
               <p>Send the duties, the English hospital postcode, the headcount and the shift pattern.</p>
             </li>
           </ul>
         </section>
       </article>
+      <CtaBand
+        title="Brief a healthcare role"
+        summary="Send the duties, the hospital postcode and the shifts. Say whether the work is clinical or non-clinical."
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
     </SiteShell>
   );
 }
