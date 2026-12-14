@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CtaBand } from "@/components/cta-band";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
-import { site } from "@/lib/content";
+import { enquireCta, site } from "@/lib/content";
+import { heroes } from "@/lib/heroes";
 import {
   getRegion,
   locations,
@@ -85,25 +88,22 @@ export default async function RegionPage({ params }: Props) {
 
   return (
     <SiteShell>
-      <article className="article">
-        <header className="wrap article-intro">
+      <PageHero
+        crumbs={
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <Link href="/locations">Locations</Link>
             <span aria-current="page">{region.navLabel}</span>
           </nav>
-          <p className="kicker">Regional hubs</p>
-          <h1>{region.h1}</h1>
-          <p className="lede">{region.summary}</p>
-          <p className="actions">
-            <Link className="button" href="/#employers">
-              Send a staffing enquiry
-            </Link>
-            <Link className="plain" href="/#jobseekers">
-              Apply for work
-            </Link>
-          </p>
-        </header>
+        }
+        kicker="Locations"
+        title={region.h1}
+        summary={region.summary}
+        image={heroes.home}
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
+      <article className="article">
         <PointSection id="context" title="What this region covers" points={region.context} />
         <PointSection
           id="brief"
@@ -146,13 +146,19 @@ export default async function RegionPage({ params }: Props) {
             </li>
             <li>
               <h3>
-                <Link href="/#employers">Employer enquiry</Link>
+                <Link href="/employers">Employer enquiry</Link>
               </h3>
               <p>Send the duties, the site postcode, the headcount and the shift pattern.</p>
             </li>
           </ul>
         </section>
       </article>
+      <CtaBand
+        title="Brief a site in this region"
+        summary="The region is not a branch. Send the site postcode with the duties and the shifts."
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
     </SiteShell>
   );
 }

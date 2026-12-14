@@ -31,8 +31,8 @@ export const kindLabel: Record<PageKind, PageLink> = {
   insight: { href: "/insights", label: "Guides" },
 };
 
-const findStaff: PageLink = { href: "/#employers", label: "Employer enquiry" };
-const apply: PageLink = { href: "/#jobseekers", label: "Apply for work" };
+const findStaff: PageLink = { href: "/employers", label: "Employer enquiry" };
+const apply: PageLink = { href: "/work-for-us", label: "Work for us" };
 
 export const pages: InfoPage[] = [
   {
@@ -70,7 +70,7 @@ export const pages: InfoPage[] = [
     ],
     related: [
       { href: "/locations", label: "Regional hubs" },
-      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
+      { href: "/services/temp-to-perm", label: "Temp to perm" },
       { href: "/sectors/3pl-warehousing", label: "3PL and warehousing" },
       { href: "/insights/what-to-include-in-a-staffing-brief", label: "What to include in a brief" },
       findStaff,
@@ -110,8 +110,8 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
-      { href: "/services/ad-hoc-emergency-cover", label: "Ad hoc cover" },
+      { href: "/services/temp-to-perm", label: "Temp to perm" },
+      { href: "/services/ad-hoc", label: "Ad hoc" },
       { href: "/insights/agency-worker-regulations", label: "Agency worker regulations" },
       findStaff,
       apply,
@@ -150,7 +150,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
+      { href: "/services/temp-to-perm", label: "Temp to perm" },
       { href: "/sectors", label: "Industries we staff" },
       { href: "/insights/planning-cover-for-a-seasonal-peak", label: "Planning a seasonal peak" },
       findStaff,
@@ -189,7 +189,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-seasonal-staffing", label: "Temporary staffing" },
+      { href: "/services/temp-to-perm", label: "Temp to perm" },
       { href: "/locations/leeds-staffing-agency", label: "Leeds base" },
       { href: "/insights/agency-worker-regulations", label: "Agency worker regulations" },
       apply,
@@ -228,7 +228,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temporary-seasonal-staffing", label: "Seasonal staffing" },
+      { href: "/services/temp-to-perm", label: "Temp to perm" },
       { href: "/sectors/event-venues", label: "Event venues" },
       { href: "/sectors/3pl-warehousing", label: "3PL and warehousing" },
       findStaff,
@@ -304,9 +304,11 @@ export function pageMetadata(page: InfoPage): Metadata {
 }
 
 export function serviceCard(id: string): { href: string; extra?: PageLink } | undefined {
-  if (id === "service-temporary") return { href: "/services/temporary-seasonal-staffing" };
-  if (id === "service-permanent") return { href: "/services/permanent-recruitment" };
-  if (id === "service-ad-hoc") return { href: "/services/ad-hoc-emergency-cover" };
+  if (id === "service-temp-to-perm" || id === "service-temporary") {
+    return { href: "/services/temp-to-perm" };
+  }
+  if (id === "service-permanent") return { href: "/services/permanent-hires" };
+  if (id === "service-ad-hoc") return { href: "/services/ad-hoc" };
   return undefined;
 }
 

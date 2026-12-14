@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIndex } from "@/components/page-index";
+import { heroes } from "@/lib/heroes";
 import { pagesByKind } from "@/lib/pages";
 
 const title = "Hiring and Jobseeker Guides | Stalwyn Workforce";
@@ -20,6 +21,7 @@ export default function InsightsIndex() {
       title="Guides for employers and candidates"
       lede="These notes answer questions the forms already raise: which service to choose, what a brief must contain, how to apply, how to plan a peak, and what the agency worker rules say in outline."
       pages={pagesByKind("insight")}
+      image={heroes.office}
     />
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIndex } from "@/components/page-index";
+import { heroes } from "@/lib/heroes";
 import { locations } from "@/lib/locations";
 import { pagesByKind } from "@/lib/pages";
 
@@ -32,6 +33,7 @@ export default function LocationsIndex() {
           summary: region.cardSummary,
         })),
       ]}
+      image={heroes.home}
     />
   );
 }

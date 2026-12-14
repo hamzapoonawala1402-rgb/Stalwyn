@@ -2,7 +2,7 @@
 
 UK staffing and recruitment site for Stalwyn Workforce, built with Next.js.
 
-The page covers temporary and seasonal staffing, permanent recruitment and ad hoc cover, with enquiry and application forms for employers and candidates.
+The homepage summarises ad hoc cover, temp to perm and permanent hires, and includes the employer and candidate forms. Industries, about and contact each have their own page.
 
 ## Develop
 

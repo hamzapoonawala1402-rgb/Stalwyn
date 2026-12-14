@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CtaBand } from "@/components/cta-band";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
-import { site } from "@/lib/content";
+import { enquireCta, site } from "@/lib/content";
+import { sectorHero } from "@/lib/heroes";
 import {
   getSector,
   relatedSectors,
@@ -99,25 +102,22 @@ export default async function SectorPage({ params }: Props) {
   return (
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <article className="article">
-        <header className="wrap article-intro">
+      <PageHero
+        crumbs={
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <Link href="/sectors">Sectors</Link>
+            <Link href="/sectors">Industries</Link>
             <span aria-current="page">{sector.h1}</span>
           </nav>
-          <p className="kicker">Sectors</p>
-          <h1>{sector.h1}</h1>
-          <p className="lede">{sector.summary}</p>
-          <p className="actions">
-            <Link className="button" href="/#employers">
-              Send a staffing enquiry
-            </Link>
-            <Link className="plain" href="/#jobseekers">
-              Apply for work
-            </Link>
-          </p>
-        </header>
+        }
+        kicker="Sectors"
+        title={sector.h1}
+        summary={sector.summary}
+        image={sectorHero(sector.slug)}
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
+      <article className="article">
         <PointSection id="solutions" title="Operational solutions" points={sector.solutions} />
         <PointSection id="roles" title="Typical roles supplied" points={sector.roles} />
         <PointSection id="checks" title="Vetting and compliance checks" points={sector.checks} />
@@ -159,13 +159,19 @@ export default async function SectorPage({ params }: Props) {
             ))}
             <li>
               <h3>
-                <Link href="/#employers">Employer enquiry</Link>
+                <Link href="/employers">Employer enquiry</Link>
               </h3>
               <p>Send the duties, the site postcode, the headcount and the shift pattern.</p>
             </li>
           </ul>
         </section>
       </article>
+      <CtaBand
+        title="Brief this sector"
+        summary="Send the duties, the site postcode and the shifts. We use that to see who can do the work."
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
     </SiteShell>
   );
 }

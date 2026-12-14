@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import { PageIndex } from "@/components/page-index";
-import { sectors } from "@/lib/sectors";
+import Image from "next/image";
+import Link from "next/link";
+import { CtaBand } from "@/components/cta-band";
+import { PageHero } from "@/components/page-hero";
+import { SiteShell } from "@/components/site-shell";
+import { enquireCta } from "@/lib/content";
+import { heroes } from "@/lib/heroes";
 
-const title = "Sectors We Staff | Stalwyn Workforce";
+const title = "Warehouse, HGV & Healthcare Staff | Stalwyn Workforce";
 const description =
-  "UK-wide staffing for 3PL and warehousing, HGV driving, construction labour, event venues, stadiums, and both non-clinical and clinical healthcare.";
+  "UK staffing for warehousing and 3PL, HGV drivers, construction labour, event venues, stadiums, healthcare, cleaning and office roles.";
 
 export const metadata: Metadata = {
   title,
@@ -13,17 +18,166 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/sectors", locale: "en_GB", type: "website" },
 };
 
-export default function SectorsIndex() {
+const cards = [
+  {
+    id: "warehouse",
+    jump: "Warehouse",
+    title: "Warehouse & 3PL staffing",
+    line: "Pick, pack and dispatch.",
+    href: "/sectors/3pl-warehousing",
+    src: "/images/industry-warehouse.jpg",
+    alt: "Warehouse staff using a scanner in a 3PL aisle",
+    width: 1200,
+    height: 628,
+  },
+  {
+    id: "hgv",
+    jump: "HGV",
+    title: "HGV driver recruitment",
+    line: "Class 1, Class 2 and yard work.",
+    href: "/sectors/hgv-driving-logistics",
+    src: "/images/photo-transport.webp",
+    alt: "HGV driver beside a lorry in a transport yard",
+    width: 1200,
+    height: 800,
+  },
+  {
+    id: "construction",
+    jump: "Construction",
+    title: "Construction labour supply",
+    line: "Site teams for a dated phase.",
+    href: "/sectors/construction-labour",
+    src: "/images/hero-construction.jpg",
+    alt: "Construction operative carrying timber on a UK site",
+    width: 1280,
+    height: 720,
+  },
+  {
+    id: "industrial",
+    jump: "Industrial",
+    title: "Light industrial staffing",
+    line: "Production, assembly and packing.",
+    href: "/employers",
+    src: "/images/industry-industrial.jpg",
+    alt: "Production operatives assembling parts on a factory bench",
+    width: 1280,
+    height: 720,
+  },
+  {
+    id: "events",
+    jump: "Events",
+    title: "Event venue staffing",
+    line: "Set-up, welcome and floor teams.",
+    href: "/sectors/event-venues",
+    src: "/images/industry-events.jpg",
+    alt: "Event staff with radios in a venue hall",
+    width: 1200,
+    height: 628,
+  },
+  {
+    id: "stadium",
+    jump: "Stadiums",
+    title: "Stadium & matchday staff",
+    line: "Gates, concourse and fixtures.",
+    href: "/sectors/stadium-staffing",
+    src: "/images/photo-events.webp",
+    alt: "Venue staff setting up a queue in a stadium concourse",
+    width: 1200,
+    height: 800,
+  },
+  {
+    id: "healthcare",
+    jump: "Healthcare",
+    title: "Hospital support staff",
+    line: "Porters, domestics and ward hosts.",
+    href: "/sectors/non-clinical-healthcare",
+    src: "/images/hero-healthcare.jpg",
+    alt: "Hospital staff member with a trolley in a corridor",
+    width: 1280,
+    height: 720,
+  },
+  {
+    id: "clinical",
+    jump: "Clinical",
+    title: "Clinical healthcare staffing",
+    line: "Clinical care for hospitals.",
+    href: "/healthcare-recruitment",
+    src: "/images/industry-clinical.jpg",
+    alt: "Clinician speaking with a hospital receptionist",
+    width: 1200,
+    height: 628,
+  },
+  {
+    id: "cleaning",
+    jump: "Cleaning",
+    title: "Commercial cleaning staff",
+    line: "Offices, sites and facilities.",
+    href: "/employers",
+    src: "/images/photo-cleaning.webp",
+    alt: "Cleaning operative wiping a desk in a commercial office",
+    width: 1200,
+    height: 800,
+  },
+  {
+    id: "office",
+    jump: "Office",
+    title: "Office & admin recruitment",
+    line: "Reception, data entry and support.",
+    href: "/employers",
+    src: "/images/photo-office.webp",
+    alt: "Receptionist taking a call at an office desk",
+    width: 1200,
+    height: 800,
+  },
+] as const;
+
+export default function IndustriesPage() {
   return (
-    <PageIndex
-      kicker="Sectors"
-      title="Sectors we staff"
-      lede="Each sector page sets out the work Stalwyn supplies, the roles a brief can name, and the checks made before anyone is proposed. Hotel and restaurant staffing is not supplied."
-      pages={sectors.map((sector) => ({
-        path: sector.path,
-        h1: sector.h1,
-        summary: sector.summary,
-      }))}
-    />
+    <SiteShell>
+      <PageHero
+        kicker="Industries"
+        title="Industries we staff"
+        summary="Warehouse, HGV, construction, venue and healthcare staffing across the UK. Choose an industry."
+        image={heroes.industries}
+        primary={enquireCta.primary}
+        secondary={{ href: "/services", label: "View services" }}
+      />
+      <section className="wrap industry-board" aria-labelledby="industries-title">
+        <h2 id="industries-title">Browse by industry</h2>
+        <nav className="industry-jump" aria-label="Industries">
+          {cards.map((card) => (
+            <a key={card.id} href={`#${card.id}`}>
+              {card.jump}
+            </a>
+          ))}
+        </nav>
+        <ul className="industry-grid">
+          {cards.map((card) => (
+            <li key={card.id} id={card.id}>
+              <Link className="industry-card" href={card.href}>
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 820px) 45vw, 360px"
+                  style={{ width: "100%", height: "auto" }}
+                />
+                <span>
+                  <h3>{card.title}</h3>
+                  <p>{card.line}</p>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <CtaBand
+        title="Tell us the site and the role"
+        summary="Name the industry, the duties and the postcode."
+        primary={enquireCta.primary}
+        secondary={enquireCta.secondary}
+      />
+    </SiteShell>
   );
 }
