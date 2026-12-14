@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { site } from "@/lib/content";
 import {
@@ -11,6 +12,7 @@ import {
   type Sector,
   type SectorPoint,
 } from "@/lib/sectors";
+import { sectorPhoto } from "@/lib/imagery";
 import { getSiteUrl } from "@/lib/site-url";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -66,23 +68,27 @@ function PointSection({
   id,
   title,
   points,
+  tone,
 }: {
   id: string;
   title: string;
   points: readonly SectorPoint[];
+  tone?: "tint";
 }) {
   const headingId = `${id}-title`;
   return (
-    <section className="wrap staffing-faq" aria-labelledby={headingId}>
-      <h2 id={headingId}>{title}</h2>
-      <ul className="term-list">
-        {points.map((point) => (
-          <li key={point.title}>
-            <h3>{point.title}</h3>
-            <p>{point.detail}</p>
-          </li>
-        ))}
-      </ul>
+    <section className={tone === "tint" ? "band" : undefined} aria-labelledby={headingId}>
+      <div className="wrap staffing-faq">
+        <h2 id={headingId}>{title}</h2>
+        <ul className="term-list">
+          {points.map((point) => (
+            <li key={point.title}>
+              <h3>{point.title}</h3>
+              <p>{point.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -100,25 +106,18 @@ export default async function SectorPage({ params }: Props) {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <article className="article">
-        <header className="wrap article-intro">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <Link href="/sectors">Sectors</Link>
-            <span aria-current="page">{sector.h1}</span>
-          </nav>
-          <p className="kicker">Sectors</p>
-          <h1>{sector.h1}</h1>
-          <p className="lede">{sector.summary}</p>
-          <p className="actions">
-            <Link className="button" href="/#employers">
-              Send a staffing enquiry
-            </Link>
-            <Link className="plain" href="/#jobseekers">
-              Apply for work
-            </Link>
-          </p>
-        </header>
-        <PointSection id="solutions" title="Operational solutions" points={sector.solutions} />
+        <PageHero
+          crumbs={[
+            { href: "/", label: "Home" },
+            { href: "/sectors", label: "Industries" },
+            { label: sector.h1 },
+          ]}
+          kicker="Industries"
+          title={sector.h1}
+          lede={sector.summary}
+          photo={sectorPhoto(sector.slug)}
+        />
+        <PointSection id="solutions" title="How this helps your operation" points={sector.solutions} tone="tint" />
         <PointSection id="roles" title="Typical roles supplied" points={sector.roles} />
         <PointSection id="checks" title="Vetting and compliance checks" points={sector.checks} />
         <section className="wrap staffing-faq" id="sector-faq" aria-labelledby="sector-faq-title">
@@ -159,9 +158,9 @@ export default async function SectorPage({ params }: Props) {
             ))}
             <li>
               <h3>
-                <Link href="/#employers">Employer enquiry</Link>
+                <Link href="/request-staff">Request staff</Link>
               </h3>
-              <p>Send the duties, the site postcode, the headcount and the shift pattern.</p>
+              <p>Tell us about the roles, the site and when you need people.</p>
             </li>
           </ul>
         </section>

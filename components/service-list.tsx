@@ -4,7 +4,7 @@ import { services } from "@/lib/services";
 export function ServiceList() {
   return (
     <section className="wrap sectors services" id="services" aria-labelledby="services-title">
-      <h2 id="services-title">Staffing services</h2>
+      <h2 id="services-title">Staffing solutions</h2>
       <ul className="term-list">
         {services.map((service) => (
           <li key={service.slug}>

@@ -1,6 +1,6 @@
 /**
  * Service pages for Stalwyn Workforce (en-GB).
- * Unconfirmed memberships are marked [PLACEHOLDER] and are not stated as held.
+ * Unconfirmed memberships are omitted. Do not state them as held.
  */
 
 export type ServicePoint = {
@@ -26,9 +26,6 @@ export type StaffingService = {
   brief: ServicePoint[];
   faqs: readonly [ServiceFaq, ServiceFaq, ServiceFaq, ServiceFaq];
 };
-
-const recMembership =
-  "Recruitment & Employment Confederation membership: [PLACEHOLDER]. This is not stated as held.";
 
 export const services: StaffingService[] = [
   {
@@ -74,10 +71,6 @@ export const services: StaffingService[] = [
         title: "Cards, licences and flagged duties",
         detail:
           "If the phase needs a CSCS card, a forklift type or an HGV category, write that down. Food or drink packing, event security and personal care are reviewed before anyone is proposed.",
-      },
-      {
-        title: "Memberships not confirmed",
-        detail: recMembership,
       },
     ],
     faqs: [
@@ -145,11 +138,7 @@ export const services: StaffingService[] = [
       {
         title: "Checks still apply",
         detail:
-          "Right to work is checked before a start. A forklift record, a CSCS card, an HGV licence or an SIA licence is asked for where the duty needs it. Short notice does not remove the check. SIA Approved Contractor Scheme: [PLACEHOLDER]. This is not stated as held.",
-      },
-      {
-        title: "Memberships not confirmed",
-        detail: recMembership,
+          "Right to work is checked before a start. A forklift record, a CSCS card, an HGV licence or an SIA licence is asked for where the duty needs it. Short notice does not remove the check.",
       },
     ],
     faqs: [
@@ -218,10 +207,6 @@ export const services: StaffingService[] = [
         title: "What this search is not",
         detail:
           "A shift tomorrow is ad hoc cover. A dated season or construction phase is temporary and seasonal staffing. We do not publish how many days a search will take.",
-      },
-      {
-        title: "Memberships not confirmed",
-        detail: recMembership,
       },
     ],
     faqs: [

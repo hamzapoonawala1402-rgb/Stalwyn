@@ -44,10 +44,10 @@ export function InfoPageView({ page }: { page: InfoPage }) {
           </section>
         ))}
         <p className="actions">
-          <Link className="button" href="/#employers">
-            Find staff
+          <Link className="button" href="/request-staff">
+            Request staff
           </Link>
-          <Link className="plain" href="/#jobseekers">
+          <Link className="plain" href="/job-seekers">
             Apply for work
           </Link>
         </p>

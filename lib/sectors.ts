@@ -1,6 +1,6 @@
 /**
  * Sector pages for Stalwyn Workforce (en-GB).
- * Unconfirmed memberships are marked [PLACEHOLDER] and are not stated as held.
+ * Unconfirmed memberships are omitted. Do not state them as held.
  * Do not add accreditations, framework places, or performance figures here.
  */
 
@@ -39,15 +39,6 @@ export type Sector = {
   faqs: readonly [SectorFaq, SectorFaq, SectorFaq, SectorFaq];
   image?: SectorImage;
 };
-
-const recMembership =
-  "Recruitment & Employment Confederation membership: [PLACEHOLDER]. This is not stated as held.";
-
-const rhaMembership =
-  "Road Haulage Association membership: [PLACEHOLDER]. This is not stated as held.";
-
-const siaScheme =
-  "SIA Approved Contractor Scheme: [PLACEHOLDER]. This is not stated as held.";
 
 export const sectors: Sector[] = [
   {
@@ -121,10 +112,6 @@ export const sectors: Sector[] = [
         title: "Duties that need a closer look",
         detail:
           "Food or drink production, packing or labelling is flagged on the enquiry. It is not filled from a general warehouse request. The site's own induction still applies on the first shift.",
-      },
-      {
-        title: "Memberships not confirmed",
-        detail: recMembership,
       },
     ],
     relatedNote:
@@ -236,8 +223,8 @@ export const sectors: Sector[] = [
           "Where the vehicle is in scope of the UK drivers' hours rules, we ask to see the digital tachograph card. Right to work in the UK is checked before a start.",
       },
       {
-        title: "Memberships not confirmed",
-        detail: `${rhaMembership} ${recMembership} Fleet schemes such as FORS are not claimed.`,
+        title: "Schemes not claimed",
+        detail: "Fleet schemes such as FORS are not claimed.",
       },
     ],
     relatedNote:
@@ -346,14 +333,12 @@ export const sectors: Sector[] = [
       {
         title: "Extra tickets, and security duties",
         detail:
-          "Only the extra ticket the brief names is asked for, such as a banksman ticket where you require one. Marshalling on a construction site is not treated as door supervision. If the duty is licensable security, say so: an SIA licence is then part of the check. " +
-          siaScheme,
+          "Only the extra ticket the brief names is asked for, such as a banksman ticket where you require one. Marshalling on a construction site is not treated as door supervision. If the duty is licensable security, say so: an SIA licence is then part of the check.",
       },
       {
         title: "What the person must bring",
         detail:
-          "Say what the person must arrive with, including PPE your site will not lend. We do not assume a standard kit. The site induction remains the contractor's. " +
-          recMembership,
+          "Say what the person must arrive with, including PPE your site will not lend. We do not assume a standard kit. The site induction remains the contractor's.",
       },
     ],
     relatedNote:
@@ -368,8 +353,7 @@ export const sectors: Sector[] = [
       {
         question: "Do traffic marshals need an SIA licence?",
         answer:
-          "Not by default. Marshalling vehicles on a construction site is not door supervision. If the duty is licensable security, say so, and an SIA licence is checked. " +
-          siaScheme,
+          "Not by default. Marshalling vehicles on a construction site is not door supervision. If the duty is licensable security, say so, and an SIA licence is checked.",
       },
       {
         question: "Will you send trades if we ask for labourers?",
@@ -453,14 +437,11 @@ export const sectors: Sector[] = [
       {
         title: "SIA licence, only where the duty needs one",
         detail:
-          "An SIA licence is asked for only where the duty is licensable under the Private Security Industry Act 2001, such as manned guarding or door supervision. Ticket checks and directing guests are not that, unless you add searches or refusing entry. " +
-          siaScheme,
+          "An SIA licence is asked for only where the duty is licensable under the Private Security Industry Act 2001, such as manned guarding or door supervision. Ticket checks and directing guests are not that, unless you add searches or refusing entry.",
       },
       {
-        title: "Memberships not confirmed",
-        detail:
-          recMembership +
-          " Stalwyn does not claim a crowd-management accreditation of its own.",
+        title: "What stays with the venue",
+        detail: "Stalwyn does not claim a crowd-management accreditation of its own.",
       },
     ],
     relatedNote:
@@ -475,8 +456,7 @@ export const sectors: Sector[] = [
       {
         question: "Do stewards need an SIA licence?",
         answer:
-          "Only when the duty is licensable security, such as manned guarding or door supervision. Directing guests and checking tickets are not that, unless the shift adds searches or refusing entry. Those additions are reviewed before anyone is proposed. " +
-          siaScheme,
+          "Only when the duty is licensable security, such as manned guarding or door supervision. Directing guests and checking tickets are not that, unless the shift adds searches or refusing entry. Those additions are reviewed before anyone is proposed.",
       },
       {
         question: "How do I brief a show that runs for several days?",
@@ -560,14 +540,12 @@ export const sectors: Sector[] = [
       {
         title: "SIA licence, only for licensable duties",
         detail:
-          "An SIA licence is asked for only where the duty is licensable. Stewarding a concourse is not booked as door supervision unless you say the shift includes that work. " +
-          siaScheme,
+          "An SIA licence is asked for only where the duty is licensable. Stewarding a concourse is not booked as door supervision unless you say the shift includes that work.",
       },
       {
         title: "What stays with the stadium",
         detail:
-          "Accreditation, the pre-event briefing and the safety certificate stay with the ground. We do not issue stadium passes. We do not claim Sports Grounds Safety Authority approval. " +
-          recMembership,
+          "Accreditation, the pre-event briefing and the safety certificate stay with the ground. We do not issue stadium passes. We do not claim Sports Grounds Safety Authority approval.",
       },
     ],
     relatedNote:
@@ -686,8 +664,7 @@ export const sectors: Sector[] = [
       {
         title: "What this is not",
         detail:
-          "Stalwyn does not claim registration with the Care Quality Commission. " +
-          recMembership,
+          "Stalwyn does not claim registration with the Care Quality Commission.",
       },
     ],
     relatedNote:

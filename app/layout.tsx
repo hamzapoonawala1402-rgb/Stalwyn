@@ -25,10 +25,10 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/images/warehouse.webp",
-        alt: "Warehouse operative on a distribution floor",
-        width: 1280,
-        height: 720,
+        url: "/images/stalwyn/warehousing-logistics.webp",
+        alt: "Warehouse supervisor holding a tablet, with colleagues on a distribution floor",
+        width: 1024,
+        height: 576,
       },
     ],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.title,
     description: site.shortDescription,
-    images: ["/images/warehouse.webp"],
+    images: ["/images/stalwyn/warehousing-logistics.webp"],
   },
 };
 

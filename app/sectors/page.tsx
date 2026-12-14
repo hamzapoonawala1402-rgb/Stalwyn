@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { PageIndex } from "@/components/page-index";
-import { sectors } from "@/lib/sectors";
+import Link from "next/link";
+import { IndustryDirectory } from "@/components/industry-directory";
+import { SiteShell } from "@/components/site-shell";
 
 const title = "Sectors We Staff | Stalwyn Workforce";
 const description =
@@ -15,15 +16,22 @@ export const metadata: Metadata = {
 
 export default function SectorsIndex() {
   return (
-    <PageIndex
-      kicker="Sectors"
-      title="Sectors we staff"
-      lede="Each sector page sets out the work Stalwyn supplies, the roles a brief can name, and the checks made before anyone is proposed. Hotel and restaurant staffing is not supplied."
-      pages={sectors.map((sector) => ({
-        path: sector.path,
-        h1: sector.h1,
-        summary: sector.summary,
-      }))}
-    />
+    <SiteShell>
+      <article className="article">
+        <header className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-current="page">Industries</span>
+          </nav>
+          <p className="kicker">Industries</p>
+          <h1>Industries we staff</h1>
+          <p className="lede">
+            Workforce cover for the sites you operate, from warehouses and construction to venues and
+            healthcare. Hotel and restaurant staffing is not supplied.
+          </p>
+        </header>
+        <IndustryDirectory heading="Browse industries" headingLevel="h2" />
+      </article>
+    </SiteShell>
   );
 }

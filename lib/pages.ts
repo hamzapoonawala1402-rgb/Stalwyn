@@ -31,8 +31,8 @@ export const kindLabel: Record<PageKind, PageLink> = {
   insight: { href: "/insights", label: "Guides" },
 };
 
-const findStaff: PageLink = { href: "/#employers", label: "Employer enquiry" };
-const apply: PageLink = { href: "/#jobseekers", label: "Apply for work" };
+const findStaff: PageLink = { href: "/request-staff", label: "Request staff" };
+const apply: PageLink = { href: "/job-seekers", label: "Apply for work" };
 
 export const pages: InfoPage[] = [
   {

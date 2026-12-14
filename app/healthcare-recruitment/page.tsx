@@ -85,10 +85,10 @@ export default function HealthcareRecruitmentPage() {
           <h1>{page.h1}</h1>
           <p className="lede">{page.summary}</p>
           <p className="actions">
-            <Link className="button" href="/#employers">
-              Send a staffing enquiry
+            <Link className="button" href="/request-staff">
+              Request staff
             </Link>
-            <Link className="plain" href="/#jobseekers">
+            <Link className="plain" href="/job-seekers">
               Apply for work
             </Link>
           </p>
@@ -159,7 +159,7 @@ export default function HealthcareRecruitmentPage() {
             </li>
             <li>
               <h3>
-                <Link href="/#employers">Employer enquiry</Link>
+                <Link href="/request-staff">Request staff</Link>
               </h3>
               <p>Send the duties, the English hospital postcode, the headcount and the shift pattern.</p>
             </li>

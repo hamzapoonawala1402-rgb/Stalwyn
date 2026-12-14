@@ -17,8 +17,8 @@ export default function ServicesIndex() {
   return (
     <PageIndex
       kicker="Services"
-      title="Three ways to ask for staff"
-      lede="Temporary and seasonal cover, last-minute shifts, and permanent recruitment are different requests. Choose the one that matches the dates, then send the duties, the site postcode and the headcount."
+      title="Staffing solutions"
+      lede="Temporary and seasonal cover, permanent recruitment, and ad hoc shift cover. Each one is shaped around the roles, the sites and the way your business runs."
       pages={services.map((service) => ({
         path: service.path,
         h1: service.h1,

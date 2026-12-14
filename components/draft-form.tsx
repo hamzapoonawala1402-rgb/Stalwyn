@@ -6,6 +6,7 @@ import { downloadFormDraft } from "@/lib/download-draft";
 
 type DraftFormProps = {
   form: DraftFormContent;
+  initialValues?: Record<string, string>;
 };
 
 function fieldId(formId: string, name: string) {
@@ -15,9 +16,11 @@ function fieldId(formId: string, name: string) {
 function Control({
   field,
   formId,
+  initialValues,
 }: {
   field: Exclude<FormField, { kind: "checks" }>;
   formId: string;
+  initialValues?: Record<string, string>;
 }) {
   const id = fieldId(formId, field.name);
   const hintId = field.kind === "textarea" && field.hint ? `${id}-hint` : undefined;
@@ -26,7 +29,16 @@ function Control({
     return (
       <label htmlFor={id}>
         {field.label}
-        <select id={id} name={field.name} required={field.required} defaultValue="">
+        <select
+          id={id}
+          name={field.name}
+          required={field.required}
+          defaultValue={
+            initialValues?.[field.name] && field.options.includes(initialValues[field.name])
+              ? initialValues[field.name]
+              : ""
+          }
+        >
           <option value="">{field.placeholder}</option>
           {field.options.map((option) => (
             <option key={option} value={option}>
@@ -73,9 +85,39 @@ function Control({
   );
 }
 
-export function DraftForm({ form }: DraftFormProps) {
+function renderFields(
+  fields: FormField[],
+  formId: string,
+  reactId: string,
+  initialValues?: Record<string, string>,
+) {
+  return fields.map((field) => {
+    if (field.kind === "checks") {
+      return (
+        <fieldset key={field.name} className="duty-checks">
+          <legend>{field.legend}</legend>
+          <p>{field.hint}</p>
+          {field.options.map((option) => {
+            const id = `${reactId}-${fieldId(formId, option)}`;
+            return (
+              <label key={option} htmlFor={id}>
+                <input id={id} type="checkbox" name={field.name} value={option} />
+                <span>{option}</span>
+              </label>
+            );
+          })}
+        </fieldset>
+      );
+    }
+
+    return <Control key={field.name} field={field} formId={formId} initialValues={initialValues} />;
+  });
+}
+
+export function DraftForm({ form, initialValues }: DraftFormProps) {
   const reactId = useId();
   const noteId = `${form.id}-note`;
+  const moreRef = useRef<HTMLDetailsElement>(null);
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
@@ -85,10 +127,15 @@ export function DraftForm({ form }: DraftFormProps) {
     if (sending.current) return;
     const element = event.currentTarget;
 
+    const detailsWereOpen = moreRef.current?.open ?? true;
+    if (moreRef.current) moreRef.current.open = true;
     if (!element.checkValidity()) {
+      const invalid = element.querySelector<HTMLElement>(":invalid");
+      if (invalid && moreRef.current && !moreRef.current.contains(invalid) && !detailsWereOpen) {
+        moreRef.current.open = false;
+      }
       element.reportValidity();
       setStatus("Please complete the highlighted fields.");
-      const invalid = element.querySelector<HTMLElement>(":invalid");
       invalid?.focus();
       return;
     }
@@ -160,27 +207,25 @@ export function DraftForm({ form }: DraftFormProps) {
       <p id={noteId} className="form-note">
         {form.note}
       </p>
-      {form.fields.map((field) => {
-        if (field.kind === "checks") {
-          return (
-            <fieldset key={field.name} className="duty-checks">
-              <legend>{field.legend}</legend>
-              <p>{field.hint}</p>
-              {field.options.map((option) => {
-                const id = `${reactId}-${fieldId(form.id, option)}`;
-                return (
-                  <label key={option} htmlFor={id}>
-                    <input id={id} type="checkbox" name={field.name} value={option} />
-                    <span>{option}</span>
-                  </label>
-                );
-              })}
-            </fieldset>
-          );
-        }
-
-        return <Control key={field.name} field={field} formId={form.id} />;
-      })}
+      {renderFields(
+        form.fields.filter((field) => field.section !== "more"),
+        form.id,
+        reactId,
+        initialValues,
+      )}
+      {form.fields.some((field) => field.section === "more") ? (
+        <details className="form-more" ref={moreRef}>
+          <summary>Additional staffing details</summary>
+          <div className="form-more-fields">
+            {renderFields(
+              form.fields.filter((field) => field.section === "more"),
+              form.id,
+              reactId,
+              initialValues,
+            )}
+          </div>
+        </details>
+      ) : null}
       {form.delivery === "email" ? (
         <label className="hp" aria-hidden="true">
           Leave this blank

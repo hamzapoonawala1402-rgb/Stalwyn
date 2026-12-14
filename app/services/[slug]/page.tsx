@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { site } from "@/lib/content";
 import { sectors } from "@/lib/sectors";
@@ -12,6 +13,7 @@ import {
   type ServicePoint,
   type StaffingService,
 } from "@/lib/services";
+import { photos } from "@/lib/imagery";
 import { getSiteUrl } from "@/lib/site-url";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -54,23 +56,27 @@ function PointSection({
   id,
   title,
   points,
+  tone,
 }: {
   id: string;
   title: string;
   points: readonly ServicePoint[];
+  tone?: "tint";
 }) {
   const headingId = `${id}-title`;
   return (
-    <section className="wrap staffing-faq" aria-labelledby={headingId}>
-      <h2 id={headingId}>{title}</h2>
-      <ul className="term-list">
-        {points.map((point) => (
-          <li key={point.title}>
-            <h3>{point.title}</h3>
-            <p>{point.detail}</p>
-          </li>
-        ))}
-      </ul>
+    <section className={tone === "tint" ? "band" : undefined} aria-labelledby={headingId}>
+      <div className="wrap staffing-faq">
+        <h2 id={headingId}>{title}</h2>
+        <ul className="term-list">
+          {points.map((point) => (
+            <li key={point.title}>
+              <h3>{point.title}</h3>
+              <p>{point.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -88,25 +94,18 @@ export default async function ServicePage({ params }: Props) {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <article className="article">
-        <header className="wrap article-intro">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <Link href="/services">Services</Link>
-            <span aria-current="page">{service.h1}</span>
-          </nav>
-          <p className="kicker">Services</p>
-          <h1>{service.h1}</h1>
-          <p className="lede">{service.summary}</p>
-          <p className="actions">
-            <Link className="button" href="/#employers">
-              Send a staffing enquiry
-            </Link>
-            <Link className="plain" href="/#jobseekers">
-              Apply for work
-            </Link>
-          </p>
-        </header>
-        <PointSection id="uses" title="Where this service is used" points={service.uses} />
+        <PageHero
+          crumbs={[
+            { href: "/", label: "Home" },
+            { href: "/services", label: "Staffing solutions" },
+            { label: service.h1 },
+          ]}
+          kicker="Staffing solutions"
+          title={service.h1}
+          lede={service.summary}
+          photo={slug === "permanent-recruitment" ? photos.office : undefined}
+        />
+        <PointSection id="uses" title="Where this service is used" points={service.uses} tone="tint" />
         <PointSection id="brief" title="What the brief must include" points={service.brief} />
         <section className="wrap staffing-faq" id="service-faq" aria-labelledby="service-faq-title">
           <h2 id="service-faq-title">Common questions</h2>
@@ -148,9 +147,9 @@ export default async function ServicePage({ params }: Props) {
             ))}
             <li>
               <h3>
-                <Link href="/#employers">Employer enquiry</Link>
+                <Link href="/request-staff">Request staff</Link>
               </h3>
-              <p>Send the duties, the site postcode, the headcount and the shift pattern.</p>
+              <p>Tell us about the roles, the site and when you need people.</p>
             </li>
           </ul>
         </section>
