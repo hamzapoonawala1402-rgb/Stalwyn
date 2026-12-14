@@ -64,9 +64,12 @@ export const site = {
 
 export const contact = {
   streetAddress: "Limewood Approach",
-  addressLocality: "Leeds",
-  postalCode: "LS14 1G",
+  addressLocality: "Seacroft",
+  addressRegion: "Leeds",
+  postalCode: "LS14 1NG",
   addressCountry: "GB",
+  addressCountryName: "United Kingdom",
+  display: "Limewood Approach, Seacroft, Leeds LS14 1NG, United Kingdom",
   telephone: "+447879450212",
   telephoneDisplay: "+44 7879 450212",
 };
@@ -487,6 +490,7 @@ export function buildJsonLd(origin: string) {
           "@type": "PostalAddress",
           streetAddress: contact.streetAddress,
           addressLocality: contact.addressLocality,
+          addressRegion: contact.addressRegion,
           postalCode: contact.postalCode,
           addressCountry: contact.addressCountry,
         },

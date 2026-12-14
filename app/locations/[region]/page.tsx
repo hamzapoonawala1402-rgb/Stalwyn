@@ -142,7 +142,7 @@ export default async function RegionPage({ params }: Props) {
               <h3>
                 <Link href="/locations/leeds-staffing-agency">Leeds office</Link>
               </h3>
-              <p>The only office is at Limewood Approach, Leeds. Regional pages are not branches.</p>
+              <p>The only office is at Limewood Approach, Seacroft, Leeds LS14 1NG, United Kingdom. Regional pages are not branches.</p>
             </li>
             <li>
               <h3>

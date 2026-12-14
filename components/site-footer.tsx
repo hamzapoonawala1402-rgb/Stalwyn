@@ -19,7 +19,7 @@ export function SiteFooter() {
         <span>Staffing and recruitment across the United Kingdom</span>
         <address>
           <span>
-            {contact.streetAddress}, {contact.addressLocality}, {contact.postalCode}
+            {contact.display}
           </span>
           <a href={`tel:${contact.telephone}`}>{contact.telephoneDisplay}</a>
         </address>

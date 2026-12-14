@@ -41,15 +41,15 @@ export const pages: InfoPage[] = [
     kind: "location",
     title: "Leeds Staffing Agency | Stalwyn Workforce",
     description:
-      "Stalwyn Workforce is based at Limewood Approach, Leeds, LS14 1G. Send the site postcode for Leeds or any other UK location.",
+      "Stalwyn Workforce is based at Limewood Approach, Seacroft, Leeds LS14 1NG. Send the site postcode for Leeds or any other UK location.",
     h1: "Staffing from our Leeds base",
     summary:
-      "Stalwyn Workforce is based at Limewood Approach, Leeds, LS14 1G. Regional pages describe the kinds of sites elsewhere. They are not offices. A Leeds site is briefed the same way as any other UK site: duties, postcode, headcount and shifts.",
+      "Stalwyn Workforce is based at Limewood Approach, Seacroft, Leeds LS14 1NG, United Kingdom. Regional pages describe the kinds of sites elsewhere. They are not offices. A Leeds site is briefed the same way as any other UK site: duties, postcode, headcount and shifts.",
     sections: [
       {
         heading: "What “Leeds” changes, and what it does not",
         paragraphs: [
-          "The office address is in Leeds. That does not create a separate service, a different price, or a private list of Leeds vacancies. Employers in Leeds use the same enquiry as employers elsewhere.",
+          "The office address is Limewood Approach, Seacroft, Leeds LS14 1NG, United Kingdom. That does not create a separate service, a different price, or a private list of Leeds vacancies. Employers in Leeds use the same enquiry as employers elsewhere.",
           "Put the site town or postcode on the brief. LS postcodes are useful when the site is in Leeds. A Leeds office address is not a substitute for the postcode of the site where people will work.",
         ],
       },
