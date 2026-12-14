@@ -8,7 +8,7 @@ import { requestStaffHref } from "@/lib/enquiry-defaults";
 
 const title = "Contact Us | Stalwyn Workforce";
 const description =
-  "Contact Stalwyn Workforce at Info@stalwynworkforce.com or +44 7879 450212. Office: Limewood Approach, Leeds, LS14 1G.";
+  "Contact Stalwyn Workforce at Info@stalwynworkforce.com or +44 7879 450212. Office: Limewood Approach, Seacroft, Leeds LS14 1NG, United Kingdom.";
 
 export const metadata: Metadata = {
   title,
@@ -23,7 +23,7 @@ export default function ContactPage() {
       <PageHero
         kicker="Contact"
         title="Contact us"
-        summary="Call, email, or send a staffing enquiry. Employer requests and job applications both come to the same team in Leeds."
+        summary="Call, email, or send a staffing enquiry."
         image={heroes.contact}
         imageNote="Illustrative photograph of a reception desk. It does not show the Stalwyn office or a client."
         primary={{ href: requestStaffHref({ source: "/contact" }), label: "Request staff" }}
@@ -43,7 +43,7 @@ export default function ContactPage() {
           <li>
             <span>Office</span>
             <p>
-              {contact.streetAddress}, {contact.addressLocality}, {contact.postalCode}
+              {contact.addressLine}
             </p>
           </li>
         </ul>

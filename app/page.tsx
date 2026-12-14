@@ -1,24 +1,26 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { Hero } from "@/components/hero";
 import { SiteShell } from "@/components/site-shell";
-import { difference, enquireCta } from "@/lib/content";
+import { enquireCta } from "@/lib/content";
+import { heroes } from "@/lib/heroes";
 
 const gateways = [
   {
     href: "/services",
-    title: "Staffing solutions",
-    text: "Temporary staffing, permanent recruitment, ad hoc cover and seasonal staffing.",
+    title: "Staffing",
+    image: heroes.adhoc,
   },
   {
     href: "/sectors",
     title: "Industries",
-    text: "Warehousing, manufacturing, transport, healthcare, events, offices and cleaning.",
+    image: heroes.industrial,
   },
   {
     href: "/about/our-approach",
     title: "Our approach",
-    text: "Direct communication with the team handling your staffing, adapted as requirements change.",
+    image: heroes.about,
   },
 ];
 
@@ -26,24 +28,17 @@ export default function HomePage() {
   return (
     <SiteShell>
       <Hero />
-      <section className="wrap sectors" aria-labelledby="position-title">
-        <h2 id="position-title">{difference.title}</h2>
-        <p className="lede">
-          Your requirements. Our priority. {difference.summary} Your business isn&apos;t one-size-fits-all. Neither are
-          we.
-        </p>
-      </section>
-      <section className="wrap gateway" aria-label="Explore the site">
+      <section className="gateway" aria-label="Explore the site">
         {gateways.map((item) => (
-          <Link key={item.href} href={item.href}>
-            <h2>{item.title}</h2>
-            <p>{item.text}</p>
+          <Link key={item.href} href={item.href} className="gateway-card">
+            <Image src={item.image.src} alt="" fill sizes="(max-width: 820px) 100vw, 33vw" />
+            <span>{item.title}</span>
           </Link>
         ))}
       </section>
       <CtaBand
-        title="Direct communication. Flexible staffing."
-        summary="Tell us the roles, the shifts and the level of support you need. We will agree a plan and change it when the requirement moves."
+        title="Request staff"
+        summary="Tell us the roles, the site and the shifts."
         primary={enquireCta.primary}
         secondary={enquireCta.secondary}
       />

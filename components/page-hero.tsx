@@ -9,6 +9,21 @@ export type HeroAction = {
   label: string;
 };
 
+function HeroLink({ action, className, cta }: { action: HeroAction; className: string; cta: string }) {
+  if (action.href.startsWith("/request-staff")) {
+    return (
+      <TrackedLink className={className} href={action.href} cta={cta}>
+        {action.label}
+      </TrackedLink>
+    );
+  }
+  return (
+    <Link className={className} href={action.href}>
+      {action.label}
+    </Link>
+  );
+}
+
 export function PageHero({
   crumbs,
   kicker,
@@ -29,48 +44,30 @@ export function PageHero({
   imageNote?: string;
 }) {
   return (
-    <section className="hero wrap">
-      <div className="lead">
-        {crumbs}
-        {kicker ? <p className="kicker">{kicker}</p> : null}
-        <h1>{title}</h1>
-        <p>{summary}</p>
-        {primary ? (
-          primary.href.startsWith("/request-staff") ? (
-            <TrackedLink className="button" href={primary.href} cta="hero">
-              {primary.label}
-            </TrackedLink>
-          ) : (
-            <Link className="button" href={primary.href}>
-              {primary.label}
-            </Link>
-          )
-        ) : null}
-        {secondary ? (
-          secondary.href.startsWith("/request-staff") ? (
-            <TrackedLink className="plain" href={secondary.href} cta="hero-secondary">
-              {secondary.label}
-            </TrackedLink>
-          ) : (
-            <Link className="plain" href={secondary.href}>
-              {secondary.label}
-            </Link>
-          )
-        ) : null}
-      </div>
-      <figure className="hero-figure">
+    <>
+      <section className="hero">
         <Image
           className="heroPhoto"
           src={image.src}
           alt={image.alt}
-          sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1260px) 45vw, 560px"
-          width={image.width}
-          height={image.height}
-          style={{ width: "100%", height: "auto" }}
+          fill
           priority
+          sizes="100vw"
         />
-        {imageNote ? <figcaption className="hero-note">{imageNote}</figcaption> : null}
-      </figure>
-    </section>
+        <div className="wrap lead">
+          {crumbs}
+          {kicker ? <p className="kicker">{kicker}</p> : null}
+          <h1>{title}</h1>
+          <p>{summary}</p>
+          {primary || secondary ? (
+            <div className="cta-actions">
+              {primary ? <HeroLink action={primary} className="button" cta="hero" /> : null}
+              {secondary ? <HeroLink action={secondary} className="plain" cta="hero-secondary" /> : null}
+            </div>
+          ) : null}
+        </div>
+      </section>
+      {imageNote ? <p className="wrap hero-note">{imageNote}</p> : null}
+    </>
   );
 }

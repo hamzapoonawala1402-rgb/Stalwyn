@@ -41,10 +41,10 @@ export const pages: InfoPage[] = [
     kind: "location",
     title: "Leeds Staffing Agency | Stalwyn Workforce",
     description:
-      "Stalwyn Workforce is based at Limewood Approach, Leeds, LS14 1G. Send the site postcode for Leeds or any other UK location.",
+      "Stalwyn Workforce is based at Limewood Approach, Seacroft, Leeds LS14 1NG. Send the site postcode for Leeds or any other UK location.",
     h1: "Staffing from our Leeds base",
     summary:
-      "Stalwyn Workforce is based at Limewood Approach, Leeds, LS14 1G. Regional pages describe the kinds of sites elsewhere. They are not offices. A Leeds site is briefed the same way as any other UK site: duties, postcode, headcount and shifts.",
+      "Stalwyn Workforce is based at Limewood Approach, Seacroft, Leeds LS14 1NG. Regional pages describe the kinds of sites elsewhere. They are not offices. A Leeds site is briefed the same way as any other UK site: duties, postcode, headcount and shifts.",
     sections: [
       {
         heading: "What “Leeds” changes, and what it does not",

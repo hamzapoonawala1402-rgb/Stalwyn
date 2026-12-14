@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
@@ -38,7 +39,7 @@ export default function AboutPage() {
       <PageHero
         kicker="About us"
         title="About us"
-        summary="Stalwyn Workforce supplies temporary and seasonal staff, permanent recruits and ad hoc shift cover for UK businesses. You deal with the small team handling the work."
+        summary="A Leeds team supplying staff for UK businesses."
         image={heroes.about}
         imageNote="Illustrative photograph. It does not show a Stalwyn client."
         primary={enquireCta.primary}
@@ -47,7 +48,7 @@ export default function AboutPage() {
       <section className="wrap staffing-faq" aria-labelledby="company-title">
         <h2 id="company-title">The company</h2>
         <p className="lede">
-          The office is at {contact.streetAddress}, {contact.addressLocality}, {contact.postalCode}. That is the only
+          The office is at {contact.addressLine}. That is the only
           office. We consider sites across the United Kingdom when someone suitable can reach them. Regional pages
           describe the kinds of sites in each part of the country. They are not branches.
         </p>
@@ -60,19 +61,19 @@ export default function AboutPage() {
           </Link>
         </p>
       </section>
-      <section className="wrap staffing-faq" aria-labelledby="services-about-title">
-        <h2 id="services-about-title">What we staff</h2>
-        <ul className="term-list">
+      <section aria-labelledby="services-about-title">
+        <div className="gateway gateway-pair">
+          <h2 id="services-about-title" className="gateway-heading">
+            What we staff
+          </h2>
           {orderedServices().map((service) => (
-            <li key={service.slug}>
-              <h3>
-                <Link href={service.path}>{service.h1}</Link>
-              </h3>
-              <p>{service.cardSummary}</p>
-            </li>
+            <Link key={service.slug} href={service.path} className="gateway-card">
+              <Image src={service.image.src} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" />
+              <span>{service.h1}</span>
+            </Link>
           ))}
-        </ul>
-        <p className="actions">
+        </div>
+        <p className="wrap actions">
           <Link className="button" href="/sectors">
             Industries
           </Link>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
-import { enquireCta, site } from "@/lib/content";
+import { contact, enquireCta, site } from "@/lib/content";
 import { heroes } from "@/lib/heroes";
 import {
   getRegion,
@@ -142,7 +142,7 @@ export default async function RegionPage({ params }: Props) {
               <h3>
                 <Link href="/locations/leeds-staffing-agency">Leeds office</Link>
               </h3>
-              <p>The only office is at Limewood Approach, Leeds. Regional pages are not branches.</p>
+              <p>The only office is at {contact.addressLine}. Regional pages are not branches.</p>
             </li>
             <li>
               <h3>

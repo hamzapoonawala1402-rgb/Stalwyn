@@ -137,7 +137,7 @@ export default function IndustriesPage() {
       <PageHero
         kicker="Industries"
         title="Industries we staff"
-        summary="Warehousing, manufacturing, transport, healthcare, events, offices and cleaning. Hotel and restaurant staffing is not supplied. Choose an industry."
+        summary="Warehousing, manufacturing, transport, healthcare, events, offices and cleaning."
         image={heroes.industries}
         primary={enquireCta.primary}
         secondary={{ href: "/services", label: "View services" }}

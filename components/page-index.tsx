@@ -40,10 +40,6 @@ export function PageIndex({
               <h2>
                 <Link href={page.path}>{page.h1}</Link>
               </h2>
-              <p>{page.summary}</p>
-              <Link className="button" href={page.path}>
-                Read more
-              </Link>
             </li>
           ))}
         </ul>

@@ -72,10 +72,11 @@ export const site = {
 };
 
 export const contact = {
-  streetAddress: "Limewood Approach",
+  streetAddress: "Limewood Approach, Seacroft",
   addressLocality: "Leeds",
-  postalCode: "LS14 1G",
+  postalCode: "LS14 1NG",
   addressCountry: "GB",
+  addressLine: "Limewood Approach, Seacroft, Leeds LS14 1NG, United Kingdom",
   telephone: "+447879450212",
   telephoneDisplay: "+44 7879 450212",
   email: "info@stalwynworkforce.com",
@@ -83,9 +84,8 @@ export const contact = {
 };
 
 export const hero = {
-  title: "Staffing and recruitment for UK businesses",
-  summary:
-    "Temporary and seasonal staffing, permanent recruitment, and ad hoc shift cover. You work directly with the small Stalwyn team.",
+  title: "Staffing for UK businesses",
+  summary: "Temporary cover, permanent hires and named shifts.",
   primary: { href: "/request-staff", label: "Request staff" },
   secondary: { href: "/job-seekers", label: "Job seekers" },
 };

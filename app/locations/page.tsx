@@ -20,7 +20,7 @@ export default function LocationsIndex() {
     <PageIndex
       kicker="Locations"
       title="A Leeds office, and six regional hubs"
-      lede="Leeds is the only office. The regional pages describe the kinds of sites we consider in each part of the United Kingdom. They are not branches, and a region is not a substitute for the site postcode."
+      lede="Leeds is the only office. A region is not a branch."
       pages={[
         ...pagesByKind("location").map((page) => ({
           path: page.path,

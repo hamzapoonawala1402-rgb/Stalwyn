@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
@@ -28,27 +29,19 @@ export default function ServicesIndex() {
       <PageHero
         kicker="Staffing solutions"
         title="Staffing solutions"
-        summary="Temporary staffing, permanent recruitment, ad hoc cover and seasonal staffing are different requests. Choose the one that matches the dates, then tell us the roles and the site."
+        summary="Temporary, permanent, seasonal and ad hoc cover."
         image={heroes.home}
         primary={enquireCta.primary}
         secondary={{ href: "/sectors", label: "Industries we staff" }}
       />
-      <section className="wrap sectors services" aria-labelledby="service-index-title">
-        <h2 id="service-index-title">What each service is for</h2>
-        <ul className="term-list">
-          {orderedServices().map((service) => (
-            <li key={service.slug}>
-              <h3>
-                <Link href={service.path}>{service.h1}</Link>
-              </h3>
-              <p>{service.summary}</p>
-              <Link className="button" href={service.path}>
-                View {service.navLabel.toLowerCase()}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="gateway gateway-pair" aria-label="Staffing">
+        {orderedServices().map((service) => (
+          <Link key={service.slug} className="gateway-card" href={service.path}>
+            <Image src={service.image.src} alt="" fill sizes="(max-width: 820px) 100vw, 50vw" />
+            <span>{service.h1}</span>
+          </Link>
+        ))}
+      </div>
       <StaffingFaq />
       <CtaBand
         title="Tell us the role and the site"
