@@ -160,7 +160,7 @@ export default function HealthcareRecruitmentPage() {
             </li>
             <li>
               <h3>
-                <Link href="/employers">Employer enquiry</Link>
+                <Link href="/request-staff?industry=clinical-healthcare&source=/healthcare-recruitment">Request staff</Link>
               </h3>
               <p>Send the duties, the English hospital postcode, the headcount and the shift pattern.</p>
             </li>

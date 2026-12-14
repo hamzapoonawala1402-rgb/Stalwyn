@@ -6,10 +6,13 @@ import { PageHero } from "@/components/page-hero";
 import { PointSection } from "@/components/point-section";
 import { SiteShell } from "@/components/site-shell";
 import { enquireCta, site } from "@/lib/content";
+import { requestStaffHref } from "@/lib/enquiry-defaults";
+import { getSector } from "@/lib/sectors";
 import {
   getService,
+  orderedServices,
   otherServices,
-  serviceFaqJsonLd,
+  servicePageJsonLd,
   services,
   type StaffingService,
 } from "@/lib/services";
@@ -66,8 +69,17 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   const origin = getSiteUrl().origin;
-  const jsonLd = JSON.stringify(serviceFaqJsonLd(origin, service)).replace(/</g, "\\u003c");
-  const others = otherServices(service);
+  const jsonLd = JSON.stringify(servicePageJsonLd(origin, service)).replace(/</g, "\\u003c");
+  const others = orderedServices().filter((item) => otherServices(service).some((other) => other.slug === item.slug));
+  const request = {
+    href: requestStaffHref({ service: service.slug, source: service.path }),
+    label: "Request staff",
+  };
+  const relatedIndustries = service.sectors.map((slug) => {
+    const sector = getSector(slug);
+    if (!sector) throw new Error(`Unknown sector ${slug} on ${service.slug}`);
+    return sector;
+  });
 
   return (
     <SiteShell>
@@ -76,20 +88,35 @@ export default async function ServicePage({ params }: Props) {
         crumbs={
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <Link href="/services">Services</Link>
+            <Link href="/services">Staffing solutions</Link>
             <span aria-current="page">{service.h1}</span>
           </nav>
         }
-        kicker="Services"
+        kicker="Staffing solutions"
         title={service.h1}
         summary={service.summary}
         image={service.image}
-        primary={enquireCta.primary}
+        imageNote="Illustrative photograph of this kind of work. It does not show a Stalwyn client."
+        primary={request}
         secondary={enquireCta.secondary}
       />
-      <PointSection id="uses" title="When to use this" points={service.uses} />
-      <PointSection id="steps" title="How it works" points={service.steps} />
-      <PointSection id="brief" title="What to send" points={service.brief} />
+      <PointSection id="uses" title="Employer requirements and challenges" points={service.uses} />
+      <PointSection id="steps" title="How Stalwyn adapts" points={service.steps} />
+      <PointSection id="brief" title="What to include in the brief" points={service.brief} />
+      <section className="wrap staffing-faq" aria-labelledby="service-industries-title">
+        <h2 id="service-industries-title">Industries this covers</h2>
+        <p className="lede">The same service is briefed differently in each industry. The duties still come from your site.</p>
+        <ul className="term-list">
+          {relatedIndustries.map((sector) => (
+            <li key={sector.slug}>
+              <h3>
+                <Link href={sector.path}>{sector.navLabel}</Link>
+              </h3>
+              <p>{sector.cardSummary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="wrap staffing-faq" id="service-faq" aria-labelledby="service-faq-title">
         <h2 id="service-faq-title">Common questions</h2>
         <ul className="term-list">
@@ -127,9 +154,9 @@ export default async function ServicePage({ params }: Props) {
         </ul>
       </section>
       <CtaBand
-        title={`Ask for ${service.navLabel.toLowerCase()}`}
-        summary="Send the duties, the site and the dates. We match the brief to people who can do that work."
-        primary={enquireCta.primary}
+        title={`Request ${service.formLabel.toLowerCase()}`}
+        summary="Send the roles, the site and the timeframe. We agree the level of support with you."
+        primary={request}
         secondary={enquireCta.secondary}
       />
     </SiteShell>

@@ -146,7 +146,7 @@ export default async function RegionPage({ params }: Props) {
             </li>
             <li>
               <h3>
-                <Link href="/employers">Employer enquiry</Link>
+                <Link href="/request-staff">Request staff</Link>
               </h3>
               <p>Send the duties, the site postcode, the headcount and the shift pattern.</p>
             </li>

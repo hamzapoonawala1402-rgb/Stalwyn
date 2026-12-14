@@ -5,11 +5,12 @@ import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { enquireCta, site } from "@/lib/content";
+import { requestStaffHref } from "@/lib/enquiry-defaults";
 import { sectorHero } from "@/lib/heroes";
 import {
   getSector,
   relatedSectors,
-  sectorFaqJsonLd,
+  sectorPageJsonLd,
   sectors,
   type Sector,
   type SectorPoint,
@@ -96,8 +97,12 @@ export default async function SectorPage({ params }: Props) {
   if (!sector) notFound();
 
   const origin = getSiteUrl().origin;
-  const jsonLd = JSON.stringify(sectorFaqJsonLd(origin, sector)).replace(/</g, "\\u003c");
+  const jsonLd = JSON.stringify(sectorPageJsonLd(origin, sector)).replace(/</g, "\\u003c");
   const related = relatedSectors(sector);
+  const request = {
+    href: requestStaffHref({ industry: sector.slug, source: sector.path }),
+    label: "Request staff",
+  };
 
   return (
     <SiteShell>
@@ -110,15 +115,16 @@ export default async function SectorPage({ params }: Props) {
             <span aria-current="page">{sector.h1}</span>
           </nav>
         }
-        kicker="Sectors"
+        kicker="Industries"
         title={sector.h1}
         summary={sector.summary}
         image={sectorHero(sector.slug)}
-        primary={enquireCta.primary}
+        imageNote="Illustrative photograph of this kind of workplace. It does not show a Stalwyn client."
+        primary={request}
         secondary={enquireCta.secondary}
       />
       <article className="article">
-        <PointSection id="solutions" title="Operational solutions" points={sector.solutions} />
+        <PointSection id="solutions" title="Staffing challenges and how they are covered" points={sector.solutions} />
         <PointSection id="roles" title="Typical roles supplied" points={sector.roles} />
         <PointSection id="checks" title="Vetting and compliance checks" points={sector.checks} />
         <section className="wrap staffing-faq" id="sector-faq" aria-labelledby="sector-faq-title">
@@ -159,7 +165,7 @@ export default async function SectorPage({ params }: Props) {
             ))}
             <li>
               <h3>
-                <Link href="/employers">Employer enquiry</Link>
+                <Link href={request.href}>Request staff</Link>
               </h3>
               <p>Send the duties, the site postcode, the headcount and the shift pattern.</p>
             </li>
@@ -167,9 +173,9 @@ export default async function SectorPage({ params }: Props) {
         </section>
       </article>
       <CtaBand
-        title="Brief this sector"
-        summary="Send the duties, the site postcode and the shifts. We use that to see who can do the work."
-        primary={enquireCta.primary}
+        title={`Request ${sector.navLabel.toLowerCase()} staff`}
+        summary="Send the roles, the site postcode and the shifts. We use that to see who can do the work."
+        primary={request}
         secondary={enquireCta.secondary}
       />
     </SiteShell>

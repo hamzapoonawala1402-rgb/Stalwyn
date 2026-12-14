@@ -6,12 +6,12 @@ import { SiteShell } from "@/components/site-shell";
 import { StaffingFaq } from "@/components/staffing-faq";
 import { enquireCta, faqJsonLd } from "@/lib/content";
 import { heroes } from "@/lib/heroes";
-import { services } from "@/lib/services";
+import { orderedServices } from "@/lib/services";
 import { getSiteUrl } from "@/lib/site-url";
 
-const title = "Staffing Services | Stalwyn Workforce";
+const title = "Staffing Solutions | Stalwyn Workforce";
 const description =
-  "Ad hoc cover, temp to perm and permanent hires for UK employers. Choose the service, then send the duties and the site.";
+  "Temporary staffing, permanent recruitment, ad hoc shift cover and seasonal staffing for UK employers.";
 
 export const metadata: Metadata = {
   title,
@@ -26,9 +26,9 @@ export default function ServicesIndex() {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <PageHero
-        kicker="Services"
-        title="Three ways to ask for staff"
-        summary="Ad hoc cover, temp to perm, and permanent hires are different requests. Choose the one that matches the dates, then tell us the duties and the site."
+        kicker="Staffing solutions"
+        title="Staffing solutions"
+        summary="Temporary staffing, permanent recruitment, ad hoc cover and seasonal staffing are different requests. Choose the one that matches the dates, then tell us the roles and the site."
         image={heroes.home}
         primary={enquireCta.primary}
         secondary={{ href: "/sectors", label: "Industries we staff" }}
@@ -36,7 +36,7 @@ export default function ServicesIndex() {
       <section className="wrap sectors services" aria-labelledby="service-index-title">
         <h2 id="service-index-title">What each service is for</h2>
         <ul className="term-list">
-          {services.map((service) => (
+          {orderedServices().map((service) => (
             <li key={service.slug}>
               <h3>
                 <Link href={service.path}>{service.h1}</Link>

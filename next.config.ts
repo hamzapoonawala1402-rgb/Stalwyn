@@ -27,32 +27,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/sectors/light-industrial-staffing",
-        destination: "/sectors",
+        destination: "/sectors/manufacturing-industrial",
         permanent: true,
       },
       {
         source: "/sectors/office-admin-recruitment",
-        destination: "/sectors",
+        destination: "/sectors/office-administration",
         permanent: true,
       },
       {
         source: "/sectors/commercial-cleaning-staff",
-        destination: "/sectors",
-        permanent: true,
-      },
-      {
-        source: "/services/temporary-staffing",
-        destination: "/services/temp-to-perm",
-        permanent: true,
-      },
-      {
-        source: "/services/seasonal-staffing",
-        destination: "/services/temp-to-perm",
+        destination: "/sectors/facilities-cleaning",
         permanent: true,
       },
       {
         source: "/services/temporary-seasonal-staffing",
-        destination: "/services/temp-to-perm",
+        destination: "/services/temporary-staffing",
+        permanent: true,
+      },
+      {
+        source: "/services/temp-to-perm",
+        destination: "/services/temporary-staffing",
         permanent: true,
       },
       {
@@ -73,7 +68,47 @@ const nextConfig: NextConfig = {
       {
         source: "/industries",
         destination: "/sectors",
-        permanent: false,
+        permanent: true,
+      },
+      {
+        source: "/staffing-solutions",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/employers",
+        destination: "/request-staff",
+        permanent: true,
+      },
+      {
+        source: "/work-for-us",
+        destination: "/job-seekers",
+        permanent: true,
+      },
+      {
+        source: "/jobseekers",
+        destination: "/job-seekers",
+        permanent: true,
+      },
+      {
+        source: "/about-us",
+        destination: "/about",
+        permanent: true,
+      },
+      {
+        source: "/our-approach",
+        destination: "/about/our-approach",
+        permanent: true,
+      },
+      {
+        source: "/compliance",
+        destination: "/about/compliance",
+        permanent: true,
+      },
+      {
+        source: "/contact-us",
+        destination: "/contact",
+        permanent: true,
       },
     ];
   },

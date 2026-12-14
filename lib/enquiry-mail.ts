@@ -93,6 +93,15 @@ function parseChecks(field: ChecksField, raw: unknown): { ok: true; value: strin
 }
 
 function parseField(field: FormField, raw: unknown): { ok: true; value: string } | typeof failure {
+  if (field.kind === "hidden") {
+    if (raw == null || raw === "") return { ok: true, value: "" };
+    if (typeof raw !== "string") return { ok: true, value: "" };
+    const value = raw.trim();
+    if (!value) return { ok: true, value: "" };
+    if (field.maxLength != null && value.length > field.maxLength) return { ok: true, value: "" };
+    if (!/^\/[a-z0-9/-]+$/.test(value)) return { ok: true, value: "" };
+    return { ok: true, value };
+  }
   if (field.kind === "checks") return parseChecks(field, raw);
   if (Array.isArray(raw)) return failure;
 

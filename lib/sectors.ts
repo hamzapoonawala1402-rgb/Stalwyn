@@ -4,6 +4,8 @@
  * Do not add accreditations, framework places, or performance figures here.
  */
 
+import { additionalSectors } from "./more-sectors";
+
 export type SectorPoint = {
   title: string;
   detail: string;
@@ -49,11 +51,11 @@ const rhaMembership =
 const siaScheme =
   "SIA Approved Contractor Scheme: [PLACEHOLDER]. This is not stated as held.";
 
-export const sectors: Sector[] = [
+const coreSectors: Sector[] = [
   {
     slug: "3pl-warehousing",
     path: "/sectors/3pl-warehousing",
-    navLabel: "3PL & warehousing",
+    navLabel: "Warehousing & logistics",
     h1: "3PL and warehousing staffing",
     metaTitle: "3PL & Warehousing Staff | Stalwyn Workforce",
     metaDescription:
@@ -162,7 +164,7 @@ export const sectors: Sector[] = [
   {
     slug: "hgv-driving-logistics",
     path: "/sectors/hgv-driving-logistics",
-    navLabel: "HGV driving",
+    navLabel: "Transport & driving",
     h1: "HGV and commercial driving recruitment",
     metaTitle: "HGV Driver Recruitment | Stalwyn Workforce",
     metaDescription:
@@ -386,7 +388,7 @@ export const sectors: Sector[] = [
   {
     slug: "event-venues",
     path: "/sectors/event-venues",
-    navLabel: "Event venues",
+    navLabel: "Events & hospitality",
     h1: "Event venue staffing",
     metaTitle: "Event Venue Staffing UK | Stalwyn Workforce",
     metaDescription:
@@ -605,15 +607,15 @@ export const sectors: Sector[] = [
   {
     slug: "non-clinical-healthcare",
     path: "/sectors/non-clinical-healthcare",
-    navLabel: "Healthcare",
-    h1: "Non-clinical and clinical healthcare staffing",
-    metaTitle: "Healthcare Hospital Staff | Stalwyn Workforce",
+    navLabel: "Non-clinical healthcare",
+    h1: "Non-clinical healthcare staffing",
+    metaTitle: "Non-Clinical Healthcare Staff | Stalwyn Workforce",
     metaDescription:
-      "Non-clinical and clinical hospital staffing across the UK: porters, domestic teams, ward hosts, receptionists and clinical care.",
+      "Non-clinical UK hospital staffing: porters, domestic teams, ward hosts and medical reception. Clinical care is briefed separately.",
     cardSummary:
-      "Both non-clinical and clinical staff: porters, domestic teams, ward hosts, medical receptionists and clinical care.",
+      "Porters, domestic teams, ward hosts and medical reception in healthcare buildings.",
     summary:
-      "Staff for hospitals and other healthcare buildings in the United Kingdom. We supply both non-clinical and clinical staff: hospital porters, domestic and hygiene teams, ward hosts, medical receptionists and clinical care briefs.",
+      "Non-clinical staff for hospitals and other healthcare buildings in the United Kingdom: hospital porters, domestic and hygiene teams, ward hosts and medical receptionists. Clinical care has its own page. Hospitals in England are also covered on the England healthcare page.",
     solutions: [
       {
         title: "Hospital portering",
@@ -633,12 +635,7 @@ export const sectors: Sector[] = [
       {
         title: "Medical reception",
         detail:
-          "Non-clinical desk work in outpatients or a department: booking in, directions, and the records or calls the brief lists. A title such as ward admin is not a duty list. Write the hour as it is actually spent.",
-      },
-      {
-        title: "Clinical care",
-        detail:
-          "Clinical care staffing for the duties, qualifications and shifts the site names. Include any registration, check or supervision requirement in the brief.",
+          "Non-clinical desk work in outpatients or a department: booking in, directions, and the records or calls the brief lists. A title such as ward admin is not a duty list. Write the hour as it is actually spent. A general office outside healthcare is a different brief.",
       },
     ],
     roles: [
@@ -661,11 +658,6 @@ export const sectors: Sector[] = [
         title: "Medical receptionists",
         detail:
           "Non-clinical reception and booking-in at the desk you name, not a general office role in a building that is not a healthcare setting.",
-      },
-      {
-        title: "Clinical care staff",
-        detail:
-          "Clinical care roles for the duties and qualifications named in the brief.",
       },
     ],
     checks: [
@@ -691,8 +683,8 @@ export const sectors: Sector[] = [
       },
     ],
     relatedNote:
-      "Front of house at a venue is not a hospital role. It is listed here so the two briefs are not mixed up.",
-    related: ["event-venues", "stadium-staffing"],
+      "Clinical care and commercial cleaning are different briefs. They are listed here so the duties are not mixed up.",
+    related: ["clinical-healthcare", "facilities-cleaning"],
     further: {
       href: "/healthcare-recruitment",
       title: "Healthcare recruitment in England",
@@ -703,7 +695,7 @@ export const sectors: Sector[] = [
       {
         question: "Do you supply nurses, healthcare assistants or carers?",
         answer:
-          "Yes. We supply both non-clinical and clinical staff. Clinical care, nursing and healthcare assistant briefs can be sent alongside portering, domestic, ward host and reception roles. Include the duties, the site postcode, the shifts and any registration or check the site requires.",
+          "Clinical care, including nurses, healthcare assistants and carers, is briefed on the clinical healthcare page. This page is portering, domestic teams, ward hosts and medical reception.",
       },
       {
         question: "What does a ward host do on your briefs?",
@@ -718,11 +710,13 @@ export const sectors: Sector[] = [
       {
         question: "Is domestic work the same as commercial cleaning?",
         answer:
-          "No. Domestic and hygiene work on this page is inside a healthcare building, to that site's specification. A commercial office clean is a different enquiry. Medical reception is the desk you describe, not general admin in a non-healthcare office.",
+          "No. Domestic and hygiene work on this page is inside a healthcare building, to that site's specification. Commercial and facilities cleaning is a different page. Medical reception is the desk you describe, not general admin in a non-healthcare office.",
       },
     ],
   },
 ];
+
+export const sectors: Sector[] = [...coreSectors, ...additionalSectors];
 
 function validateSectors(list: Sector[]) {
   const titles = new Set<string>();
@@ -783,7 +777,6 @@ export function relatedSectors(sector: Sector) {
 
 export function sectorFaqJsonLd(origin: string, sector: Sector) {
   return {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${origin}${sector.path}#sector-faq`,
     url: `${origin}${sector.path}#sector-faq`,
@@ -797,5 +790,23 @@ export function sectorFaqJsonLd(origin: string, sector: Sector) {
         text: item.answer,
       },
     })),
+  };
+}
+
+/** FAQ and breadcrumb structured data. JobPosting is omitted: vacancies are not published. */
+export function sectorPageJsonLd(origin: string, sector: Sector) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+          { "@type": "ListItem", position: 2, name: "Industries", item: `${origin}/sectors` },
+          { "@type": "ListItem", position: 3, name: sector.h1, item: `${origin}${sector.path}` },
+        ],
+      },
+      sectorFaqJsonLd(origin, sector),
+    ],
   };
 }

@@ -24,6 +24,12 @@ export const heroes = {
     alt: "Supervisor showing a colleague the work on a warehouse floor",
     ...wide,
   },
+  seasonal: {
+    src: "/images/industry-events.jpg",
+    alt: "Event staff with radios in a venue hall",
+    width: 1200,
+    height: 628,
+  },
   permanent: {
     src: "/images/hero-permanent.jpg",
     alt: "Operations managers looking over a warehouse floor",
@@ -74,15 +80,43 @@ export const heroes = {
     alt: "Reception professional taking a call at an office desk",
     ...photo,
   },
+  warehouse: {
+    src: "/images/industry-warehouse.jpg",
+    alt: "Warehouse staff using a scanner in a distribution aisle",
+    width: 1200,
+    height: 628,
+  },
+  industrial: {
+    src: "/images/industry-industrial.jpg",
+    alt: "Production operatives assembling parts on a factory bench",
+    ...wide,
+  },
+  clinical: {
+    src: "/images/industry-clinical.jpg",
+    alt: "Clinician speaking with a hospital receptionist",
+    width: 1200,
+    height: 628,
+  },
 } satisfies Record<string, HeroImage>;
 
 export function sectorHero(slug: string): HeroImage {
   switch (slug) {
+    case "3pl-warehousing":
+      return heroes.warehouse;
+    case "manufacturing-industrial":
+      return heroes.industrial;
     case "hgv-driving-logistics":
       return heroes.transport;
+    case "facilities-cleaning":
+      return heroes.cleaning;
+    case "clinical-healthcare":
+      return heroes.clinical;
     case "event-venues":
+      return heroes.seasonal;
     case "stadium-staffing":
       return heroes.events;
+    case "office-administration":
+      return heroes.office;
     case "construction-labour":
       return heroes.construction;
     case "non-clinical-healthcare":
