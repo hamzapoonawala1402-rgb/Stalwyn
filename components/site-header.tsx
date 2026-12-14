@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CallButton } from "@/components/call-button";
-import { nav } from "@/lib/content";
+import { SiteNav } from "@/components/site-nav";
+import { aboutNav, industryNav, staffingNav } from "@/lib/navigation";
 
 export function SiteHeader() {
   return (
@@ -13,13 +14,7 @@ export function SiteHeader() {
           <small>WORKFORCE</small>
         </span>
       </Link>
-      <nav aria-label="Main">
-        {nav.map((item) => (
-          <Link key={item.href} href={item.href}>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+      <SiteNav staffing={staffingNav} industries={industryNav} about={aboutNav} />
       <CallButton />
     </header>
   );

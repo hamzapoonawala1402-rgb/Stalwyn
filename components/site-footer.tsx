@@ -13,12 +13,14 @@ export function SiteFooter() {
         </span>
       </Link>
       <div className="foot-note">
-        <Link href="/services">Services</Link>
+        <Link href="/services">Staffing solutions</Link>
         <Link href="/sectors">Industries</Link>
-        <Link href="/employers">Employers</Link>
-        <Link href="/work-for-us">Work for us</Link>
-        <Link href="/about">About</Link>
+        <Link href="/about">About us</Link>
+        <Link href="/insights">Insights</Link>
+        <Link href="/request-staff">Request staff</Link>
+        <Link href="/job-seekers">Job seekers</Link>
         <Link href="/contact">Contact</Link>
+        <Link href="/locations">Where we work</Link>
         <span>Staffing across the United Kingdom</span>
         <address>
           <span>

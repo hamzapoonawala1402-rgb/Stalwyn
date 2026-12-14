@@ -25,14 +25,14 @@ export type InfoPage = {
 };
 
 export const kindLabel: Record<PageKind, PageLink> = {
-  service: { href: "/services", label: "Services" },
+  service: { href: "/services", label: "Staffing solutions" },
   sector: { href: "/sectors", label: "Industries" },
   location: { href: "/locations", label: "Locations" },
-  insight: { href: "/insights", label: "Guides" },
+  insight: { href: "/insights", label: "Insights" },
 };
 
-const findStaff: PageLink = { href: "/employers", label: "Employer enquiry" };
-const apply: PageLink = { href: "/work-for-us", label: "Work for us" };
+const findStaff: PageLink = { href: "/request-staff", label: "Request staff" };
+const apply: PageLink = { href: "/job-seekers", label: "Job seekers" };
 
 export const pages: InfoPage[] = [
   {
@@ -70,7 +70,7 @@ export const pages: InfoPage[] = [
     ],
     related: [
       { href: "/locations", label: "Regional hubs" },
-      { href: "/services/temp-to-perm", label: "Temp to perm" },
+      { href: "/services/temporary-staffing", label: "Temporary staffing" },
       { href: "/sectors/3pl-warehousing", label: "3PL and warehousing" },
       { href: "/insights/what-to-include-in-a-staffing-brief", label: "What to include in a brief" },
       findStaff,
@@ -98,7 +98,7 @@ export const pages: InfoPage[] = [
       {
         heading: "What happens after you enquire",
         paragraphs: [
-          "The enquiry asks for the company, the service, the industry, the site town or postcode, the headcount, the duties, and any of the flagged tasks that need a closer look. Ad hoc cover can be lined up once the duties, site and headcount are known. Temporary, seasonal and permanent work follow the start date on the brief.",
+          "Full name, company and work email are required. Industry, staffing solution, roles, headcount, location, timeframe and other requirements can be added when you know them. Flagged duties are reviewed before anyone is proposed. Ad hoc cover can be lined up once the duties, site and headcount are known. Temporary, seasonal and permanent work follow the start date on the brief.",
           "We do not publish a turnaround in hours. The site, the licence and the duties decide whether a match is possible.",
         ],
       },
@@ -110,7 +110,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temp-to-perm", label: "Temp to perm" },
+      { href: "/services/temporary-staffing", label: "Temporary staffing" },
       { href: "/services/ad-hoc", label: "Ad hoc" },
       { href: "/insights/agency-worker-regulations", label: "Agency worker regulations" },
       findStaff,
@@ -131,8 +131,8 @@ export const pages: InfoPage[] = [
       {
         heading: "The facts the form asks for",
         paragraphs: [
-          "Company name, contact, work email, the service, the industry, the site town or postcode, the number of people, and the preferred start date. Phone is optional. The duties field is not.",
-          "In the duties, write the tasks, the equipment or licences, and the shifts. “Help in the warehouse” does not say goods-in, pick, pack or dispatch, and it does not say nights.",
+          "Full name, company name and work email are required. Telephone, industry, staffing solution, roles, number of staff, work location, timeframe and additional requirements are optional. A precise brief is still easier to match.",
+          "In the additional requirements, write the tasks, the equipment or licences, and the shifts. “Help in the warehouse” does not say goods-in, pick, pack or dispatch, and it does not say nights.",
         ],
       },
       {
@@ -150,7 +150,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temp-to-perm", label: "Temp to perm" },
+      { href: "/services/temporary-staffing", label: "Temporary staffing" },
       { href: "/sectors", label: "Industries we staff" },
       { href: "/insights/planning-cover-for-a-seasonal-peak", label: "Planning a seasonal peak" },
       findStaff,
@@ -189,7 +189,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temp-to-perm", label: "Temp to perm" },
+      { href: "/services/temporary-staffing", label: "Temporary staffing" },
       { href: "/locations/leeds-staffing-agency", label: "Leeds base" },
       { href: "/insights/agency-worker-regulations", label: "Agency worker regulations" },
       apply,
@@ -228,7 +228,7 @@ export const pages: InfoPage[] = [
       },
     ],
     related: [
-      { href: "/services/temp-to-perm", label: "Temp to perm" },
+      { href: "/services/temporary-staffing", label: "Temporary staffing" },
       { href: "/sectors/event-venues", label: "Event venues" },
       { href: "/sectors/3pl-warehousing", label: "3PL and warehousing" },
       findStaff,
@@ -304,9 +304,10 @@ export function pageMetadata(page: InfoPage): Metadata {
 }
 
 export function serviceCard(id: string): { href: string; extra?: PageLink } | undefined {
-  if (id === "service-temp-to-perm" || id === "service-temporary") {
-    return { href: "/services/temp-to-perm" };
+  if (id === "service-temp-to-perm" || id === "service-temporary" || id === "temporary-staffing") {
+    return { href: "/services/temporary-staffing" };
   }
+  if (id === "service-seasonal" || id === "seasonal-staffing") return { href: "/services/seasonal-staffing" };
   if (id === "service-permanent") return { href: "/services/permanent-hires" };
   if (id === "service-ad-hoc") return { href: "/services/ad-hoc" };
   return undefined;

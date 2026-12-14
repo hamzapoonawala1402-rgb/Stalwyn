@@ -22,7 +22,7 @@ const cards = [
   {
     id: "warehouse",
     jump: "Warehouse",
-    title: "Warehouse & 3PL staffing",
+    title: "Warehousing & logistics",
     line: "Pick, pack and dispatch.",
     href: "/sectors/3pl-warehousing",
     src: "/images/industry-warehouse.jpg",
@@ -33,7 +33,7 @@ const cards = [
   {
     id: "hgv",
     jump: "HGV",
-    title: "HGV driver recruitment",
+    title: "Transport & driving",
     line: "Class 1, Class 2 and yard work.",
     href: "/sectors/hgv-driving-logistics",
     src: "/images/photo-transport.webp",
@@ -55,9 +55,9 @@ const cards = [
   {
     id: "industrial",
     jump: "Industrial",
-    title: "Light industrial staffing",
+    title: "Manufacturing & industrial",
     line: "Production, assembly and packing.",
-    href: "/employers",
+    href: "/sectors/manufacturing-industrial",
     src: "/images/industry-industrial.jpg",
     alt: "Production operatives assembling parts on a factory bench",
     width: 1280,
@@ -66,7 +66,7 @@ const cards = [
   {
     id: "events",
     jump: "Events",
-    title: "Event venue staffing",
+    title: "Events & hospitality",
     line: "Set-up, welcome and floor teams.",
     href: "/sectors/event-venues",
     src: "/images/industry-events.jpg",
@@ -88,7 +88,7 @@ const cards = [
   {
     id: "healthcare",
     jump: "Healthcare",
-    title: "Hospital support staff",
+    title: "Non-clinical healthcare",
     line: "Porters, domestics and ward hosts.",
     href: "/sectors/non-clinical-healthcare",
     src: "/images/hero-healthcare.jpg",
@@ -99,9 +99,9 @@ const cards = [
   {
     id: "clinical",
     jump: "Clinical",
-    title: "Clinical healthcare staffing",
+    title: "Clinical healthcare",
     line: "Clinical care for hospitals.",
-    href: "/healthcare-recruitment",
+    href: "/sectors/clinical-healthcare",
     src: "/images/industry-clinical.jpg",
     alt: "Clinician speaking with a hospital receptionist",
     width: 1200,
@@ -110,9 +110,9 @@ const cards = [
   {
     id: "cleaning",
     jump: "Cleaning",
-    title: "Commercial cleaning staff",
+    title: "Facilities & cleaning",
     line: "Offices, sites and facilities.",
-    href: "/employers",
+    href: "/sectors/facilities-cleaning",
     src: "/images/photo-cleaning.webp",
     alt: "Cleaning operative wiping a desk in a commercial office",
     width: 1200,
@@ -121,9 +121,9 @@ const cards = [
   {
     id: "office",
     jump: "Office",
-    title: "Office & admin recruitment",
+    title: "Office & administration",
     line: "Reception, data entry and support.",
-    href: "/employers",
+    href: "/sectors/office-administration",
     src: "/images/photo-office.webp",
     alt: "Receptionist taking a call at an office desk",
     width: 1200,
@@ -137,7 +137,7 @@ export default function IndustriesPage() {
       <PageHero
         kicker="Industries"
         title="Industries we staff"
-        summary="Warehouse, HGV, construction, venue and healthcare staffing across the UK. Choose an industry."
+        summary="Warehousing, manufacturing, transport, healthcare, events, offices and cleaning. Hotel and restaurant staffing is not supplied. Choose an industry."
         image={heroes.industries}
         primary={enquireCta.primary}
         secondary={{ href: "/services", label: "View services" }}

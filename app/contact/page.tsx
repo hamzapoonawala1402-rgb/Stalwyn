@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { CandidateApplication } from "@/components/candidate-application";
-import { EmployerEnquiry } from "@/components/employer-enquiry";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { contact } from "@/lib/content";
 import { heroes } from "@/lib/heroes";
+import { requestStaffHref } from "@/lib/enquiry-defaults";
 
 const title = "Contact Us | Stalwyn Workforce";
 const description =
@@ -23,10 +23,11 @@ export default function ContactPage() {
       <PageHero
         kicker="Contact"
         title="Contact us"
-        summary="Email, call, or use a form. Employer enquiries and job applications both come to the same team."
+        summary="Call, email, or send a staffing enquiry. Employer requests and job applications both come to the same team in Leeds."
         image={heroes.contact}
-        primary={{ href: "#employers", label: "Send an enquiry" }}
-        secondary={{ href: "#jobseekers", label: "Work for us" }}
+        imageNote="Illustrative photograph of a reception desk. It does not show the Stalwyn office or a client."
+        primary={{ href: requestStaffHref({ source: "/contact" }), label: "Request staff" }}
+        secondary={{ href: "/job-seekers", label: "Job seekers" }}
       />
       <section className="wrap sectors" aria-labelledby="reach-title">
         <h2 id="reach-title">How to reach us</h2>
@@ -46,9 +47,19 @@ export default function ContactPage() {
             </p>
           </li>
         </ul>
+        <p className="lede">
+          An enquiry is best made on the form, so the roles, the location and the timeframe stay in one place. The
+          office address is not a substitute for the postcode of the site where people will work.
+        </p>
+        <p className="actions">
+          <Link className="button" href="/request-staff">
+            Request staff
+          </Link>
+          <Link className="plain" href="/locations/leeds-staffing-agency">
+            Leeds office
+          </Link>
+        </p>
       </section>
-      <EmployerEnquiry />
-      <CandidateApplication />
     </SiteShell>
   );
 }

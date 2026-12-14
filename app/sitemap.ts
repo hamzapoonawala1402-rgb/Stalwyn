@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { healthcareEngland } from "@/lib/healthcare-england";
 import { locations } from "@/lib/locations";
+import { pagesByKind } from "@/lib/pages";
 import { sectors } from "@/lib/sectors";
 import { services } from "@/lib/services";
 import { getSiteUrl, isIndexableSite } from "@/lib/site-url";
@@ -25,17 +26,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: new URL("/employers", site).href,
+      url: new URL("/request-staff", site).href,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.9,
     },
     {
-      url: new URL("/work-for-us", site).href,
+      url: new URL("/job-seekers", site).href,
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.7,
     },
     {
       url: new URL("/about", site).href,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: new URL("/about/our-approach", site).href,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: new URL("/about/compliance", site).href,
       changeFrequency: "monthly",
       priority: 0.6,
     },
@@ -44,6 +55,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: new URL("/insights", site).href,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    ...pagesByKind("insight").map((page) => ({
+      url: new URL(page.path, site).href,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     ...sectors.map((sector) => ({
       url: new URL(sector.path, site).href,
       changeFrequency: "monthly" as const,

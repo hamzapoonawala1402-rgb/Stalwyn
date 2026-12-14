@@ -1,11 +1,13 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import { track } from "@/components/track";
 import type { DraftFormContent, FormField } from "@/lib/content";
 import { downloadFormDraft } from "@/lib/download-draft";
 
 type DraftFormProps = {
   form: DraftFormContent;
+  defaults?: Record<string, string>;
 };
 
 function fieldId(formId: string, name: string) {
@@ -15,9 +17,11 @@ function fieldId(formId: string, name: string) {
 function Control({
   field,
   formId,
+  defaults,
 }: {
-  field: Exclude<FormField, { kind: "checks" }>;
+  field: Exclude<FormField, { kind: "checks" } | { kind: "hidden" }>;
   formId: string;
+  defaults?: Record<string, string>;
 }) {
   const id = fieldId(formId, field.name);
   const hintId = field.kind === "textarea" && field.hint ? `${id}-hint` : undefined;
@@ -26,7 +30,16 @@ function Control({
     return (
       <label htmlFor={id}>
         {field.label}
-        <select id={id} name={field.name} required={field.required} defaultValue="">
+        <select
+          id={id}
+          name={field.name}
+          required={field.required}
+          defaultValue={
+            defaults?.[field.name] && field.options.includes(defaults[field.name])
+              ? defaults[field.name]
+              : ""
+          }
+        >
           <option value="">{field.placeholder}</option>
           {field.options.map((option) => (
             <option key={option} value={option}>
@@ -73,12 +86,22 @@ function Control({
   );
 }
 
-export function DraftForm({ form }: DraftFormProps) {
+export function DraftForm({ form, defaults }: DraftFormProps) {
   const reactId = useId();
   const noteId = `${form.id}-note`;
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
+  const started = useRef(false);
+
+  function onFocus() {
+    if (started.current) return;
+    started.current = true;
+    track(form.id === "employer-form" ? "enquiry_form_start" : "application_form_start", {
+      form: form.id,
+      page: window.location.pathname,
+    });
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -139,6 +162,12 @@ export function DraftForm({ form }: DraftFormProps) {
       }
 
       element.reset();
+      const source = defaults?.["Source page"] ?? "";
+      track(form.id === "employer-form" ? "enquiry_submit" : "application_submit", {
+        form: form.id,
+        page: window.location.pathname,
+        ...(source ? { source } : {}),
+      });
       setStatus(form.sentStatus ?? "Sent. It is on its way to info@stalwynworkforce.com.");
     } catch {
       setStatus(form.sendError ?? "We couldn't send that. Please try again in a moment.");
@@ -155,6 +184,7 @@ export function DraftForm({ form }: DraftFormProps) {
       aria-describedby={noteId}
       aria-busy={pending}
       onSubmit={onSubmit}
+      onFocus={onFocus}
       noValidate={false}
     >
       <p id={noteId} className="form-note">
@@ -179,7 +209,18 @@ export function DraftForm({ form }: DraftFormProps) {
           );
         }
 
-        return <Control key={field.name} field={field} formId={form.id} />;
+        if (field.kind === "hidden") {
+          return (
+            <input
+              key={field.name}
+              type="hidden"
+              name={field.name}
+              defaultValue={defaults?.[field.name] ?? ""}
+            />
+          );
+        }
+
+        return <Control key={field.name} field={field} formId={form.id} defaults={defaults} />;
       })}
       {form.delivery === "email" ? (
         <label className="hp" aria-hidden="true">

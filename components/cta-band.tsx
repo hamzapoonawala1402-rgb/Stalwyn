@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HeroAction } from "@/components/page-hero";
+import { TrackedLink } from "@/components/tracked-link";
 
 export function CtaBand({
   title,
@@ -20,9 +21,15 @@ export function CtaBand({
           <p>{summary}</p>
         </div>
         <div className="cta-actions">
-          <Link className="button button-light" href={primary.href}>
-            {primary.label}
-          </Link>
+          {primary.href.startsWith("/request-staff") ? (
+            <TrackedLink className="button button-light" href={primary.href} cta="band">
+              {primary.label}
+            </TrackedLink>
+          ) : (
+            <Link className="button button-light" href={primary.href}>
+              {primary.label}
+            </Link>
+          )}
           {secondary ? (
             <Link className="plain" href={secondary.href}>
               {secondary.label}

@@ -20,12 +20,15 @@ export type StaffingService = {
   slug: string;
   path: string;
   navLabel: string;
+  formLabel: string;
   h1: string;
   metaTitle: string;
   metaDescription: string;
   cardSummary: string;
   summary: string;
   image: HeroImage;
+  /** Sector slugs this service is commonly briefed for. */
+  sectors: string[];
   uses: ServicePoint[];
   steps: ServicePoint[];
   brief: ServicePoint[];
@@ -36,7 +39,8 @@ export const services: StaffingService[] = [
   {
     slug: "ad-hoc",
     path: "/services/ad-hoc",
-    navLabel: "Ad hoc",
+    navLabel: "Ad hoc staffing",
+    formLabel: "Ad hoc staffing",
     h1: "Ad hoc staffing",
     metaTitle: "Ad Hoc Staffing | Stalwyn Workforce",
     metaDescription:
@@ -45,6 +49,13 @@ export const services: StaffingService[] = [
     summary:
       "Ad hoc staffing is for a named shift that cannot wait: sickness, a sudden spike, or an urgent gap. Send the duties, the site and the start time. We propose people who can actually get there.",
     image: heroes.adhoc,
+    sectors: [
+      "3pl-warehousing",
+      "hgv-driving-logistics",
+      "event-venues",
+      "stadium-staffing",
+      "facilities-cleaning",
+    ],
     uses: [
       {
         title: "Sickness and other absences",
@@ -54,7 +65,7 @@ export const services: StaffingService[] = [
       {
         title: "Short spikes",
         detail:
-          "A jump you did not have on a plan: an extra dispatch wave, an extra gate, an extra drop. If you can already see several days of the same work, that belongs on temp to perm, not a string of emergencies.",
+          "A jump you did not have on a plan: an extra dispatch wave, an extra gate, an extra drop. If you can already see several days of the same work, that is temporary or seasonal staffing, not a string of emergencies.",
       },
       {
         title: "Urgent driving shifts",
@@ -83,6 +94,11 @@ export const services: StaffingService[] = [
         detail:
           "Right to work is checked before a start. Where the duty needs a forklift record, a CSCS card, an HGV licence or an SIA licence, that is still asked for. Short notice does not remove the check.",
       },
+      {
+        title: "If the requirement moves",
+        detail:
+          "A different start time, site or headcount is a change to the same brief. Tell the team handling it. If the gap turns into dates you can already see, the rest is temporary or seasonal staffing rather than a run of emergencies.",
+      },
     ],
     brief: [
       {
@@ -110,7 +126,7 @@ export const services: StaffingService[] = [
       {
         question: "Is a week of extra shifts still ad hoc?",
         answer:
-          "No. If you can see the dates, send one temp-to-perm brief. Repeating emergency requests for work you can already see is a weaker plan.",
+          "No. If you can see the dates, send one temporary or seasonal brief. Repeating emergency requests for work you can already see is a weaker plan.",
       },
       {
         question: "Which urgent shifts need a closer look?",
@@ -125,88 +141,97 @@ export const services: StaffingService[] = [
     ],
   },
   {
-    slug: "temp-to-perm",
-    path: "/services/temp-to-perm",
-    navLabel: "Temp to perm",
-    h1: "Temp to perm",
-    metaTitle: "Temp to Perm Staffing | Stalwyn Workforce",
+    slug: "temporary-staffing",
+    path: "/services/temporary-staffing",
+    navLabel: "Temporary staffing",
+    formLabel: "Temporary staffing",
+    h1: "Temporary staffing",
+    metaTitle: "Temporary Staffing UK | Stalwyn Workforce",
     metaDescription:
-      "Temporary UK assignments with a route to hire the person into a permanent role.",
-    cardSummary: "A temporary start, with the option to hire permanently.",
+      "Planned temporary cover for UK employers: projects, known absences and dated assignments, agreed before anyone starts.",
+    cardSummary: "Planned cover with a start, and usually an end.",
     summary:
-      "Temp to perm starts as a temporary assignment and can become a permanent hire. Someone works the dates and duties you agree. If the fit is right, we recruit them onto your books.",
+      "Temporary staffing is for work you can plan: a project, a known absence or an assignment with a start and, usually, an end. It is not a peak you already know will rise and fall, and it is not one shift that has to be filled today. You agree the roles, the shifts and the level of support with the Stalwyn team. If you later want to hire someone permanently, that is a separate recruitment brief.",
     image: heroes.tempToPerm,
+    sectors: [
+      "manufacturing-industrial",
+      "3pl-warehousing",
+      "office-administration",
+      "facilities-cleaning",
+      "non-clinical-healthcare",
+      "construction-labour",
+    ],
     uses: [
       {
-        title: "A trial you can date",
+        title: "Known absences",
         detail:
-          "You want to see someone in the role before you hire them. Send the start, how long the temporary period is expected to run, the duties, the site and the shifts.",
+          "Planned leave, a secondment or a vacant post with a start and an expected end. Send the duties, the site postcode, the shifts and how many people. A same-day absence is ad hoc cover.",
       },
       {
-        title: "Peaks that may lead to a hire",
+        title: "Projects and phases",
         detail:
-          "A fulfilment window, a stadium season or a construction phase can begin as temporary cover. If you may keep someone afterwards, say that at the start so the permanent role is not an afterthought.",
+          "A project or a construction phase with a start and an end: the site postcode, the tasks, the shifts and any card the induction accepts. A second site is a second brief.",
       },
       {
-        title: "Projects and known absences",
+        title: "Cover that is steady, not a peak",
         detail:
-          "A project or a cover period with an end date is still temp to perm when a permanent job may follow. The duties and the shift pattern are agreed before anyone is proposed.",
+          "An assignment you can date, where headcount stays level, is temporary staffing. A peak you can already see rising and falling is seasonal staffing. Do not send a season as a string of temporary bookings.",
       },
       {
-        title: "The permanent step",
+        title: "A later permanent hire",
         detail:
-          "Hiring the person is its own decision. We write the permanent duties down and coordinate the move onto your books. A long temporary assignment does not become permanent because the end date was left blank.",
+          "Seeing someone in the role does not convert the booking on its own. If you decide to keep them, we write the permanent duties down and treat that as permanent recruitment.",
       },
     ],
     steps: [
       {
-        title: "Agree the assignment",
+        title: "Agree the level of support",
         detail:
-          "Dates, duties, site postcode, headcount and shifts. If headcount steps up inside a peak, say so in the one brief rather than as separate emergencies.",
+          "We agree the duties, the site, the shifts, the headcount and how closely you want the team involved. A job title on its own is not a brief.",
       },
       {
-        title: "Someone starts",
+        title: "People start against that brief",
         detail:
-          "They work the temporary assignment you described. You see the fit on the site, on the shifts you named.",
+          "The start is the date you named. Whether people can be proposed depends on the duties, any licence or card, and who can reach that postcode.",
       },
       {
-        title: "You decide on the hire",
+        title: "The plan can change",
         detail:
-          "If you want them permanently, tell us what the ongoing role involves. We treat that as a permanent brief, not an automatic conversion of the shift booking.",
+          "If the site, the volume, the shifts or the end date moves, tell the same team. The original brief is the baseline we change. A new site is a new brief.",
       },
     ],
     brief: [
       {
-        title: "The temporary period",
+        title: "Dates, duties and headcount",
         detail:
-          "First shift, expected length, tasks, site postcode, how many people, and the shift pattern. A request for “warehouse staff” with no tasks is not a brief.",
-      },
-      {
-        title: "The role you might keep",
-        detail:
-          "Say what the permanent job would involve and when you would want to decide. If you already know you want a hire from day one, use permanent hires instead.",
+          "Name the tasks, the site postcode, how many people, the shifts and the start. A request for staff, with no tasks, is not a brief.",
       },
       {
         title: "Cards, licences and flagged duties",
         detail:
           "If the work needs a CSCS card, a forklift type or an HGV category, write that down. Food packing, event security and personal care are reviewed before anyone is proposed.",
       },
+      {
+        title: "Say if a permanent hire might follow",
+        detail:
+          "If you already know you want someone on your books from day one, use permanent recruitment. If a hire is only a possibility, say so. It is not assumed.",
+      },
     ],
     faqs: [
       {
+        question: "When is cover seasonal rather than temporary?",
+        answer:
+          "When you can already date a busy period and headcount may step up and down inside it. That is seasonal staffing. A planned assignment that is not that peak stays on this page.",
+      },
+      {
         question: "How is this different from ad hoc cover?",
         answer:
-          "Ad hoc is one shift, or a gap that cannot wait. Temp to perm is a dated assignment, with the option to hire afterwards. A season or a phase you can already see should be booked this way, not as a run of same-day requests.",
+          "Ad hoc cover is one shift, or a gap that cannot wait. Temporary staffing is booked before it starts. A week you can already see should not be sent as seven emergencies.",
       },
       {
-        question: "How is this different from a permanent hire?",
+        question: "Can a temporary booking become a permanent role?",
         answer:
-          "A permanent hire is someone you want on your books from the start, with a shortlist and interviews. Temp to perm begins as a temporary assignment. The permanent step happens only if you decide to keep them.",
-      },
-      {
-        question: "Can one brief cover several sites?",
-        answer:
-          "No. Each site postcode is its own brief. A retail warehouse, a stadium gate and a construction phase do not share a shift pattern, or the same people who can reach them.",
+          "Only as its own recruitment brief, with the permanent duties written down. A long temporary assignment does not become permanent because the end date was left blank.",
       },
       {
         question: "Do you promise a start within a set number of days?",
@@ -216,17 +241,125 @@ export const services: StaffingService[] = [
     ],
   },
   {
+    slug: "seasonal-staffing",
+    path: "/services/seasonal-staffing",
+    navLabel: "Seasonal staffing",
+    formLabel: "Seasonal staffing",
+    h1: "Seasonal staffing",
+    metaTitle: "Seasonal Staffing UK | Stalwyn Workforce",
+    metaDescription:
+      "Seasonal teams for dated UK peaks: fulfilment windows, stadium seasons and venue runs, with headcount agreed up front.",
+    cardSummary: "Dated peaks where headcount may rise and fall.",
+    summary:
+      "Seasonal staffing is for a busy period you can already date: a fulfilment window, a stadium season, a run of event dates or a production peak. Headcount can rise and fall inside that window. It is one brief, not a series of emergencies, and it is not a hire you want to keep from day one. We agree the roles and shifts, then change the plan if the dates or volumes move.",
+    image: heroes.seasonal,
+    sectors: [
+      "3pl-warehousing",
+      "event-venues",
+      "stadium-staffing",
+      "manufacturing-industrial",
+      "facilities-cleaning",
+    ],
+    uses: [
+      {
+        title: "Fulfilment windows",
+        detail:
+          "A dispatch or packing peak you can date. Send the first shift, the last shift, and whether headcount is flat or stepped. Stalwyn does not keep a national retail calendar and does not invent the volume. The postcode is the building people will work in.",
+      },
+      {
+        title: "Stadium seasons and fixture lists",
+        detail:
+          "A fixture list or a run of concert dates is one seasonal brief: each call, the posts and the headcount. A rearranged date is added when you know it.",
+      },
+      {
+        title: "Event runs",
+        detail:
+          "A show or a series of shows with call times you already hold. Front of house, stewarding and set-up are different duties. Hotel and restaurant staffing is not supplied.",
+      },
+      {
+        title: "Production peaks",
+        detail:
+          "A manufacturing run with a start and an end, where the line needs more people for part of it. Name the tasks and the shifts. A factory peak is not a warehouse picking brief unless the work is actually in the warehouse.",
+      },
+    ],
+    steps: [
+      {
+        title: "One brief for the window",
+        detail:
+          "Dates, duties, sites, shifts and how headcount steps. Separate ad hoc requests for dates you already know make the plan harder to keep.",
+      },
+      {
+        title: "Support matches the peak",
+        detail:
+          "Some clients want a single point of contact through the season. Others want cover booked and then left to run. We agree that level of support at the start.",
+      },
+      {
+        title: "When the calendar moves",
+        detail:
+          "If the volume, the site or the last shift changes, tell the same team. The original brief is what we adjust. A permanent hire found during the peak needs its own duties.",
+      },
+    ],
+    brief: [
+      {
+        title: "The calendar",
+        detail:
+          "First shift, last shift, and whether headcount is flat or stepped. A guess that it gets busy in summer is not a brief.",
+      },
+      {
+        title: "Duties stay specific when volume rises",
+        detail:
+          "Extra people do not make the task vaguer. Name pick, pack, dispatch, set-up, welcome or the production task. Two sites are two briefs.",
+      },
+      {
+        title: "Flagged duties",
+        detail:
+          "Food or drink packing, event security and personal care are reviewed before anyone is proposed. A licence or card the peak needs belongs in the same note.",
+      },
+    ],
+    faqs: [
+      {
+        question: "When is a peak seasonal rather than temporary?",
+        answer:
+          "When you can already date the busy period and headcount may step up and down inside it. A planned assignment that is not that peak is temporary staffing.",
+      },
+      {
+        question: "Should each matchday be a separate enquiry?",
+        answer:
+          "No, if you already have the dates. Send one brief with the calls, the posts and the headcount. Add a rearranged date when you know it.",
+      },
+      {
+        question: "Can seasonal cover turn into a permanent role?",
+        answer:
+          "Only as its own permanent recruitment brief. The season ending, or continuing, does not convert a booking on its own.",
+      },
+      {
+        question: "Do you promise people will be in place before the peak?",
+        answer:
+          "No. We do not publish a number of days. The duties, any licence and who can reach the postcode decide whether a match is possible. Send the dates before the window starts.",
+      },
+    ],
+  },
+  {
     slug: "permanent-hires",
     path: "/services/permanent-hires",
-    navLabel: "Permanent hires",
-    h1: "Permanent hires",
-    metaTitle: "Permanent Hires | Stalwyn Workforce",
+    navLabel: "Permanent recruitment",
+    formLabel: "Permanent recruitment",
+    h1: "Permanent recruitment",
+    metaTitle: "Permanent Recruitment | Stalwyn Workforce",
     metaDescription:
       "Permanent UK recruitment for supervisors, planners, site managers and other hires you want to keep.",
     cardSummary: "Search and shortlisting for roles you want to keep.",
     summary:
-      "Permanent recruitment is for someone who will stay: a supervisor, a planner, a site manager, or another operations hire. We shortlist against the duties you set out and arrange interviews with you.",
+      "Permanent recruitment is for someone who will stay on your books: a supervisor, a planner, a site manager, or another operations hire. We shortlist against the duties you set out and arrange interviews with you. It is not a temporary booking with the end date left blank.",
     image: heroes.permanent,
+    sectors: [
+      "3pl-warehousing",
+      "hgv-driving-logistics",
+      "construction-labour",
+      "office-administration",
+      "non-clinical-healthcare",
+      "clinical-healthcare",
+    ],
     uses: [
       {
         title: "Supervisors",
@@ -265,6 +398,11 @@ export const services: StaffingService[] = [
         detail:
           "Interview times are arranged with you. The start date is the one on the brief. A shift tomorrow is ad hoc cover, not this search.",
       },
+      {
+        title: "If the role changes",
+        detail:
+          "If the duties, the site or the level of support changes during the search, the same team updates the brief. We do not widen the search past what you have agreed.",
+      },
     ],
     brief: [
       {
@@ -275,7 +413,7 @@ export const services: StaffingService[] = [
       {
         title: "What this search is not",
         detail:
-          "A shift tomorrow is ad hoc. A dated assignment you may later convert is temp to perm. Leaving the end date blank does not turn a booking into a permanent role.",
+          "A shift tomorrow is ad hoc. A dated assignment is temporary staffing, or seasonal staffing if it is a peak. Leaving the end date blank does not turn a booking into a permanent role.",
       },
       {
         title: "One site, one brief",
@@ -297,7 +435,7 @@ export const services: StaffingService[] = [
       {
         question: "Can a temporary booking be turned into a permanent role?",
         answer:
-          "Yes, as its own brief, with the duties of the permanent role written down. That is the temp-to-perm route. It is not an automatic conversion of a shift booking.",
+          "Only as its own brief, with the duties of the permanent role written down. It is not an automatic conversion of a temporary or seasonal booking.",
       },
       {
         question: "Which roles can a permanent brief cover?",
@@ -336,6 +474,21 @@ function validateServices(list: StaffingService[]) {
 
 validateServices(services);
 
+const displayOrder = [
+  "temporary-staffing",
+  "permanent-hires",
+  "ad-hoc",
+  "seasonal-staffing",
+];
+
+export function orderedServices() {
+  return displayOrder.map((slug) => {
+    const service = services.find((item) => item.slug === slug);
+    if (!service) throw new Error(`Missing service ${slug}`);
+    return service;
+  });
+}
+
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
 }
@@ -346,7 +499,6 @@ export function otherServices(service: StaffingService) {
 
 export function serviceFaqJsonLd(origin: string, service: StaffingService) {
   return {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${origin}${service.path}#service-faq`,
     url: `${origin}${service.path}#service-faq`,
@@ -360,5 +512,36 @@ export function serviceFaqJsonLd(origin: string, service: StaffingService) {
         text: item.answer,
       },
     })),
+  };
+}
+
+/**
+ * Service, FAQ and breadcrumb structured data.
+ * JobPosting is omitted: this site does not publish live vacancies.
+ */
+export function servicePageJsonLd(origin: string, service: StaffingService) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+          { "@type": "ListItem", position: 2, name: "Staffing solutions", item: `${origin}/services` },
+          { "@type": "ListItem", position: 3, name: service.h1, item: `${origin}${service.path}` },
+        ],
+      },
+      {
+        "@type": "Service",
+        "@id": `${origin}${service.path}#service`,
+        name: service.h1,
+        serviceType: service.formLabel,
+        description: service.summary,
+        url: `${origin}${service.path}`,
+        provider: { "@id": `${origin}/#organization` },
+        areaServed: { "@type": "Country", name: "United Kingdom" },
+      },
+      serviceFaqJsonLd(origin, service),
+    ],
   };
 }

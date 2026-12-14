@@ -1,3 +1,6 @@
+import { industryNav } from "./navigation";
+import { orderedServices } from "./services";
+
 export type RichPart = string | { href: string; label: string };
 
 export type TextField = {
@@ -39,7 +42,13 @@ export type ChecksField = {
   options: string[];
 };
 
-export type FormField = TextField | SelectField | TextareaField | ChecksField;
+export type HiddenField = {
+  kind: "hidden";
+  name: string;
+  maxLength?: number;
+};
+
+export type FormField = TextField | SelectField | TextareaField | ChecksField | HiddenField;
 
 export type DraftFormContent = {
   id: string;
@@ -55,11 +64,11 @@ export type DraftFormContent = {
 
 export const site = {
   name: "Stalwyn Workforce",
-  title: "UK Staffing Agency | Stalwyn Workforce",
+  title: "UK Staffing and Recruitment | Stalwyn Workforce",
   description:
-    "Ad hoc cover, temp to perm and permanent hires for UK employers, plus applications from people looking for work.",
+    "Temporary and seasonal staffing, permanent recruitment and ad hoc shift cover for UK businesses. You work directly with the Stalwyn team.",
   shortDescription:
-    "Ad hoc cover, temp to perm and permanent hires for UK employers.",
+    "Staffing and recruitment for UK businesses. Temporary, seasonal, permanent and ad hoc cover.",
 };
 
 export const contact = {
@@ -73,50 +82,30 @@ export const contact = {
   emailDisplay: "Info@stalwynworkforce.com",
 };
 
-export const nav = [
-  { href: "/services", label: "Services" },
-  { href: "/sectors", label: "Industries" },
-  { href: "/employers", label: "Employers" },
-  { href: "/work-for-us", label: "Work for us" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-] as const;
-
 export const hero = {
-  title: "Staffing for UK businesses",
+  title: "Staffing and recruitment for UK businesses",
   summary:
-    "Ad hoc cover, temp to perm and permanent hires. Tell us the role and the site, or apply if you are looking for work.",
-  primary: { href: "#employers", label: "Find staff" },
-  secondary: { href: "#jobseekers", label: "Work for us" },
+    "Temporary and seasonal staffing, permanent recruitment, and ad hoc shift cover. You work directly with the small Stalwyn team.",
+  primary: { href: "/request-staff", label: "Request staff" },
+  secondary: { href: "/job-seekers", label: "Job seekers" },
 };
 
 export const enquireCta = {
-  primary: { href: "/employers", label: "Send an enquiry" },
-  secondary: { href: "/work-for-us", label: "Work for us" },
+  primary: { href: "/request-staff", label: "Request staff" },
+  secondary: { href: "/job-seekers", label: "Job seekers" },
 } as const;
 
-export const services = [
-  {
-    id: "service-ad-hoc",
-    title: "Ad hoc",
-    summary: "Cover for a named shift or an absence that cannot wait.",
-  },
-  {
-    id: "service-temp-to-perm",
-    title: "Temp to perm",
-    summary: "A temporary start, with the option to hire permanently.",
-  },
-  {
-    id: "service-permanent",
-    title: "Permanent hires",
-    summary: "Search and shortlisting for roles you want to keep.",
-  },
-] as const;
+const staffingOptions = orderedServices().map((service) => service.formLabel);
+
+export const enquiryIndustryOptions = [
+  ...industryNav.filter((item) => item.href !== "/sectors").map((item) => item.label),
+  "Other",
+];
 
 export const difference = {
-  title: "A dedicated staffing team",
+  title: "Staffing built around your business",
   summary:
-    "You work with the same small team. We agree the duties, shifts and headcount, then change the plan if the brief moves.",
+    "You work directly with the small Stalwyn team. We agree the roles, the shifts and the level of support, then adapt the plan when your requirements change.",
 };
 
 export const industries = [
@@ -172,7 +161,7 @@ export const industries = [
   },
 ] as const;
 
-export const industryOptions = [...industries.map((item) => item.title), "Other"];
+export const industryOptions = enquiryIndustryOptions;
 
 export const roles = [
   {
@@ -215,17 +204,26 @@ const dutyOptions = [
 
 export const employerEnquiry = {
   id: "employers",
-  title: "Employer enquiry",
-  intro: "Tell us the duties, the site and when you need people.",
+  title: "Request staff",
+  intro:
+    "Tell us the roles, the site and when you need people. Full name, company and work email are required. The rest helps us prepare, and can be left blank.",
   form: {
     id: "employer-form",
     filename: "stalwyn-staffing-enquiry",
     delivery: "email",
-    note: "Submitting emails this enquiry to Info@stalwynworkforce.com.",
+    note: "Submitting emails this enquiry to Info@stalwynworkforce.com. You will only see a confirmation after it has been sent.",
     submitLabel: "Send enquiry",
     sentStatus: "Enquiry sent. It is on its way to Info@stalwynworkforce.com.",
     sendError: "We couldn't send that enquiry. Please try again in a moment.",
     fields: [
+      {
+        kind: "text",
+        name: "Full name",
+        label: "Full name",
+        required: true,
+        autoComplete: "name",
+        maxLength: 100,
+      },
       {
         kind: "text",
         name: "Company name",
@@ -233,14 +231,6 @@ export const employerEnquiry = {
         required: true,
         autoComplete: "organization",
         maxLength: 120,
-      },
-      {
-        kind: "text",
-        name: "Contact name",
-        label: "Contact name",
-        required: true,
-        autoComplete: "name",
-        maxLength: 100,
       },
       {
         kind: "email",
@@ -252,62 +242,79 @@ export const employerEnquiry = {
       },
       {
         kind: "tel",
-        name: "Phone",
-        label: "Phone (optional)",
+        name: "Telephone number",
+        label: "Telephone number (optional)",
         autoComplete: "tel",
         maxLength: 35,
       },
       {
         kind: "select",
-        name: "Staffing service",
-        label: "Staffing service",
-        required: true,
-        placeholder: "Select a service",
-        options: services.map((service) => service.title),
+        name: "Industry",
+        label: "Industry (optional)",
+        placeholder: "Select an industry",
+        options: enquiryIndustryOptions,
       },
       {
         kind: "select",
-        name: "Industry",
-        label: "Industry",
-        required: true,
-        placeholder: "Select an area",
-        options: industryOptions,
+        name: "Staffing solution",
+        label: "Staffing solution (optional)",
+        placeholder: "Select a solution",
+        options: staffingOptions,
       },
       {
-        kind: "text",
-        name: "Site town or postcode",
-        label: "Site town or postcode",
-        required: true,
-        maxLength: 90,
+        kind: "textarea",
+        name: "Roles required",
+        label: "Roles required (optional)",
+        maxLength: 500,
+        rows: 3,
       },
       {
         kind: "number",
-        name: "Number of people needed",
-        label: "Number of people needed",
-        required: true,
+        name: "Number of staff",
+        label: "Number of staff (optional)",
         min: 1,
         max: 10000,
       },
       {
-        kind: "date",
-        name: "Preferred start date",
-        label: "Preferred start date (optional)",
+        kind: "text",
+        name: "Work location",
+        label: "Work location (optional)",
+        maxLength: 90,
+        placeholder: "Town or postcode",
+      },
+      {
+        kind: "select",
+        name: "Required timeframe",
+        label: "Required timeframe (optional)",
+        placeholder: "Select a timeframe",
+        options: [
+          "As soon as you can",
+          "Within a week",
+          "Within a month",
+          "On a date I will describe",
+          "A season I can already date",
+          "Not yet sure",
+        ],
       },
       {
         kind: "textarea",
-        name: "Staff duties",
-        label: "What will the staff actually be asked to do?",
-        required: true,
+        name: "Additional requirements",
+        label: "Additional requirements (optional)",
         maxLength: 2000,
         rows: 4,
-        hint: "Include day-to-day tasks, equipment or licences, and the shifts you need covered.",
+        hint: "Duties, shift times, licences or anything else the team should know.",
       },
       {
         kind: "checks",
         name: "Duties to review",
         legend: "Do any of these duties apply?",
-        hint: "Select any that are part of the role. These need a closer look before we propose people.",
+        hint: "Optional. Select any that are part of the role. These need a closer look before we propose people.",
         options: dutyOptions,
+      },
+      {
+        kind: "hidden",
+        name: "Source page",
+        maxLength: 80,
       },
     ],
   } satisfies DraftFormContent,
@@ -402,12 +409,14 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
   {
     question: "What types of staffing does Stalwyn offer?",
     answer: [
-      { href: "/services/ad-hoc", label: "Ad hoc" },
-      " for a named shift, ",
-      { href: "/services/temp-to-perm", label: "temp to perm" },
-      " for a temporary start that can become permanent, and ",
-      { href: "/services/permanent-hires", label: "permanent hires" },
-      " for roles you want to keep.",
+      { href: "/services/temporary-staffing", label: "Temporary staffing" },
+      " for planned cover, ",
+      { href: "/services/seasonal-staffing", label: "seasonal staffing" },
+      " for a peak you can date, ",
+      { href: "/services/permanent-hires", label: "permanent recruitment" },
+      " for hires you want to keep, and ",
+      { href: "/services/ad-hoc", label: "ad hoc staffing" },
+      " for a named shift.",
     ],
   },
   {
@@ -424,19 +433,27 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
       ", ",
       { href: "/sectors/stadium-staffing", label: "stadium and matchday staffing" },
       ", and ",
-      { href: "/sectors/non-clinical-healthcare", label: "non-clinical and clinical healthcare" },
+      { href: "/sectors/non-clinical-healthcare", label: "non-clinical healthcare" },
+      ", ",
+      { href: "/sectors/clinical-healthcare", label: "clinical healthcare" },
+      ", ",
+      { href: "/sectors/manufacturing-industrial", label: "manufacturing" },
+      ", ",
+      { href: "/sectors/facilities-cleaning", label: "facilities and cleaning" },
+      ", and ",
+      { href: "/sectors/office-administration", label: "office and administration" },
       ". ",
       { href: "/healthcare-recruitment", label: "Healthcare recruitment in England" },
       " is limited to hospitals in England. The ",
-      { href: "/sectors", label: "sector list" },
-      " links them. The enquiry form also lists light industrial, administration, cleaning, non-clinical assignments and clinical care.",
+      { href: "/sectors", label: "industry list" },
+      " links them.",
     ],
   },
   {
     question: "What should I include in a staffing enquiry?",
     answer: [
       "Use the ",
-      { href: "/employers", label: "employer enquiry form" },
+      { href: "/request-staff", label: "request staff form" },
       " to set out the actual duties, site postcode, headcount, shift pattern and start date. The ",
       { href: "/insights/what-to-include-in-a-staffing-brief", label: "staffing brief guide" },
       " lists what to include.",
@@ -462,7 +479,7 @@ export const faqs: { question: string; answer: RichPart[] }[] = [
     question: "How do I apply for work?",
     answer: [
       "Use the ",
-      { href: "/work-for-us", label: "candidate application" },
+      { href: "/job-seekers", label: "job seeker application" },
       ". The ",
       { href: "/insights/applying-for-agency-work", label: "application guide" },
       " explains what we ask for.",
@@ -503,20 +520,18 @@ export function buildJsonLd(origin: string) {
         image: `${origin}/images/warehouse.webp`,
         areaServed: { "@type": "Country", name: "United Kingdom" },
         knowsLanguage: "en-GB",
-        makesOffer: [
-          ...services.map((service) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              "@id": `${origin}${servicePaths[service.id]}`,
-              name: service.title,
-              url: `${origin}${servicePaths[service.id]}`,
-              description: service.summary,
-              provider: { "@id": organizationId },
-              areaServed: { "@type": "Country", name: "United Kingdom" },
-            },
-          })),
-        ],
+        makesOffer: orderedServices().map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${origin}${service.path}#service`,
+            name: service.h1,
+            url: `${origin}${service.path}`,
+            description: service.cardSummary,
+            provider: { "@id": organizationId },
+            areaServed: { "@type": "Country", name: "United Kingdom" },
+          },
+        })),
       },
       {
         "@type": "WebSite",
@@ -530,19 +545,13 @@ export function buildJsonLd(origin: string) {
   };
 }
 
-const servicePaths: Record<(typeof services)[number]["id"], string> = {
-  "service-ad-hoc": "/services/ad-hoc",
-  "service-temp-to-perm": "/services/temp-to-perm",
-  "service-permanent": "/services/permanent-hires",
-};
-
-/** FAQ structured data. Render this only on the homepage, where the questions are visible. */
+/** FAQ structured data. Render this only on the staffing solutions page, where the questions are visible. */
 export function faqJsonLd(origin: string) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${origin}/#faq`,
-    url: `${origin}/#faq-title`,
+    "@id": `${origin}/services#faq`,
+    url: `${origin}/services#faq-title`,
     isPartOf: { "@id": `${origin}/#website` },
     inLanguage: "en-GB",
     mainEntity: faqs.map((item) => ({
