@@ -50,6 +50,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const jsonLd = JSON.stringify(buildJsonLd(siteUrl.origin)).replace(/</g, "\\u003c");
   return (
     <html lang="en-GB">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PCFZM576" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         {children}
