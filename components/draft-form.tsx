@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
-import { track } from "@/components/track";
+import { useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { gtag_report_conversion, track } from "@/components/track";
 import type { DraftFormContent, FormField } from "@/lib/content";
 import { downloadFormDraft } from "@/lib/download-draft";
 
@@ -93,6 +93,18 @@ export function DraftForm({ form, defaults }: DraftFormProps) {
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
   const started = useRef(false);
+  const reportedConversion = useRef(false);
+
+  function reportSubmitConversion(element: HTMLFormElement | null) {
+    if (form.delivery !== "email" || reportedConversion.current || sending.current) return;
+    if (!element?.checkValidity()) return;
+    reportedConversion.current = true;
+    gtag_report_conversion();
+  }
+
+  function onSubmitClick(event: MouseEvent<HTMLButtonElement>) {
+    reportSubmitConversion(event.currentTarget.form);
+  }
 
   function onFocus() {
     if (started.current) return;
@@ -122,6 +134,7 @@ export function DraftForm({ form, defaults }: DraftFormProps) {
       return;
     }
 
+    reportSubmitConversion(element);
     sending.current = true;
     setPending(true);
     setStatus("");
@@ -173,6 +186,7 @@ export function DraftForm({ form, defaults }: DraftFormProps) {
       setStatus(form.sendError ?? "We couldn't send that. Please try again in a moment.");
     } finally {
       sending.current = false;
+      reportedConversion.current = false;
       setPending(false);
     }
   }
@@ -228,7 +242,7 @@ export function DraftForm({ form, defaults }: DraftFormProps) {
           <input type="text" name="hp_field" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       ) : null}
-      <button className="button" type="submit" disabled={pending}>
+      <button className="button" type="submit" disabled={pending} onClick={onSubmitClick}>
         {pending ? "Sending…" : form.submitLabel}
       </button>
       <p className="form-status" role="status">

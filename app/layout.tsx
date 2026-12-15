@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { buildJsonLd, site } from "@/lib/content";
 import { getSiteUrl, isIndexableSite } from "@/lib/site-url";
 import "./globals.css";
@@ -51,12 +52,30 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-GB">
       <head>
+        <Script src="https://www.googletagmanager.com/gtag/js?id=AW-18623896216" strategy="afterInteractive" />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PCFZM576" />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('config', 'AW-18623896216');
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+    'send_to': 'AW-18623896216/7o1QCJDqns0dEJi1yLBF',
+    'value': 1.0,
+    'currency': 'USD',
+    'event_callback': callback
+  });
+  return false;
+}
+window.gtag_report_conversion = gtag_report_conversion;`,
           }}
         />
       </head>
