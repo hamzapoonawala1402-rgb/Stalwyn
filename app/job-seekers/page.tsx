@@ -6,7 +6,7 @@ import { heroes } from "@/lib/heroes";
 
 const title = "Job Seekers | Stalwyn Workforce";
 const description =
-  "Apply for work with Stalwyn Workforce. Tell us where you can travel, the work you want and when you can start.";
+  "Apply for work with Stalwyn Workforce. Tell us where you can travel, the work you want and when you can start, and attach your resume.";
 
 export const metadata: Metadata = {
   title,
@@ -21,7 +21,7 @@ export default function JobSeekersPage() {
       <PageHero
         kicker="Job seekers"
         title="Job seekers"
-        summary="Tell us the work you want, where you can travel and when you can start. We use this to see which live briefs fit. There is no public list of vacancies."
+        summary="Tell us the work you want, where you can travel and when you can start, and attach your resume. We use this to see which live briefs fit. There is no public list of vacancies."
         image={heroes.tempToPerm}
         imageNote="Illustrative photograph. It does not show a Stalwyn client or a current vacancy."
         primary={{ href: "#jobseekers", label: "Apply for work" }}

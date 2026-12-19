@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { FileFieldControl } from "@/components/file-field";
 import { gtag_report_conversion, track } from "@/components/track";
 import type { DraftFormContent, FormField } from "@/lib/content";
 import { downloadFormDraft } from "@/lib/download-draft";
@@ -14,12 +15,34 @@ function fieldId(formId: string, name: string) {
   return `${formId}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 }
 
+function formPostsFile(form: DraftFormContent) {
+  return form.fields.some((field) => field.kind === "file");
+}
+
+async function readError(response: Response, fallback: string) {
+  try {
+    const payload: unknown = await response.json();
+    if (
+      typeof payload === "object" &&
+      payload !== null &&
+      "error" in payload &&
+      typeof payload.error === "string" &&
+      payload.error.trim()
+    ) {
+      return payload.error;
+    }
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
+
 function Control({
   field,
   formId,
   defaults,
 }: {
-  field: Exclude<FormField, { kind: "checks" } | { kind: "hidden" }>;
+  field: Exclude<FormField, { kind: "checks" } | { kind: "hidden" } | { kind: "file" }>;
   formId: string;
   defaults?: Record<string, string>;
 }) {
@@ -140,36 +163,50 @@ export function DraftForm({ form, defaults }: DraftFormProps) {
     setStatus("");
 
     try {
-      const fields: Record<string, string | string[]> = {};
-      const grouped = new Map<string, string[]>();
-      let honeypot = "";
+      let response: Response;
 
-      for (const [name, raw] of new FormData(element).entries()) {
-        if (typeof raw !== "string") continue;
-        if (name === "hp_field") {
-          honeypot = raw;
-          continue;
+      if (formPostsFile(form)) {
+        const data = new FormData(element);
+        data.set("formId", form.id);
+        response = await fetch("/api/enquiry", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+        });
+      } else {
+        const fields: Record<string, string | string[]> = {};
+        const grouped = new Map<string, string[]>();
+        let honeypot = "";
+
+        for (const [name, raw] of new FormData(element).entries()) {
+          if (typeof raw !== "string") continue;
+          if (name === "hp_field") {
+            honeypot = raw;
+            continue;
+          }
+          const existing = grouped.get(name);
+          if (existing) existing.push(raw);
+          else grouped.set(name, [raw]);
         }
-        const existing = grouped.get(name);
-        if (existing) existing.push(raw);
-        else grouped.set(name, [raw]);
-      }
 
-      for (const [name, values] of grouped) {
-        fields[name] = values.length > 1 ? values : (values[0] ?? "");
-      }
+        for (const [name, values] of grouped) {
+          fields[name] = values.length > 1 ? values : (values[0] ?? "");
+        }
 
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ formId: form.id, fields, hp_field: honeypot }),
-      });
+        response = await fetch("/api/enquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ formId: form.id, fields, hp_field: honeypot }),
+        });
+      }
 
       if (!response.ok) {
-        setStatus(
-          response.status === 400
+        const fallback =
+          response.status >= 400 && response.status < 500
             ? "Please check the form and try again."
-            : (form.sendError ?? "We couldn't send that. Please try again in a moment."),
+            : (form.sendError ?? "We couldn't send that. Please try again in a moment.");
+        setStatus(
+          response.status >= 400 && response.status < 500 ? await readError(response, fallback) : fallback,
         );
         return;
       }
@@ -232,6 +269,10 @@ export function DraftForm({ form, defaults }: DraftFormProps) {
               defaultValue={defaults?.[field.name] ?? ""}
             />
           );
+        }
+
+        if (field.kind === "file") {
+          return <FileFieldControl key={field.name} field={field} formId={form.id} />;
         }
 
         return <Control key={field.name} field={field} formId={form.id} defaults={defaults} />;

@@ -1,5 +1,6 @@
 import { industryNav } from "./navigation";
 import { orderedServices } from "./services";
+import { formatByteSize, MAX_UPLOAD_BYTES } from "./upload";
 
 export type RichPart = string | { href: string; label: string };
 
@@ -48,7 +49,17 @@ export type HiddenField = {
   maxLength?: number;
 };
 
-export type FormField = TextField | SelectField | TextareaField | ChecksField | HiddenField;
+export type FileField = {
+  kind: "file";
+  name: string;
+  label: string;
+  required?: boolean;
+  /** Largest accepted file, in bytes. Defaults to the site upload limit. */
+  maxBytes?: number;
+  hint?: string;
+};
+
+export type FormField = TextField | SelectField | TextareaField | ChecksField | HiddenField | FileField;
 
 export type DraftFormContent = {
   id: string;
@@ -330,12 +341,13 @@ export const workTypes = [
 export const candidateApplication = {
   id: "jobseekers",
   title: "Apply for work",
-  intro: "Tell us the work you want, where you can travel and when you can start.",
+  intro:
+    "Tell us the work you want, where you can travel and when you can start. Attach your resume. Any file type is fine.",
   form: {
     id: "candidate-form",
     filename: "stalwyn-candidate-application",
     delivery: "email",
-    note: "Submitting emails this application to Info@stalwynworkforce.com.",
+    note: "Submitting emails this application, with your resume attached, to Info@stalwynworkforce.com.",
     submitLabel: "Send application",
     sentStatus: "Application sent. It is on its way to Info@stalwynworkforce.com.",
     sendError: "We couldn't send that application. Please try again in a moment.",
@@ -400,6 +412,14 @@ export const candidateApplication = {
         label: "Relevant experience or qualifications (optional)",
         maxLength: 2000,
         rows: 4,
+      },
+      {
+        kind: "file",
+        name: "Resume",
+        label: "Resume",
+        required: true,
+        maxBytes: MAX_UPLOAD_BYTES,
+        hint: `Any file type, up to ${formatByteSize(MAX_UPLOAD_BYTES)}.`,
       },
     ],
   } satisfies DraftFormContent,
