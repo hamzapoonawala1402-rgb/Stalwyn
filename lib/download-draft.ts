@@ -12,7 +12,8 @@ export function downloadFormDraft(form: HTMLFormElement, filename: string) {
   const order: string[] = [];
 
   for (const [label, raw] of new FormData(form).entries()) {
-    const value = String(raw).trim();
+    const value =
+      typeof File !== "undefined" && raw instanceof File ? raw.name.trim() : String(raw).trim();
     if (!value) continue;
     const existing = grouped.get(label);
     if (existing) {

@@ -4,8 +4,10 @@ import {
   employerEnquiry,
   type ChecksField,
   type DraftFormContent,
+  type FileField,
   type FormField,
 } from "./content";
+import { formatByteSize, MAX_UPLOAD_BYTES, safeContentType, safeUploadName } from "./upload";
 
 export const ENQUIRY_RECIPIENT = "info@stalwynworkforce.com";
 
@@ -35,10 +37,17 @@ const failure = {
   message: "Please check the form and try again.",
 };
 
+export type UploadedFile = {
+  filename: string;
+  contentType: string;
+  content: Buffer;
+};
+
 export type EnquiryMessage = {
   subject: string;
   text: string;
   replyTo: string;
+  attachments?: UploadedFile[];
 };
 
 export type ParsedEnquiry =
@@ -92,7 +101,45 @@ function parseChecks(field: ChecksField, raw: unknown): { ok: true; value: strin
   return { ok: true, value: picked.join("; ") };
 }
 
-function parseField(field: FormField, raw: unknown): { ok: true; value: string } | typeof failure {
+function parseUpload(
+  field: FileField,
+  upload: UploadedFile | undefined,
+): { ok: true; value: string; attachment?: UploadedFile } | { ok: false; status: number; message: string } {
+  if (!upload || upload.content.length === 0) {
+    if (!upload && !field.required) return { ok: true, value: "" };
+    if (upload && upload.content.length === 0) {
+      return { ok: false, status: 400, message: "That file is empty. Please choose another file." };
+    }
+    return { ok: false, status: 400, message: `Please choose your ${field.label.toLowerCase()}.` };
+  }
+
+  const max = field.maxBytes ?? MAX_UPLOAD_BYTES;
+  if (upload.content.length > max) {
+    return {
+      ok: false,
+      status: 413,
+      message: `Please choose a file under ${formatByteSize(max)}.`,
+    };
+  }
+
+  const filename = safeUploadName(upload.filename);
+  return {
+    ok: true,
+    value: `${filename} (${formatByteSize(upload.content.length)})`,
+    attachment: {
+      filename,
+      contentType: safeContentType(upload.contentType),
+      content: upload.content,
+    },
+  };
+}
+
+function parseField(
+  field: FormField,
+  raw: unknown,
+  upload?: UploadedFile,
+): { ok: true; value: string; attachment?: UploadedFile } | { ok: false; status: number; message: string } {
+  if (field.kind === "file") return parseUpload(field, upload);
   if (field.kind === "hidden") {
     if (raw == null || raw === "") return { ok: true, value: "" };
     if (typeof raw !== "string") return { ok: true, value: "" };
@@ -147,7 +194,10 @@ function parseField(field: FormField, raw: unknown): { ok: true; value: string }
   return { ok: true, value };
 }
 
-export function parseEnquirySubmission(body: unknown): ParsedEnquiry {
+export function parseEnquirySubmission(
+  body: unknown,
+  uploads?: ReadonlyMap<string, UploadedFile>,
+): ParsedEnquiry {
   if (!isRecord(body) || oversized(body)) return failure;
 
   const honeypot = typeof body.hp_field === "string" ? body.hp_field.trim() : "";
@@ -160,19 +210,23 @@ export function parseEnquirySubmission(body: unknown): ParsedEnquiry {
   if (!spec) return failure;
 
   const lines: string[] = [];
+  const attachments: UploadedFile[] = [];
+  const unexpected = new Set(uploads?.keys() ?? []);
   let replyTo = "";
   let who = "";
 
   for (const field of spec.form.fields) {
-    const parsed = parseField(field, body.fields[field.name]);
+    if (field.kind === "file") unexpected.delete(field.name);
+    const parsed = parseField(field, body.fields[field.name], uploads?.get(field.name));
     if (!parsed.ok) return parsed;
+    if (parsed.attachment) attachments.push(parsed.attachment);
     if (!parsed.value) continue;
     lines.push(`${field.name}: ${parsed.value}`);
     if (field.name === spec.replyField) replyTo = parsed.value;
     if (field.name === spec.nameField) who = parsed.value;
   }
 
-  if (!replyTo || !who) return failure;
+  if (unexpected.size > 0 || !replyTo || !who) return failure;
 
   return {
     ok: true,
@@ -181,6 +235,7 @@ export function parseEnquirySubmission(body: unknown): ParsedEnquiry {
       subject: `${spec.subjectPrefix} ${who.replace(/\s+/g, " ")}`,
       text: `${spec.heading}\n\n${lines.join("\n\n")}\n`,
       replyTo,
+      ...(attachments.length ? { attachments } : {}),
     },
   };
 }
@@ -230,5 +285,15 @@ export async function sendEnquiryEmail(message: EnquiryMessage) {
     replyTo: message.replyTo,
     subject: message.subject,
     text: message.text,
+    ...(message.attachments?.length
+      ? {
+          attachments: message.attachments.map((file) => ({
+            filename: file.filename,
+            content: file.content,
+            contentType: file.contentType,
+            contentDisposition: "attachment" as const,
+          })),
+        }
+      : {}),
   });
 }

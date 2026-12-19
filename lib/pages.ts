@@ -105,7 +105,7 @@ export const pages: InfoPage[] = [
       {
         heading: "What this site does not do",
         paragraphs: [
-          "There is no job board and no invented list of live vacancies. Candidates apply with their location, the area of work, the type of work and their availability.",
+          "There is no job board and no invented list of live vacancies. Candidates apply with their location, the area of work, the type of work, their availability and a resume.",
         ],
       },
     ],
@@ -162,15 +162,15 @@ export const pages: InfoPage[] = [
     kind: "insight",
     title: "Applying for Work with Stalwyn Workforce",
     description:
-      "How to apply to Stalwyn Workforce: location, area of work, temporary, permanent or ad hoc, and when you can start. No public job list.",
+      "How to apply to Stalwyn Workforce: where you can work, the work you want, when you can start, and a resume in any file type. No public job list.",
     h1: "Applying for work",
     summary:
-      "The application tells us where you can work, what kind of work you want, and when you can start. We compare that with briefs employers have already sent. We do not post vacancies on this website.",
+      "The application tells us where you can work, what kind of work you want and when you can start, and it includes your resume. We compare that with briefs employers have already sent. We do not post vacancies on this website.",
     sections: [
       {
         heading: "What to send",
         paragraphs: [
-          "Your name, email, the location you can travel to, the area of work, and whether you want temporary or seasonal work, a permanent role, ad hoc shifts, or you are open to any. Availability should be specific, such as weekdays or an immediate start.",
+          "Your name, email and a resume are required. Any file type is accepted for the resume, up to 10 MB, including a PDF, a Word document or a photo of a CV. Say where you can travel, the area of work, and whether you want temporary or seasonal work, a permanent role, ad hoc shifts, or you are open to any. Availability should be specific, such as weekdays or an immediate start.",
           "Experience and qualifications are optional, but a licence or a task you have actually done is more useful than a general paragraph. Phone is optional.",
         ],
       },

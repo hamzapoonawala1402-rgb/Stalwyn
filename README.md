@@ -32,4 +32,4 @@ npm run lint
 
 ## Forms
 
-The business enquiry and the candidate application both post to the site and email the submission to info@stalwynworkforce.com. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASSWORD` so the server can send that mail. See `.env.example`. `SMTP_FROM` is optional and must be an address that account is allowed to send as.
+The business enquiry and the candidate application both post to the site and email the submission to info@stalwynworkforce.com. The candidate application attaches the resume to that email. Any file type is accepted, up to 10 MB. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASSWORD` so the server can send that mail. See `.env.example`. `SMTP_FROM` is optional and must be an address that account is allowed to send as.
